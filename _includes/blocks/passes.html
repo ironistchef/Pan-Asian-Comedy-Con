@@ -1,0 +1,28 @@
+{%- assign b = include.block -%}
+{%- assign list = site.passes | sort: "order", "last" -%}
+<section class="section"{% if b.anchor %} id="{{ b.anchor }}"{% endif %}>
+  {% include section-head.html block=b %}
+  {%- if list.size == 0 %}
+  {% include empty.html text=b.empty_text %}
+  {%- else %}
+  <div class="tickets">
+    {%- for p in list %}
+    {%- assign tier = p.tier | default: "Silver" %}
+    {%- assign serial = forloop.index0 | times: 19 | plus: 8 | prepend: "000000" | slice: -6, 6 %}
+    <article class="ticket tk-{{ tier | downcase }}">
+      {% if p.flag and p.flag != "" %}<span class="tk-flag">{{ p.flag }}</span>{% endif %}
+      <div class="tk-body">
+        <div class="tk-top"><span class="tk-tier">{{ tier }}</span><span class="tk-serial">№ {{ serial }}</span></div>
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.description }}</p>
+        {% if p.link and p.link != "" %}<a class="tk-link" href="{{ p.link }}"{% if p.link contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ p.button_text | default: "Buy on Eventbrite" }} <span class="arr">→</span></a>{% endif %}
+      </div>
+      <div class="tk-stub">
+        <span class="tk-admit">{{ p.admit | default: "Admit One" }}</span>
+        <div class="tk-barcode" aria-hidden="true"></div>
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+</section>

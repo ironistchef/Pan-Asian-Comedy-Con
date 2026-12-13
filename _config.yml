@@ -1,0 +1,29 @@
+# Site build settings. Content lives in the CMS (app.pagescms.org), not here.
+title: Pan Asian Comedy Con
+description: Improv, workshops, and shows. NYC. 2027 — Year of the Fire Goat.
+url: https://jaymlndz.github.io  # test fork; set back to https://panasiancomedycon.com for the real site
+baseurl: "/Pan-Asian-Comedy-Con"  # test fork only; set back to "" for the real site
+markdown: kramdown
+
+collections:
+  site_pages:   # every page of the site; each one is a list of blocks
+    output: true
+  events:       # shows, workshops, panels
+    output: false
+  people:
+    output: false
+  passes:
+    output: false
+  sponsors:
+    output: false
+
+defaults:
+  - scope: { path: "", type: site_pages }
+    values: { layout: blocks }
+
+exclude:
+  - README.md
+  - EDITING.md
+  - .pages.yml
+  - Gemfile
+  - Gemfile.lock

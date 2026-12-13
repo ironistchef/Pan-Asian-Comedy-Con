@@ -1,0 +1,35 @@
+{%- assign b = include.block -%}
+{%- include sort-events.html list=site.events -%}
+{%- assign days = sorted_events | group_by_exp: "e", "e.date | date: '%Y-%m-%d'" -%}
+<section class="section"{% if b.anchor %} id="{{ b.anchor }}"{% endif %}>
+  {% include section-head.html block=b %}
+  {%- if sorted_events.size == 0 %}
+  {% include empty.html text=b.empty_text %}
+  {%- else %}
+  <div class="schedule-list">
+    {%- for day in days %}
+    {%- assign first = day.items | first %}
+    {%- capture color %}{% include day-color.html date=first.date %}{% endcapture %}
+    <div class="sched-day"{% if color != "" %} style="--day-color:{{ color }}"{% endif %}>
+      <h3 class="sched-day-title">{% if first.date %}{% include day-label.html date=first.date %}{% else %}Day TBD{% endif %}</h3>
+      {%- for e in day.items %}
+      <div class="sched-row">
+        <div class="sched-time">{% include time.html t=e.start %}{% if e.end and e.end != "" %}–{% include time.html t=e.end %}{% endif %}</div>
+        <div class="sched-info">
+          <div class="sched-name">{{ e.title }}</div>
+          <div class="sched-pills">
+            {% if e.venue and e.venue != "" %}<span class="pill">{{ e.venue }}</span>{% endif %}
+            {% if e.event_type %}<span class="pill">{{ e.event_type }}</span>{% endif %}
+          </div>
+          <p>{{ e.description }}</p>
+        </div>
+        <div class="sched-cta">
+          {% if e.link contains "://" %}<a class="sched-btn" href="{{ e.link }}" target="_blank" rel="noopener">{{ b.button_text | default: site.data.settings.schedule_button_text }}</a>{% endif %}
+        </div>
+      </div>
+      {%- endfor %}
+    </div>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+</section>

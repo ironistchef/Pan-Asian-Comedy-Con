@@ -1,0 +1,5 @@
+{%- comment -%} Day label for an event date: uses the label from Settings > Days, else "Sat, May 29". {%- endcomment -%}
+{%- assign _d = include.date | date: "%Y-%m-%d" -%}
+{%- assign _lbl = "" -%}
+{%- for day in site.data.settings.days -%}{%- assign _dd = day.date | date: "%Y-%m-%d" -%}{%- if _dd == _d -%}{%- assign _lbl = day.label -%}{%- endif -%}{%- endfor -%}
+{%- if _lbl != "" -%}{{ _lbl }}{%- elsif include.date -%}{{ include.date | date: "%a, %b %-d" }}{%- endif -%}

@@ -1,0 +1,11 @@
+{%- comment -%} Sorts include.list by date, then start time; undated last. Result in `sorted_events`. {%- endcomment -%}
+{%- assign sorted_events = "" | split: "" -%}
+{%- assign _undated = "" | split: "" -%}
+{%- assign _ordered = include.list | sort: "order", "last" -%}
+{%- assign _groups = _ordered | group_by_exp: "e", "e.date | date: '%Y-%m-%d'" | sort: "name" -%}
+{%- for g in _groups -%}
+  {%- if g.name == "" or g.name == nil -%}{%- assign _undated = g.items -%}{%- continue -%}{%- endif -%}
+  {%- assign _times = g.items | group_by_exp: "e", "e.start | date: '%H%M'" | sort: "name" -%}
+  {%- for t in _times -%}{%- assign sorted_events = sorted_events | concat: t.items -%}{%- endfor -%}
+{%- endfor -%}
+{%- assign sorted_events = sorted_events | concat: _undated -%}
