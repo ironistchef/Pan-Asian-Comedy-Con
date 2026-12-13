@@ -1,0 +1,15 @@
+{%- assign b = include.block -%}
+{%- assign list = site.sponsors | sort: "order", "last" -%}
+<section class="section"{% if b.anchor %} id="{{ b.anchor }}"{% endif %}>
+  {% include section-head.html block=b %}
+  {%- if list.size == 0 %}
+  {% include empty.html text=b.empty_text %}
+  {%- else %}
+  <div class="sponsors">
+    {%- for s in list %}
+    {%- capture tile %}<div class="sponsor">{% if s.image %}<img src="{% include img-src.html src=s.image %}" alt="{{ s.title }}" loading="lazy">{% else %}<span>{{ s.title }}</span>{% endif %}</div>{% endcapture %}
+    {% if s.link and s.link != "" %}<a class="sponsor-link" href="{{ s.link }}" target="_blank" rel="noopener">{{ tile }}</a>{% else %}{{ tile }}{% endif %}
+    {%- endfor %}
+  </div>
+  {%- endif %}
+</section>

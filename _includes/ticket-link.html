@@ -1,0 +1,2 @@
+{%- assign _href = include.link | default: site.data.settings.ticket_fallback_link -%}
+<a class="card-link" href="{% if _href contains '://' %}{{ _href }}{% else %}{{ _href | relative_url }}{% endif %}"{% if _href contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ include.label | default: include.fallback }} <span class="arr">→</span></a>

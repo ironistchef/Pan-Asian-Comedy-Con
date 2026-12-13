@@ -1,0 +1,1 @@
+{%- assign _g = "火,夜,組,新,壱,弐,参,季" | split: "," -%}{%- assign _i = include.i | modulo: 8 -%}{{ _g[_i] }}

@@ -1,0 +1,540 @@
+# Pages CMS configuration (https://pagescms.org/docs/configuration/).
+# Edit the site at https://app.pagescms.org; this file only describes the forms.
+
+media:
+- name: uploads
+  label: Uploads
+  input: assets/uploads
+  output: /assets/uploads
+- name: graphics
+  label: Graphics
+  input: assets/Graphics
+  output: /assets/Graphics
+- name: headshots
+  label: Headshots
+  input: assets/Headshots
+  output: /assets/Headshots
+content:
+- name: pages
+  label: Pages
+  type: collection
+  path: _site_pages
+  format: yaml-frontmatter
+  filename: '{primary}.md'
+  view:
+    fields:
+    - title
+    - permalink
+  fields:
+  - name: title
+    label: Page title
+    type: string
+    required: true
+  - name: permalink
+    label: Web address
+    type: string
+    required: true
+    description: Home is /. Other pages end in .html, e.g. /about.html. Add it to the menu in Settings.
+  - name: description
+    label: Search engine description
+    type: text
+  - name: sections
+    label: Sections (drag to reorder)
+    type: block
+    list: true
+    blockKey: type
+    blocks:
+    - name: hero
+      label: Hero banner
+      fields:
+      - name: size
+        label: Size
+        type: select
+        default: banner
+        options:
+          values:
+          - value: big
+            label: Big, animated (home)
+          - value: banner
+            label: Short banner (inner pages)
+      - name: eyebrow
+        label: Small line above title
+        type: string
+      - name: title_line_1
+        label: Title
+        type: string
+        required: true
+      - name: title_line_2
+        label: Title
+        highlighted part: null
+        type: string
+      - name: text
+        label: Paragraph
+        type: text
+      - name: button_text
+        label: Button text
+        type: string
+      - name: button_link
+        label: Button link
+        type: string
+      - name: anchor
+        label: Link name
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
+    - name: carousel
+      label: Featured carousel (events and passes marked Featured)
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: kicker
+        label: Small text beside heading
+        type: string
+      - name: anchor
+        label: Link name (for /#name links in the menu)
+        type: string
+        description: Lowercase, no spaces, e.g. shows
+      - name: empty_text
+        label: Text shown when there is nothing to list
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
+      - name: button_text
+        label: Button text
+        type: string
+        default: Get tickets
+    - name: passes
+      label: Passes / tickets
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: kicker
+        label: Small text beside heading
+        type: string
+      - name: anchor
+        label: Link name (for /#name links in the menu)
+        type: string
+        description: Lowercase, no spaces, e.g. shows
+      - name: empty_text
+        label: Text shown when there is nothing to list
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
+    - name: events
+      label: Event cards
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: kicker
+        label: Small text beside heading
+        type: string
+      - name: anchor
+        label: Link name (for /#name links in the menu)
+        type: string
+        description: Lowercase, no spaces, e.g. shows
+      - name: empty_text
+        label: Text shown when there is nothing to list
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
+      - name: types
+        label: Show these event types (leave empty for all)
+        type: select
+        options:
+          multiple: true
+          values:
+          - Show
+          - Workshop
+          - Panel
+      - name: tint
+        label: Card colors
+        type: select
+        default: show
+        options:
+          values:
+          - value: show
+            label: Shows palette
+          - value: work
+            label: Workshops palette
+      - name: button_text
+        label: Button text
+        type: string
+        default: Tickets
+    - name: schedule
+      label: Schedule (all events, by day and time)
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: kicker
+        label: Small text beside heading
+        type: string
+      - name: anchor
+        label: Link name (for /#name links in the menu)
+        type: string
+        description: Lowercase, no spaces, e.g. shows
+      - name: empty_text
+        label: Text shown when there is nothing to list
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
+      - name: button_text
+        label: Ticket button text
+        type: string
+    - name: people
+      label: People
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: kicker
+        label: Small text beside heading
+        type: string
+      - name: anchor
+        label: Link name (for /#name links in the menu)
+        type: string
+        description: Lowercase, no spaces, e.g. shows
+      - name: empty_text
+        label: Text shown when there is nothing to list
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
+      - name: category
+        label: Show people in this category
+        type: select
+        options:
+          values:
+          - Organizer
+          - Headliner
+          - Team
+          - Stand-Up
+          - Stand-Up Feature
+          - Solo
+          - Special Thanks
+      - name: style
+        label: Layout
+        type: select
+        default: cards
+        options:
+          values:
+          - value: cards
+            label: Photo cards
+          - value: names
+            label: Names list
+    - name: sponsors
+      label: Sponsor logos
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: kicker
+        label: Small text beside heading
+        type: string
+      - name: anchor
+        label: Link name (for /#name links in the menu)
+        type: string
+        description: Lowercase, no spaces, e.g. shows
+      - name: empty_text
+        label: Text shown when there is nothing to list
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
+    - name: text
+      label: Text
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: kicker
+        label: Small text beside heading
+        type: string
+      - name: anchor
+        label: Link name (for /#name links in the menu)
+        type: string
+        description: Lowercase, no spaces, e.g. shows
+      - name: empty_text
+        label: Text shown when there is nothing to list
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
+      - name: body
+        label: Text
+        type: rich-text
+- name: events
+  label: Events
+  type: collection
+  path: _events
+  format: yaml-frontmatter
+  filename: '{primary}.md'
+  view:
+    fields:
+    - title
+    - event_type
+    - date
+    - start
+    - featured
+    default:
+      sort: date
+      order: asc
+  fields:
+  - name: title
+    label: Name
+    type: string
+    required: true
+  - name: event_type
+    label: Type
+    type: select
+    required: true
+    options:
+      values:
+      - Show
+      - Workshop
+      - Panel
+  - name: date
+    label: Day
+    type: date
+    description: Add the day's label and color in Settings › Days.
+  - name: start
+    label: Start time (e.g. 7:30 PM)
+    type: string
+    pattern:
+      regex: ^(1[0-2]|[1-9]):[0-5][0-9] ?([AaPp][Mm])$
+      message: Write times like 7:30 PM
+  - name: end
+    label: End time (e.g. 9:00 PM)
+    type: string
+    pattern:
+      regex: ^(1[0-2]|[1-9]):[0-5][0-9] ?([AaPp][Mm])$
+      message: Write times like 7:30 PM
+  - name: venue
+    label: Venue
+    type: string
+  - name: description
+    label: Description
+    type: text
+  - name: image
+    label: Image
+    type: image
+    options:
+      media: graphics
+  - name: link
+    label: Ticket link (Eventbrite etc.)
+    type: string
+  - name: tags
+    label: Badges (e.g. Selling fast)
+    type: string
+    list: true
+  - name: highlight_first_tag
+    label: Highlight the first badge
+    type: boolean
+    default: false
+  - name: featured
+    label: Show in Featured carousel
+    type: boolean
+    default: false
+  - name: order
+    label: Order (only used when there's no day)
+    type: number
+  - name: published
+    label: Show on site
+    type: boolean
+    default: true
+- name: people
+  label: People
+  type: collection
+  path: _people
+  format: yaml-frontmatter
+  filename: '{primary}.md'
+  view:
+    fields:
+    - title
+    - categories
+    - order
+  fields:
+  - name: title
+    label: Name
+    type: string
+    required: true
+  - name: categories
+    label: Categories (pick one or more)
+    type: select
+    options:
+      multiple: true
+      values:
+      - Organizer
+      - Headliner
+      - Team
+      - Stand-Up
+      - Stand-Up Feature
+      - Solo
+      - Special Thanks
+  - name: description
+    label: Bio
+    type: text
+  - name: image
+    label: Photo
+    type: image
+    options:
+      media: headshots
+  - name: link
+    label: Website or social link
+    type: string
+  - name: order
+    label: Order (lower comes first)
+    type: number
+  - name: published
+    label: Show on site
+    type: boolean
+    default: true
+- name: passes
+  label: Passes
+  type: collection
+  path: _passes
+  format: yaml-frontmatter
+  filename: '{primary}.md'
+  view:
+    fields:
+    - title
+    - tier
+    - order
+  fields:
+  - name: title
+    label: Name
+    type: string
+    required: true
+  - name: tier
+    label: Ticket style
+    type: select
+    default: Silver
+    options:
+      values:
+      - Silver
+      - Gold
+      - Fire
+  - name: description
+    label: Description
+    type: text
+  - name: link
+    label: Buy link
+    type: string
+  - name: button_text
+    label: Button text
+    type: string
+    default: Buy on Eventbrite
+  - name: flag
+    label: Flag on top (e.g. Best value)
+    type: string
+  - name: admit
+    label: Stub text (e.g. Admit One)
+    type: string
+  - name: featured
+    label: Show in Featured carousel
+    type: boolean
+    default: false
+  - name: order
+    label: Order (lower comes first)
+    type: number
+  - name: published
+    label: Show on site
+    type: boolean
+    default: true
+- name: sponsors
+  label: Sponsors
+  type: collection
+  path: _sponsors
+  format: yaml-frontmatter
+  filename: '{primary}.md'
+  view:
+    fields:
+    - title
+    - order
+  fields:
+  - name: title
+    label: Name
+    type: string
+    required: true
+  - name: image
+    label: Logo
+    type: image
+    options:
+      media: uploads
+  - name: link
+    label: Website
+    type: string
+  - name: order
+    label: Order (lower comes first)
+    type: number
+  - name: published
+    label: Show on site
+    type: boolean
+    default: true
+- name: settings
+  label: Site settings
+  type: file
+  path: _data/settings.yml
+  format: yaml
+  fields:
+  - name: site_name
+    label: Site name / logo text
+    type: string
+  - name: brand_mark
+    label: Logo character
+    type: string
+  - name: description
+    label: Default search engine description
+    type: text
+  - name: nav
+    label: Menu links
+    type: object
+    list: true
+    fields:
+    - name: label
+      label: Label
+      type: string
+    - name: link
+      label: Link (e.g. /schedule.html or /#shows)
+      type: string
+  - name: footer_text
+    label: Footer text
+    type: string
+  - name: ticket_fallback_link
+    label: Where ticket buttons go when an event has no link
+    type: string
+  - name: schedule_button_text
+    label: Schedule ticket button text
+    type: string
+  - name: days
+    label: Days
+    type: object
+    list: true
+    fields:
+    - name: date
+      label: Date
+      type: date
+    - name: label
+      label: Label (e.g. Saturday
+      May 29): null
+      type: string
+    - name: color
+      label: Color
+      type: string
+      description: 'Hex color like #FF3D1C'

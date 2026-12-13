@@ -1,0 +1,38 @@
+---
+title: Home
+permalink: /
+sections:
+  - type: hero
+    size: big
+    anchor: top
+    eyebrow: 2027 · Year of the Fire Goat
+    title_line_1: Pan Asian
+    title_line_2: Comedy Con
+    text: Improv made by everyone, for everyone. Workshops, house teams, and shows that burn a little brighter.
+    button_text: See What's On
+    button_link: /#shows
+  - type: carousel
+    heading: Featured
+    kicker: This season
+    empty_text: Featured events coming soon.
+  - type: passes
+    anchor: passes
+    heading: Passes
+    kicker: Ways in
+    empty_text: Passes go on sale soon.
+  - type: events
+    anchor: shows
+    heading: Shows
+    kicker: On stage
+    types: [Show]
+    tint: show
+    empty_text: Shows announced soon.
+  - type: events
+    anchor: workshops
+    heading: Workshops
+    kicker: Learn the craft
+    types: [Workshop, Panel]
+    tint: work
+    button_text: Details
+    empty_text: Workshops announced soon.
+---

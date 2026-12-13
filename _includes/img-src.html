@@ -1,0 +1,3 @@
+{%- comment -%} Turns an image path from the CMS into a safe URL. External links pass through untouched. {%- endcomment -%}
+{%- assign _src = include.src | strip -%}
+{%- if _src contains "://" -%}{{ _src }}{%- else -%}{{ _src | relative_url | replace: " ", "%20" }}{%- endif -%}

@@ -1,0 +1,21 @@
+{%- assign b = include.block -%}
+{%- if b.size == "banner" -%}
+<header class="page-hero"{% if b.anchor %} id="{{ b.anchor }}"{% endif %}>
+  <canvas id="scales" data-static aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    {% if b.eyebrow %}<span class="eyebrow">{{ b.eyebrow }}</span>{% endif %}
+    <h1>{{ b.title_line_1 }}{% if b.title_line_2 %} <span class="hot">{{ b.title_line_2 }}</span>{% endif %}</h1>
+    {% if b.text %}<p>{{ b.text }}</p>{% endif %}
+  </div>
+</header>
+{%- else -%}
+<header class="hero" id="{{ b.anchor | default: 'top' }}">
+  <canvas id="scales" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    {% if b.eyebrow %}<span class="eyebrow">{{ b.eyebrow }}</span>{% endif %}
+    <h1>{{ b.title_line_1 }}{% if b.title_line_2 %}<br><span class="hot">{{ b.title_line_2 }}</span>{% endif %}</h1>
+    {% if b.text %}<p>{{ b.text }}</p>{% endif %}
+    {% if b.button_text %}<a class="hero-cta" href="{% if b.button_link contains '://' %}{{ b.button_link }}{% else %}{{ b.button_link | relative_url }}{% endif %}">{{ b.button_text }}</a>{% endif %}
+  </div>
+</header>
+{%- endif -%}

@@ -519,3 +519,12 @@ footer .mark{font-family:var(--display);font-size:17px;color:var(--molten);lette
 
 /* people page: neutral backdrop behind real photos (covers transparent PNGs) */
 .page-people .card-img.has-photo{background:var(--char-2)}
+
+/* ---------- CMS blocks ---------- */
+.sched-day-title{color:var(--day-color,var(--molten))}
+.block-empty{color:var(--paper-dim)}
+.prose{max-width:760px;color:var(--paper-dim)}
+.prose p+p,.prose ul,.prose ol{margin-top:1em}
+.prose ul,.prose ol{padding-left:1.3em}
+.prose a{color:var(--molten)}
+.card-body h3 a{text-decoration:none}

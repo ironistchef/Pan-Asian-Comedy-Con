@@ -1,0 +1,5 @@
+{%- assign b = include.block -%}
+<section class="section"{% if b.anchor %} id="{{ b.anchor }}"{% endif %}>
+  {% include section-head.html block=b %}
+  <div class="prose">{{ b.body | markdownify }}</div>
+</section>

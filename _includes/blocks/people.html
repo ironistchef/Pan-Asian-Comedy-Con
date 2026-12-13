@@ -1,0 +1,34 @@
+{%- assign b = include.block -%}
+{%- if b.category and b.category != "" -%}
+  {%- assign list = site.people | where_exp: "p", "p.categories contains b.category" | sort: "order", "last" -%}
+{%- else -%}
+  {%- assign list = site.people | sort: "order", "last" -%}
+{%- endif -%}
+<section class="section"{% if b.anchor %} id="{{ b.anchor }}"{% endif %}>
+  {% include section-head.html block=b %}
+  {%- if list.size == 0 %}
+  {% include empty.html text=b.empty_text %}
+  {%- elsif b.style == "names" %}
+  <div class="thanks-list">
+    {%- for p in list %}
+    <div class="thanks-item">
+      <span class="thanks-name">{{ p.title }}</span>
+      {% if p.description and p.description != "" %}<span class="thanks-desc">{{ p.description }}</span>{% endif %}
+    </div>
+    {%- endfor %}
+  </div>
+  {%- else %}
+  <div class="grid">
+    {%- for p in list %}
+    {%- assign n = forloop.index0 | modulo: 3 | plus: 1 %}
+    <article class="card person">
+      <div class="card-img t-work-{{ n }}{% if p.image %} has-photo{% endif %}">{% if p.image %}<img src="{% include img-src.html src=p.image %}" alt="{{ p.title }}" loading="lazy">{% else %}<span class="glyph">{% include glyph.html i=forloop.index0 %}</span>{% endif %}</div>
+      <div class="card-body">
+        <h3>{% if p.link and p.link != "" %}<a href="{{ p.link }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3>
+        <p>{{ p.description }}</p>
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+</section>
