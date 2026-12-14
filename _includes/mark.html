@@ -1,17 +1,10 @@
-{%- comment -%} The logo mark: a laughing face that is also a candle; the three flames are the three regions.
-  Drawn as SVG so it takes the theme color. Upload the official file in Site settings › Logo to replace it.
-  Params: class, title (accessible name; omit for decorative). {%- endcomment -%}
-{%- if site.data.settings.logo and site.data.settings.logo != "" and include.allow_image -%}
-<img class="{{ include.class }}" src="{% include img-src.html src=site.data.settings.logo %}" alt="{{ include.title | default: '' }}">
-{%- else -%}
-<svg class="{{ include.class }}" viewBox="0 0 370 520" {% if include.title %}role="img" aria-label="{{ include.title }}"{% else %}aria-hidden="true" focusable="false"{% endif %}>
-  <g class="flames">
-    <path class="flame flame-l" d="M40 158 L170 372 L156 381 L14 272 Z"/>
-    <path class="flame flame-c" d="M86 6 C166 108 204 238 199 372 L182 380 C132 268 74 160 86 6 Z"/>
-    <path class="flame flame-r" d="M268 186 L304 196 L229 368 L217 361 Z"/>
-  </g>
-  <path class="bowl" d="M62 442 C150 410 262 386 352 380 C338 462 262 518 176 515 C120 512 78 482 62 442 Z"/>
-  <path class="teeth" d="M104 449 C172 428 232 420 262 419 L152 462 C126 464 110 459 104 449 Z"/>
-  <path class="curl" d="M292 368 C318 361 344 361 362 366 L356 376 C338 371 316 371 296 377 Z"/>
+{%- comment -%} The logo mark (from the official logo file): a laughing face that is also a candle; three flames = three regions.
+  Ink parts follow currentColor, the white cut-outs follow --cut. Params: class, title. {%- endcomment -%}
+<svg class="mark {{ include.class }}" viewBox="20 4 242 352" {% if include.title %}role="img" aria-label="{{ include.title }}"{% else %}aria-hidden="true" focusable="false"{% endif %}>
+  <path d="M41.4146 108.714L129.466 260.204L27.3038 185.142L41.4146 108.714Z" class="ink flame flame-l"/>
+  <path d="M132.614 232.423C132.614 232.423 69.6099 57.0936 74.6225 9.09832C91.8359 23.4698 128.073 61.6663 135.317 99.4805C142.56 137.295 136.533 203.865 132.614 232.423Z" class="ink flame flame-c"/>
+  <path d="M218.354 137.079L162.096 248.151L175.701 125.034L218.354 137.079Z" class="ink flame flame-r"/>
+  <path d="M227.661 267.897C212.005 267.735 133.196 268.45 64.4049 297.22C62.7407 297.916 62.0824 299.922 63.0413 301.45C80.2725 328.905 114.534 359.024 165.651 348.096C216.625 337.198 230.102 296.033 230.461 270.773C230.484 269.183 229.252 267.914 227.661 267.897Z" class="ink"/>
+  <path d="M226.578 318.932C226.578 318.932 265.145 266.403 252.489 255.789C247.009 250.541 214.082 251.125 209.096 252.809C213.343 255.943 238.143 257.983 241.025 264.104C245.251 273.079 227.749 313.738 226.578 318.932Z" class="ink"/>
+  <path d="M103.65 323.874C103.65 323.874 88.2639 311.624 84.5573 303.452C115.704 290.228 170.863 281.384 187.08 282.999C187.08 282.999 124.228 303.119 106.616 311.135L103.65 323.874Z" class="cut"/>
 </svg>
-{%- endif -%}
