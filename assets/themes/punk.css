@@ -226,3 +226,11 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .ticker-dot{background:var(--accent)}
 .hero-facts{position:relative;z-index:3;background-color:var(--paper);background-image:var(--fibers)}
 @media (max-width:700px){.punk-poster{height:auto;aspect-ratio:1590/686}}
+
+/* gallery: hard black frames, photos start two-tone and go full color on hover */
+.gallery-item a{border:var(--bw) solid var(--ink);background:var(--accent)}
+.gallery-item img{filter:grayscale(1) contrast(1.4);mix-blend-mode:multiply}
+.gallery-item a:hover img{filter:none;mix-blend-mode:normal}
+.gallery-item figcaption{font-family:var(--f-label);font-weight:600;font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase}
+.gallery-masonry .gallery-item:nth-child(4n+2) a{box-shadow:8px 8px 0 var(--ink)}
+.gallery-masonry .gallery-item:nth-child(4n) a{box-shadow:8px 8px 0 var(--accent)}

@@ -1,0 +1,20 @@
+{%- comment -%} Photo gallery. Pictures open full size in a viewer (arrow keys / swipe buttons, Esc to close). {%- endcomment -%}
+{%- assign b = include.block -%}
+{%- assign pics = b.images | where_exp: "i", "i.image" -%}
+<section class="section"{% if b.anchor %} id="{{ b.anchor }}"{% endif %}>
+  {% include section-head.html block=b %}
+  {% if b.intro and b.intro != "" %}<p class="block-intro prose">{{ b.intro }}</p>{% endif %}
+  {%- if pics.size == 0 %}
+  {% include empty.html text=b.empty_text %}
+  {%- else %}
+  <div class="gallery gallery-{{ b.layout | default: 'masonry' }}" data-gallery>
+    {%- for i in pics %}
+    {%- capture src %}{% include img-src.html src=i.image %}{% endcapture %}
+    <figure class="gallery-item">
+      <a href="{{ src }}" data-lightbox data-caption="{{ i.caption | escape }}{% if i.credit and i.credit != '' %} · {{ i.credit | escape }}{% endif %}"><img src="{{ src }}" alt="{{ i.caption | default: '' | escape }}" loading="lazy"></a>
+      {% if i.caption and i.caption != "" or i.credit and i.credit != "" %}<figcaption>{{ i.caption }}{% if i.credit and i.credit != "" %} <span class="gallery-credit">{{ i.credit }}</span>{% endif %}</figcaption>{% endif %}
+    </figure>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+</section>

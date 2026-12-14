@@ -38,6 +38,11 @@ content:
   - name: description
     label: Search engine description
     type: text
+  - name: published
+    label: Show this page
+    type: boolean
+    default: true
+    description: Untick to switch the page off. It disappears from the site and from the menu until you tick it again.
   - name: hide_sponsor_strip
     label: Hide the sponsor strip at the bottom of this page
     type: boolean
@@ -371,6 +376,54 @@ content:
         label: Hide this section
         type: boolean
         default: false
+    - name: gallery
+      label: Photo gallery
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: kicker
+        label: Small text beside heading
+        type: string
+      - name: intro
+        label: Short intro (optional)
+        type: text
+      - name: layout
+        label: Layout
+        type: select
+        default: masonry
+        options:
+          values:
+          - value: masonry
+            label: Natural shapes (photos keep their proportions)
+          - value: grid
+            label: Even squares
+      - name: images
+        label: Photos (drag to reorder)
+        type: object
+        list: true
+        fields:
+        - name: image
+          label: Photo
+          type: image
+          options:
+            media: uploads
+        - name: caption
+          label: Caption
+          type: string
+        - name: credit
+          label: Photo credit
+          type: string
+      - name: anchor
+        label: Link name (for /#name links in the menu)
+        type: string
+      - name: empty_text
+        label: Text shown when there are no photos
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
     - name: text
       label: Text
       fields:
@@ -634,9 +687,20 @@ content:
     options:
       values:
       - value: news
-        label: News post (our own update, gets its own page)
+        label: News post (our own update)
       - value: mention
-        label: Press mention (links out to the article)
+        label: Press mention (coverage by someone else)
+  - name: open_as
+    label: When someone clicks it
+    type: select
+    default: page
+    options:
+      values:
+      - value: page
+        label: Open as an article page on our site
+      - value: link
+        label: Link straight out to the article
+    description: Article pages show the full post below. If you also add a link, the page ends with "Read the full story" pointing there.
   - name: outlet
     label: Publication (for press mentions, e.g. Time Out)
     type: string
@@ -652,7 +716,7 @@ content:
     options:
       media: uploads
   - name: body
-    label: Full post (news posts only)
+    label: Full article (used when it opens as a page on our site)
     type: rich-text
   - name: published
     label: Show on site

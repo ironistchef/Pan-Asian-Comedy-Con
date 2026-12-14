@@ -143,3 +143,10 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 /* no logo in the home header either: just the light and the words */
 .hero-lockup{display:none}
 .hero-main{justify-content:center}
+
+/* gallery: quiet, soft gray until hover */
+.gallery-item img{filter:grayscale(.85)}
+.gallery-item a:hover img{filter:none}
+.gallery-item figcaption{font-family:var(--f-label);font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lightbox::backdrop{background:rgba(238,237,234,.94)}
+.lightbox figcaption{color:var(--ink)}

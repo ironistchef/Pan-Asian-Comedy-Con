@@ -32,6 +32,7 @@ var l=document.getElementById('look-css');l.href=l.dataset.base+q+'.css?v='+l.da
     <a class="brand" href="{{ '/' | relative_url }}">{% include lockup.html class="brand-lockup" title=s.site_name %}</a>
     <ul class="nav-links">
       {%- for item in s.nav %}
+      {%- capture shown %}{% include nav-shown.html link=item.link %}{% endcapture %}{% if shown != "yes" %}{% continue %}{% endif %}
       <li><a href="{% if item.link contains '://' %}{{ item.link }}{% else %}{{ item.link | relative_url }}{% endif %}"{% if item.link == page.permalink %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
       {%- endfor %}
     </ul>
@@ -52,6 +53,7 @@ var l=document.getElementById('look-css');l.href=l.dataset.base+q+'.css?v='+l.da
     <div class="footer-side">
       <ul class="footer-links">
         {%- for item in s.nav %}
+      {%- capture shown %}{% include nav-shown.html link=item.link %}{% endcapture %}{% if shown != "yes" %}{% continue %}{% endif %}
         <li><a href="{% if item.link contains '://' %}{{ item.link }}{% else %}{{ item.link | relative_url }}{% endif %}">{{ item.label }}</a></li>
         {%- endfor %}
       </ul>
