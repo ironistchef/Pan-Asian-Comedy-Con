@@ -15,7 +15,7 @@ sitemap: false
   body{font:600 13px/1.2 ui-monospace,Menlo,monospace;background:#111;color:#eee;height:100vh;display:flex;flex-direction:column}
   header{display:flex;gap:16px;align-items:center;padding:10px 14px;flex-wrap:wrap}
   header a{color:#eee}
-  .panes{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 6px 6px}
+  .panes{flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:0 6px 6px}
   .pane{display:flex;flex-direction:column;min-height:0}
   .pane p{padding:6px 2px;text-transform:uppercase;letter-spacing:.06em}
   iframe{flex:1;width:100%;border:0;background:#fff;border-radius:4px}
@@ -28,10 +28,12 @@ sitemap: false
   <span>Both panes are the same live site and CMS content. Scroll and click in either.</span>
   <a href="{{ '/' | relative_url }}?look=punk" target="_blank">Open 1 full screen</a>
   <a href="{{ '/' | relative_url }}?look=sunny" target="_blank">Open 2 full screen</a>
+  <a href="{{ '/' | relative_url }}?look=zen" target="_blank">Open 3 full screen</a>
 </header>
 <div class="panes">
   <div class="pane"><p>1 · Punk paper</p><iframe src="{{ '/' | relative_url }}?look=punk" title="Direction 1, punk paper"></iframe></div>
   <div class="pane"><p>2 · Sunny deadpan</p><iframe src="{{ '/' | relative_url }}?look=sunny" title="Direction 2, sunny deadpan"></iframe></div>
+  <div class="pane"><p>3 · Zen surreal</p><iframe src="{{ '/' | relative_url }}?look=zen" title="Direction 3, zen surreal"></iframe></div>
 </div>
 </body>
 </html>

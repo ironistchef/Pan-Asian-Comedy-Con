@@ -311,3 +311,5 @@ h1,h2,h3,.fact-value,.tk-admit,.sched-name,.thanks-name,.sponsor-initial{font-fa
   .ticker-track,.riso-ink .flame,.hero-main>.tape{animation:none}
   .card,.ticket{transition:none}
 }
+.look-switch a{white-space:nowrap}
+@media (max-width:520px){.look-switch{left:8px;right:8px;bottom:8px;overflow-x:auto}.look-switch span{display:none}}

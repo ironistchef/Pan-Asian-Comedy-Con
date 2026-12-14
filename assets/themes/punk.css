@@ -334,3 +334,5 @@ h1,h2,h3,.btn,.card-link,.nav-links a,.nav-cta,.fact-value,.tk-admit,.sched-name
 .look-switch span{padding:0 8px;opacity:.6}
 .look-switch a{color:var(--paper);text-decoration:none;padding:8px 10px}
 .look-switch a[aria-current]{background:var(--accent);color:var(--on-accent)}
+.look-switch a{white-space:nowrap}
+@media (max-width:520px){.look-switch{left:8px;right:8px;bottom:8px;overflow-x:auto}.look-switch span{display:none}}
