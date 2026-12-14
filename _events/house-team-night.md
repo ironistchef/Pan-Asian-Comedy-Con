@@ -1,6 +1,13 @@
 ---
-order: 2
 title: House Team Night
 event_type: Show
-description: Two teams, two half-hour sets, zero plans. The heart of the club, every Saturday.
+date: 2026-12-14
+description: >-
+  Two teams, two half-hour sets, zero plans. The heart of the club, every
+  Saturday.
+image: /assets/Graphics/m-hero.png
+highlight_first_tag: false
+featured: false
+order: 2
+published: true
 ---
