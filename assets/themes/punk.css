@@ -336,3 +336,139 @@ h1,h2,h3,.btn,.card-link,.nav-links a,.nav-cta,.fact-value,.tk-admit,.sched-name
 .look-switch a[aria-current]{background:var(--accent);color:var(--on-accent)}
 .look-switch a{white-space:nowrap}
 @media (max-width:520px){.look-switch{left:8px;right:8px;bottom:8px;overflow-x:auto}.look-switch span{display:none}}
+
+/* =====================================================================
+   Festival edition (Dec 2026)
+   Same paper, ink and red, run like an official film-festival site:
+   straight lines, hairline rules, calm type, no tape, no wobble.
+   Everything below overrides the louder rules above.
+   ===================================================================== */
+:root{--label:"Inter",system-ui,sans-serif}
+body{font-size:17px;line-height:1.6}
+body::after{opacity:.07}
+.tape,.kicker,.badge,.fact-label,.press-meta,.tk-tier,.tk-serial,.sched-time,.pill,.carousel-counter,.slide-num,.footer-bottom,.ticker,.sponsor figcaption,.contact-list dt,.block-empty,.sponsor-strip-head,.tk-flag{font-family:var(--label);font-weight:600;letter-spacing:.14em}
+h1,h2,h3,.fact-value,.tk-admit,.sched-name,.thanks-name,.sponsor-initial{letter-spacing:.01em}
+.nav-links a,.nav-cta,.btn,.hero-cta,.card-link,.tk-link,.sched-btn,.footer-links a,.contact-list dd{font-family:var(--label);font-weight:600;letter-spacing:.1em}
+
+/* eyebrow labels: a small red rule, not tape */
+.tape{background:none;color:var(--ink);transform:none;clip-path:none;padding:0;font-size:12px;display:inline-flex;align-items:center;gap:12px}
+.tape::before{content:"";width:28px;height:2px;background:var(--accent)}
+
+/* nav */
+.nav{padding:16px var(--pad);border-bottom:1px solid var(--ink);gap:28px}
+.brand-lockup{width:104px}
+.nav-links{gap:2px}
+.nav-links a{font-size:12.5px;padding:8px 12px}
+.nav-links a:hover,.nav-links a[aria-current="page"]{background:none;color:var(--accent)}
+.nav-cta{font-size:12.5px;padding:12px 20px;transform:none;box-shadow:none}
+.nav-cta:hover{transform:none;box-shadow:none;background:var(--ink);color:var(--paper)}
+.nav-toggle{border-width:1px}
+.nav-toggle span{height:2px}
+@media (max-width:1120px){.nav-links a{font-size:15px;padding:14px 0;border-top:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}}
+
+/* buttons */
+.btn,.hero-cta{font-size:13px;padding:16px 26px;box-shadow:none;transform:none}
+.btn:hover,.hero-cta:hover{transform:none;box-shadow:none;background:var(--accent);color:var(--on-accent)}
+.stamp,.stamp:hover{transform:none}
+.card-link{font-size:12.5px;background:none;padding:0 0 4px;border-bottom:1px solid currentColor}
+.card-link:hover{color:var(--accent);background:none}
+
+/* home hero: logo as a clean seal, no riso offset */
+.hero{border-bottom:1px solid var(--ink)}
+.hero-main{padding:clamp(56px,8vw,120px) var(--pad) clamp(56px,7vw,96px);gap:clamp(32px,5vw,88px)}
+.riso .riso-red{display:none}
+.hero-logo{max-width:640px}
+.riso-ink .flame{animation:none}
+.lede{color:var(--ink-2)}
+.tape-ticker{transform:none;margin:0;box-shadow:none;background:var(--ink);color:var(--paper);padding:13px 0;font-size:12px}
+.ticker-dot{width:4px;height:4px;background:var(--accent)}
+.hero-facts{border-top:0;margin-top:0}
+.hero-facts li{border-right:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.hero-facts li>a,.hero-facts li:not(:has(a)){padding:26px var(--pad) 28px}
+.fact-label{font-size:11px}
+.fact-value{font-size:clamp(22px,2vw,28px)}
+
+/* inner page hero */
+.page-hero{border-bottom:1px solid var(--ink);padding:clamp(64px,9vw,128px) var(--pad) clamp(40px,5vw,64px)}
+.page-hero h1{text-shadow:none;font-size:clamp(56px,8.5vw,128px);line-height:.92;margin-top:22px}
+.page-hero h1 .hot{text-shadow:none}
+.page-hero-mark{transform:none;width:clamp(56px,6vw,88px)}
+
+/* sections */
+.section-head{border-bottom:1px solid var(--ink);padding-bottom:16px;margin-bottom:clamp(32px,4vw,52px)}
+.section-head h2{font-size:clamp(40px,5vw,72px);line-height:.95}
+.section-head .kicker{font-size:11px}
+.block-empty{border:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.prose a{background-size:100% 1px}
+.badge{border-width:1px;font-size:10px;padding:4px 8px}
+
+/* images: clean, not photocopied */
+.card-img img,.slide-art img,.press-img img{filter:none;mix-blend-mode:normal}
+.card:hover .card-img img,.slide:hover .slide-art img{filter:none}
+
+/* cards */
+.card:nth-child(n){transform:none}
+.card-img{border:0;margin-bottom:20px;overflow:hidden}
+.card-img::after{display:none}
+.card-img img{transition:transform .5s}
+.card:hover .card-img img{transform:scale(1.03)}
+.card-body h3{font-size:clamp(24px,2.1vw,30px);line-height:1}
+
+/* carousel */
+.slide{border:0;box-shadow:none;background:color-mix(in srgb,var(--paper) 70%,#fff)}
+.slide-art{border-right:0}
+.slide-num{font-size:11px;padding:5px 8px}
+.slide-body h3{font-size:clamp(36px,4vw,60px);line-height:.95}
+.c-btn{width:48px;height:48px;border-width:1px;border-radius:50%;font-size:16px;background:transparent}
+@media (max-width:820px){.slide-art{border-bottom:0}}
+
+/* passes */
+.ticket,.ticket:nth-child(odd),.ticket:nth-child(even){transform:none;border-width:1px}
+.ticket:hover{transform:none;border-color:var(--accent)}
+.tk-body h3{font-size:clamp(32px,2.8vw,40px);line-height:.95}
+.tk-link{font-size:12.5px;border-bottom-width:1px;padding-bottom:3px}
+.tk-stub{border-top:1px solid currentColor}
+.tk-admit{font-family:var(--label);font-weight:600;font-size:12px;letter-spacing:.14em}
+.tk-barcode{display:none}
+.tk-flag{transform:translateY(-50%);font-size:10px;padding:5px 10px}
+
+/* schedule */
+.sched-day-title{transform:none;background:none;color:var(--ink);padding:0 0 12px;font-size:clamp(28px,3vw,40px);border-bottom:2px solid var(--day-color);display:block;margin-bottom:0}
+.sched-row{border-bottom:1px solid color-mix(in srgb,var(--ink) 20%,transparent);padding:22px 0}
+.sched-time{font-size:12px}
+.sched-name{font-size:clamp(22px,2.2vw,28px)}
+.pill{border-width:1px;font-size:10px}
+.sched-btn{font-size:12px;padding:11px 18px;box-shadow:none}
+.sched-btn:hover{box-shadow:none}
+
+/* people */
+.thanks-item{border-bottom:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+.thanks-name{font-size:20px}
+
+/* sponsors */
+.sponsor-logo{border:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.sponsor-link:hover .sponsor-logo{background:color-mix(in srgb,var(--paper) 60%,#fff);border-color:var(--ink)}
+.sponsors-small .sponsor-logo{border-width:1px}
+.sponsor-strip{border-top:1px solid var(--ink)}
+
+/* call to action */
+.cta-inner{transform:none;box-shadow:none;border:0}
+.cta-inner h2{font-size:clamp(40px,5.5vw,80px);line-height:.95}
+.cta-inner .hero-cta{box-shadow:none}
+
+/* contact + press */
+.contact-list div{border-bottom:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+.contact-list dd{font-size:clamp(18px,2vw,26px);letter-spacing:.04em;text-transform:none;font-weight:500}
+.contact-list dd a{background-size:0 1px;background-position:0 100%}
+.contact-list dd a:hover{background-size:100% 1px}
+.press-item{border-bottom:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+.press-img{border:0}
+.press-body h3{font-size:clamp(26px,2.8vw,38px);line-height:1}
+.press-hero-img{border:0;filter:none}
+
+/* footer: straight edge */
+.footer{margin-top:0}
+.footer::before{display:none}
+.footer-links a{font-size:13px;line-height:2.4}
+.footer-bottom{border-top:1px solid #333;font-size:11px}
+.look-switch{box-shadow:0 6px 20px rgba(0,0,0,.25)}
