@@ -12,6 +12,7 @@
 {%- else -%}
 <header class="hero" id="{{ b.anchor | default: 'top' }}">
   <span class="hero-orb" aria-hidden="true"></span>
+  {% include punk-poster.html %}
   <div class="hero-art" aria-hidden="true">{% include mark.html class="hero-art-mark" %}</div>
   <div class="hero-main">
     {% include lockup.html class="hero-lockup" %}
