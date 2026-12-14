@@ -133,3 +133,10 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .look-switch a{border-radius:999px}
 .look-switch a[aria-current]{background:var(--ink);color:var(--bg)}
 @media (max-width:700px){.hero{min-height:calc(100svh - 62px)}.hero-facts{grid-template-columns:1fr 1fr}.hero-facts li{border-bottom:1px solid var(--line)}.hero-orb{bottom:250px;--orb-y:58%}.hero-lockup{width:120px;margin-bottom:24px}}
+
+/* home header without the written title: the logo carries the name
+   (the title stays in the page for screen readers and search) */
+.hero-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero-lockup{width:clamp(200px,22vw,300px)}
+.hero-main .lede{font-size:var(--fs-h4);line-height:1.3;color:var(--ink)}
+.hero-copy{max-width:24em}
