@@ -11,7 +11,7 @@
   {%- if sorted_events.size == 0 %}
   {% include empty.html text=b.empty_text %}
   {%- else %}
-  <div class="grid">
+  <div class="grid grid-{{ tint }}">
     {%- for e in sorted_events %}
     {%- assign n = forloop.index0 | modulo: 3 | plus: 1 %}
     <article class="card">

@@ -42,16 +42,19 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 .card-link{border:0;padding:4px 0 6px;background:url(wc/wash-peony.svg) 0 100%/100% 9px no-repeat}
 .card-link:hover{color:var(--ink);background-image:url(wc/wash-saffron.svg)}
 
-/* home hero: watercolor dabs fill the whole header, one after another,
-   and the title sits on a paper label laid over them */
-.hero{border-bottom:0;background:url(wc/field.svg) center/cover no-repeat}
-.hero-art{display:none}
-.hero-main{padding-top:clamp(64px,9vw,128px);padding-bottom:clamp(64px,9vw,128px)}
-.hero-main>*{position:relative}
-.hero-main::before{content:"";position:absolute;z-index:0;left:calc(var(--pad) - 40px);top:calc(clamp(64px,9vw,128px) - 40px);bottom:calc(clamp(64px,9vw,128px) - 40px);width:min(620px,calc(100% - 2 * var(--pad) + 80px));background:var(--bg);box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(60,50,30,.35);animation:label-in .8s ease-out both}
-@keyframes label-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* home hero: watercolor dabs fill the header one after another, leaving
+   bare paper for the words and for the logo, which is painted in watercolor */
+.hero{border-bottom:0;background:url(wc/field.svg) 0 0/100% auto no-repeat}
+.hero-main{min-height:52.8vw;justify-content:center;padding-top:clamp(48px,6vw,96px);padding-bottom:clamp(48px,6vw,96px)}
+.hero-art{left:62vw;right:auto;top:17.7vw;transform:none;width:31vw;aspect-ratio:634/373;background:url(wc/logo.svg) center/contain no-repeat}
+.hero-art-mark{display:none}
 .hero-title .hot{color:var(--muted)}
-@media (max-width:900px){.hero-main::before{left:calc(var(--pad) - 18px);width:calc(100% - 2 * var(--pad) + 36px);top:calc(clamp(64px,9vw,128px) - 24px);bottom:calc(clamp(64px,9vw,128px) - 24px)}}
+@media (min-width:1600px){.hero-main{min-height:845px}}
+@media (max-width:900px){
+  .hero{background:url(wc/row.svg) 0 14px/auto 34px repeat-x}
+  .hero-main{min-height:0;padding-top:24px}
+  .hero-art{position:relative;left:auto;top:auto;width:min(84vw,460px);margin:64px auto 0}
+}
 .tape-ticker{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--muted);font-size:var(--fs-sm)}
 .ticker-dot{width:12px;height:12px;border-radius:0;background:url(wc/blot-jade.svg) center/contain no-repeat}
 .ticker-run>span:nth-child(4n+2) .ticker-dot{background-image:url(wc/blot-vermilion.svg)}
