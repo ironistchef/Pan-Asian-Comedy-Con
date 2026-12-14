@@ -200,3 +200,29 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
   .grid-work .card-body{grid-template-columns:1fr}
   .grid-work .card-body .card-link{grid-column:1;grid-row:auto;justify-self:start}
 }
+
+/* ---------- Home header: the logo as a full-bleed poster ---------- */
+/* The written title stays in the page for screen readers and search;
+   on screen the poster is the title. */
+.hero{background:var(--accent);border-bottom:0}
+.hero-main{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);padding:0}
+.hero-art{display:none}
+.punk-poster{display:block;width:100%;height:clamp(380px,72vh,760px);position:relative;z-index:1}
+.punk-poster .pp-red{fill:var(--accent)}
+.punk-poster .pp-ink{fill:var(--ink)}
+.punk-poster .pp-white{fill:var(--paper)}
+.pp-mark .jaw{transform-box:fill-box;transform-origin:96% 4%;animation:laugh 2.6s cubic-bezier(.3,1.6,.5,1) infinite}
+.pp-mark .flame{transform-box:fill-box;animation:burst-c 2.6s cubic-bezier(.2,1.8,.4,1) infinite}
+.pp-mark .flame-l{transform-origin:100% 100%;animation-name:burst-l}
+.pp-mark .flame-c{transform-origin:70% 100%}
+.pp-mark .flame-r{transform-origin:0 100%;animation-name:burst-r}
+/* subtle TV static so the poster feels alive */
+.hero::after{content:"";position:absolute;inset:-100%;z-index:2;pointer-events:none;background-image:var(--grain);background-size:180px 180px;opacity:.2;mix-blend-mode:overlay;animation:static .6s steps(6) infinite}
+.hero::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+@keyframes static{
+  0%{transform:translate(0,0)}17%{transform:translate(-8%,5%)}33%{transform:translate(6%,-9%)}
+  50%{transform:translate(-4%,11%)}67%{transform:translate(10%,3%)}83%{transform:translate(-11%,-6%)}100%{transform:translate(3%,8%)}}
+.tape-ticker{position:relative;z-index:3;font-size:var(--fs-lg);padding:14px 0;background:var(--ink);color:var(--paper);border-top:0;border-bottom:0}
+.ticker-dot{background:var(--accent)}
+.hero-facts{position:relative;z-index:3;background-color:var(--paper);background-image:var(--fibers)}
+@media (max-width:700px){.punk-poster{height:auto;aspect-ratio:1590/686}}
