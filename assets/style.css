@@ -47,9 +47,9 @@ a{color:inherit}
   font-family:var(--display);
   font-size:19px;letter-spacing:.08em;white-space:nowrap;
 }
-.nav-links{display:flex;gap:clamp(16px,3vw,36px);list-style:none}
+.nav-links{display:flex;gap:clamp(2px,.8vw,14px);list-style:none}
 .nav-links a{
-  position:relative;display:inline-block;padding:8px 16px;
+  position:relative;display:inline-block;padding:8px 12px;
   text-decoration:none;font-family:var(--display);
   font-size:16px;letter-spacing:.1em;color:var(--paper-dim);
   transition:color .2s;
@@ -393,17 +393,78 @@ footer .mark{font-family:var(--display);font-size:17px;color:var(--molten);lette
 /* ---------- People cards ---------- */
 .card.person .card-img{aspect-ratio:1/1}
 
-/* ---------- Sponsors ---------- */
-.sponsors{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
-.sponsor{
-  background:var(--char-2);min-height:130px;
-  display:grid;place-items:center;padding:26px;
-  transition:background .2s;
+/* ---------- Sponsors ----------
+   Every logo is toned to one palette: color is stripped (grayscale), then
+   multiplied onto a paper tile so white logo backgrounds disappear and
+   all marks read as the same ink. Change --logo-tile / --logo-ink to retint. */
+:root{--logo-tile:var(--paper);--logo-ink:var(--ink)}
+.sponsors{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.sponsor{display:flex;flex-direction:column;gap:12px;margin:0}
+.sponsor-logo{
+  background:var(--logo-tile);aspect-ratio:16/9;
+  display:grid;place-items:center;padding:22px;
+  isolation:isolate;transition:opacity .2s;
 }
-.sponsor img{max-height:72px;max-width:82%;object-fit:contain}
-.sponsor span{font-family:var(--display);font-size:21px;color:var(--paper-dim);letter-spacing:.08em}
-.sponsor-link{text-decoration:none}
-.sponsor-link:hover .sponsor{background:#2E190C}
+.sponsor-logo img{
+  max-height:72px;max-width:86%;object-fit:contain;
+  filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply;
+}
+.sponsor-initial{font-family:var(--display);font-size:44px;font-weight:700;color:var(--logo-ink)}
+.sponsor figcaption{
+  font-family:var(--display);font-size:17px;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--paper-dim);
+}
+.sponsor-link{text-decoration:none;color:inherit}
+.sponsor-link:hover .sponsor-logo{opacity:.82}
+.sponsor-link:hover figcaption{color:var(--paper)}
+
+/* Sponsor strip above the footer on every page */
+.sponsor-strip{
+  border-top:1px solid var(--line-soft);
+  padding:40px clamp(20px,5vw,64px);max-width:1280px;margin:0 auto;
+}
+.sponsor-strip-head{
+  display:inline-block;margin-bottom:18px;text-decoration:none;color:var(--paper-dim);
+  font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;
+}
+.sponsor-strip-head:hover{color:var(--paper)}
+.sponsors-small{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.sponsors-small .sponsor-logo{padding:14px}
+.sponsors-small .sponsor-logo img{max-height:40px}
+.sponsors-small .sponsor-initial{font-size:28px}
+.sponsors-small figcaption{font-size:13px}
+
+/* ---------- Call to action (GoFundMe etc.) ---------- */
+.cta-inner{border:1px solid var(--line-soft);padding:clamp(28px,5vw,56px);text-align:center}
+.cta-inner h2{font-family:var(--display);font-weight:600;font-size:clamp(34px,4.5vw,52px);letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.cta-inner p{color:var(--paper-dim);max-width:52ch;margin:14px auto 26px}
+
+/* ---------- Contact ---------- */
+.contact{display:grid;gap:32px;max-width:760px}
+.contact-list{display:grid;gap:0}
+.contact-list div{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line-soft)}
+.contact-list dt{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--paper-dim);font-weight:600;padding-top:4px}
+.contact-list dd{font-family:var(--display);font-size:24px;letter-spacing:.03em}
+.contact-list a{color:var(--paper);text-decoration:none;border-bottom:1px solid var(--line-soft)}
+.contact-list a:hover{border-color:var(--paper)}
+@media (max-width:540px){.contact-list div{grid-template-columns:1fr;gap:4px}}
+
+/* ---------- Press ---------- */
+.press-list{display:grid;gap:0}
+.press-item{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:28px 0;border-bottom:1px solid var(--line-soft)}
+.press-item:not(:has(.press-img)){grid-template-columns:1fr}
+.press-img{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--char-2)}
+.press-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.press-meta{display:flex;gap:14px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--paper-dim);font-weight:600}
+.press-body h3{font-family:var(--display);font-weight:600;font-size:clamp(24px,3vw,32px);letter-spacing:.03em;line-height:1.05;text-transform:uppercase;margin:8px 0 10px}
+.press-body h3 a{color:var(--paper);text-decoration:none}
+.press-body h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.press-body p:not(.press-meta){color:var(--paper-dim);max-width:65ch;margin-bottom:12px}
+.press-more{margin-top:28px}
+.press-title{font-size:clamp(40px,6vw,80px)!important}
+.press-article{max-width:860px}
+.press-hero-img{width:100%;margin-bottom:32px}
+@media (max-width:640px){.press-item{grid-template-columns:1fr;gap:14px}}
 
 /* ---------- Nav with more links ---------- */
 @media (max-width:700px){
@@ -494,7 +555,7 @@ footer .mark{font-family:var(--display);font-size:17px;color:var(--molten);lette
 .nav.open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .nav.open .nav-toggle span:nth-child(2){opacity:0}
 .nav.open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-@media (max-width:760px){
+@media (max-width:1180px){ /* hamburger once the menu no longer fits on one row */
   .nav-toggle{display:flex}
   .nav-links{
     display:none;position:absolute;top:100%;left:0;right:0;

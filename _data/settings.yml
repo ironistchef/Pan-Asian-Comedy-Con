@@ -12,9 +12,17 @@ nav:
     link: /schedule.html
   - label: People
     link: /people.html
+  - label: Sponsors
+    link: /sponsors.html
+  - label: Press
+    link: /press.html
+  - label: Contact
+    link: /contact.html
 footer_text: © 2027 Pan Asian Comedy Con · New York
 ticket_fallback_link: /#passes
 schedule_button_text: Buy on Eventbrite
+sponsor_strip: true
+sponsor_strip_title: Our sponsors
 days:
   - date: 2027-05-29
     label: Saturday, May 29

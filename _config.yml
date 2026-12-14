@@ -16,10 +16,15 @@ collections:
     output: false
   sponsors:
     output: false
+  press:        # press mentions and news posts; news posts get their own page
+    output: true
+    permalink: /press/:name.html
 
 defaults:
   - scope: { path: "", type: site_pages }
     values: { layout: blocks }
+  - scope: { path: "", type: press }
+    values: { layout: press-item }
 
 exclude:
   - README.md

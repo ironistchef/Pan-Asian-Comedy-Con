@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<header class="page-hero">
+  <canvas id="scales" data-static aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <span class="eyebrow">{% if page.kind == "mention" %}{{ page.outlet | default: "In the press" }}{% else %}News{% endif %}{% if page.date %} · {{ page.date | date: "%b %-d, %Y" }}{% endif %}</span>
+    <h1 class="press-title">{{ page.title }}</h1>
+  </div>
+</header>
+<article class="section press-article">
+  {% if page.image and page.image != "" %}<img class="press-hero-img" src="{% include img-src.html src=page.image %}" alt="">{% endif %}
+  <div class="prose">{{ content }}</div>
+  {% if page.link and page.link != "" %}<p class="press-more"><a class="card-link" href="{{ page.link }}" target="_blank" rel="noopener">Read the full story{% if page.outlet %} on {{ page.outlet }}{% endif %} <span class="arr">→</span></a></p>{% endif %}
+  <p class="press-more"><a class="card-link" href="{{ '/press.html' | relative_url }}">← All press</a></p>
+</article>

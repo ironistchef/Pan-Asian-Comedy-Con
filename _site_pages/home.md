@@ -35,4 +35,12 @@ sections:
     tint: work
     button_text: Details
     empty_text: Workshops announced soon.
+  - type: press
+    anchor: press
+    heading: Latest press
+    kicker: In the news
+    limit: 3
+    more_text: All press
+    more_link: /press.html
+    empty_text: Press coming soon.
 ---

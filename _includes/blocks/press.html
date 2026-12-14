@@ -1,0 +1,28 @@
+{%- assign b = include.block -%}
+{%- assign list = site.press | where_exp: "p", "p.published != false" | sort: "date" | reverse -%}
+{%- if b.limit and b.limit > 0 -%}{%- assign list = list | slice: 0, b.limit -%}{%- endif -%}
+<section class="section"{% if b.anchor %} id="{{ b.anchor }}"{% endif %}>
+  {% include section-head.html block=b %}
+  {%- if list.size == 0 %}
+  {% include empty.html text=b.empty_text %}
+  {%- else %}
+  <div class="press-list">
+    {%- for p in list %}
+    {%- capture href %}{% include press-url.html item=p %}{% endcapture %}
+    {%- assign external = false %}{% if href contains "://" %}{% assign external = true %}{% endif %}
+    <article class="press-item">
+      {% if p.image and p.image != "" %}<a class="press-img" href="{{ href }}"{% if external %} target="_blank" rel="noopener"{% endif %} tabindex="-1" aria-hidden="true"><img src="{% include img-src.html src=p.image %}" alt="" loading="lazy"></a>{% endif %}
+      <div class="press-body">
+        <p class="press-meta"><span>{% if p.kind == "mention" %}{{ p.outlet | default: "In the press" }}{% else %}News{% endif %}</span>{% if p.date %}<time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%b %-d, %Y" }}</time>{% endif %}</p>
+        <h3><a href="{{ href }}"{% if external %} target="_blank" rel="noopener"{% endif %}>{{ p.title }}</a></h3>
+        {% if p.summary and p.summary != "" %}<p>{{ p.summary }}</p>{% endif %}
+        <a class="card-link" href="{{ href }}"{% if external %} target="_blank" rel="noopener"{% endif %}>{% if external %}Read on {{ p.outlet | default: "their site" }}{% else %}Read more{% endif %} <span class="arr">→</span></a>
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+  {%- if b.more_text and b.more_text != "" %}
+  <p class="press-more"><a class="card-link" href="{{ b.more_link | default: '/press.html' | relative_url }}">{{ b.more_text }} <span class="arr">→</span></a></p>
+  {%- endif %}
+  {%- endif %}
+</section>
