@@ -211,11 +211,14 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .punk-poster .pp-red{fill:var(--accent)}
 .punk-poster .pp-ink{fill:var(--ink)}
 .punk-poster .pp-white{fill:var(--paper)}
-.pp-mark .jaw{transform-box:fill-box;transform-origin:96% 4%;animation:laugh 2.6s cubic-bezier(.3,1.6,.5,1) infinite}
-.pp-mark .flame{transform-box:fill-box;animation:burst-c 2.6s cubic-bezier(.2,1.8,.4,1) infinite}
-.pp-mark .flame-l{transform-origin:100% 100%;animation-name:burst-l}
-.pp-mark .flame-c{transform-origin:70% 100%}
-.pp-mark .flame-r{transform-origin:0 100%;animation-name:burst-r}
+/* logo plays once on page load: the mouth squeezes, then the flames pop one after another */
+.pp-mark .jaw{transform-box:fill-box;transform-origin:50% 40%;animation:pp-squeeze .9s cubic-bezier(.3,1.5,.5,1) .15s both}
+.pp-mark .flame{transform-box:fill-box;transform-origin:50% 100%;animation:pp-pop .55s cubic-bezier(.2,1.9,.4,1) both}
+.pp-mark .flame-l{transform-origin:100% 100%;animation-delay:.55s}
+.pp-mark .flame-c{transform-origin:70% 100%;animation-delay:.72s}
+.pp-mark .flame-r{transform-origin:0 100%;animation-delay:.89s}
+@keyframes pp-squeeze{0%{transform:none}30%{transform:scale(1.12,.6)}55%{transform:scale(.94,1.12)}75%{transform:scale(1.03,.96)}100%{transform:none}}
+@keyframes pp-pop{0%{transform:scale(0);opacity:0}40%{opacity:1}70%{transform:scale(1.18)}100%{transform:none;opacity:1}}
 /* TV static grain over the whole poster: texturizes it and keeps it alive */
 .hero::after{content:"";position:absolute;inset:-240px;z-index:2;pointer-events:none;background:url("static.svg") 0 0/240px 240px;opacity:.38;animation:static .5s steps(1) infinite}
 @keyframes static{
