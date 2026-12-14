@@ -10,8 +10,9 @@
 <meta name="theme-color" content="{{ accent }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400&family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=EB+Garamond:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 {%- assign look = s.look | default: "punk" %}
+<link rel="stylesheet" href="{{ '/assets/themes/base.css' | relative_url }}">
 <link rel="stylesheet" id="look-css" href="{{ '/assets/themes/' | append: look | append: '.css' | relative_url }}" data-base="{{ '/assets/themes/' | relative_url }}">
 <script>
 /* Design direction preview: add ?look=punk, ?look=sunny or ?look=zen to any page to try a direction without changing the site. */
@@ -64,9 +65,9 @@ var l=document.getElementById('look-css');l.href=l.dataset.base+q+'.css';documen
 {%- if s.show_look_switcher %}
 <nav class="look-switch" aria-label="Design direction preview">
   <span>Look</span>
-  <a href="?look=punk" data-look-link="punk">1 · Punk paper</a>
-  <a href="?look=sunny" data-look-link="sunny">2 · Sunny</a>
-  <a href="?look=zen" data-look-link="zen">3 · Zen</a>
+  <a href="?look=punk" data-look-link="punk">1 · Punk poster</a>
+  <a href="?look=sunny" data-look-link="sunny">2 · Watercolor</a>
+  <a href="?look=zen" data-look-link="zen">3 · Zen orb</a>
   <a href="{{ '/compare.html' | relative_url }}">Side by side</a>
 </nav>
 {%- endif %}

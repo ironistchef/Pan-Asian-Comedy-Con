@@ -12,15 +12,14 @@
 {%- else -%}
 <header class="hero" id="{{ b.anchor | default: 'top' }}">
   <span class="hero-orb" aria-hidden="true"></span>
+  <div class="hero-art" aria-hidden="true">{% include mark.html class="hero-art-mark" %}</div>
   <div class="hero-main">
+    {% include lockup.html class="hero-lockup" %}
     {% if b.eyebrow %}<span class="tape">{{ b.eyebrow }}</span>{% endif %}
-    <h1 class="hero-logo">
-      <span class="sr-only">{{ b.title_line_1 }}{% if b.title_line_2 %} {{ b.title_line_2 }}{% endif %}</span>
-      <span class="riso" aria-hidden="true">{% include lockup.html class="riso-red" %}{% include lockup.html class="riso-ink" %}</span>
-    </h1>
+    <h1 class="hero-title">{{ b.title_line_1 }}{% if b.title_line_2 %} <span class="hot">{{ b.title_line_2 }}</span>{% endif %}</h1>
     <div class="hero-copy">
       {% if b.text %}<p class="lede">{{ b.text }}</p>{% endif %}
-      {% if b.button_text %}<a class="btn stamp" href="{% if b.button_link contains '://' %}{{ b.button_link }}{% else %}{{ b.button_link | relative_url }}{% endif %}">{{ b.button_text }} <span class="arr">→</span></a>{% endif %}
+      {% if b.button_text %}<a class="btn" href="{% if b.button_link contains '://' %}{{ b.button_link }}{% else %}{{ b.button_link | relative_url }}{% endif %}">{{ b.button_text }} <span class="arr">→</span></a>{% endif %}
     </div>
   </div>
   {% include ticker.html items=set.ticker class="tape-ticker" %}

@@ -674,11 +674,11 @@ content:
     options:
       values:
       - value: punk
-        label: 1 · Punk paper
+        label: 1 · Punk poster
       - value: sunny
-        label: 2 · Sunny deadpan
+        label: 2 · Watercolor
       - value: zen
-        label: 3 · Zen surreal
+        label: 3 · Zen orb
   - name: show_look_switcher
     label: Show the design-direction switcher in the corner (for previewing)
     type: boolean
