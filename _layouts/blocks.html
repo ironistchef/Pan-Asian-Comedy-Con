@@ -11,7 +11,7 @@ layout: default
   {%- if block.hidden -%}{%- continue -%}{%- endif -%}
   {%- if known contains block.type -%}
 <!-- ===== {{ block.type | upcase }}{% if block.heading %}: {{ block.heading }}{% endif %} ===== -->
-{% include blocks/{{ block.type }}.html block=block %}
+<div class="block block-{{ block.type }}">{% include blocks/{{ block.type }}.html block=block %}</div>
   {%- else -%}
 <!-- Skipped a section with unknown type "{{ block.type }}" -->
   {%- endif -%}

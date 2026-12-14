@@ -1,7 +1,7 @@
 {%- assign s = site.data.settings -%}
 {%- assign accent = s.accent_color | default: "#D7263D" -%}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-look="{{ s.look | default: 'punk' }}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,8 +10,14 @@
 <meta name="theme-color" content="{{ accent }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+{%- assign look = s.look | default: "punk" %}
+<link rel="stylesheet" id="look-css" href="{{ '/assets/themes/' | append: look | append: '.css' | relative_url }}" data-base="{{ '/assets/themes/' | relative_url }}">
+<script>
+/* Design direction preview: add ?look=punk or ?look=sunny to any page to try a direction without changing the site. */
+(function(){var q=new URLSearchParams(location.search).get('look');if(!/^(punk|sunny)$/.test(q||''))return;
+var l=document.getElementById('look-css');l.href=l.dataset.base+q+'.css';document.documentElement.dataset.look=q;})();
+</script>
 {%- comment -%} Theme color comes from Site settings › Theme, so the whole site can be recolored from the CMS. {%- endcomment %}
 <style>:root{--accent:{{ accent }};{% if s.accent_text_color and s.accent_text_color != "" %}--on-accent:{{ s.accent_text_color }};{% endif %}{% if s.paper_color and s.paper_color != "" %}--paper:{{ s.paper_color }};{% endif %}}</style>
 </head>
@@ -55,6 +61,14 @@
   </div>
 </footer>
 
+{%- if s.show_look_switcher %}
+<nav class="look-switch" aria-label="Design direction preview">
+  <span>Look</span>
+  <a href="?look=punk" data-look-link="punk">1 · Punk paper</a>
+  <a href="?look=sunny" data-look-link="sunny">2 · Sunny</a>
+  <a href="{{ '/compare.html' | relative_url }}">Side by side</a>
+</nav>
+{%- endif %}
 <script src="{{ '/assets/site.js' | relative_url }}"></script>
 </body>
 </html>
