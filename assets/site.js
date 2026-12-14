@@ -49,3 +49,32 @@ document.querySelectorAll('.carousel-wrap').forEach(wrap => {
     a.href = u.toString();
   });
 })();
+
+/* ---- gallery viewer ---- */
+(() => {
+  const links = [...document.querySelectorAll('[data-lightbox]')];
+  if (!links.length) return;
+  const box = document.createElement('dialog');
+  box.className = 'lightbox';
+  box.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure>' +
+    '<button class="lb-btn lb-prev" aria-label="Previous">←</button><button class="lb-btn lb-next" aria-label="Next">→</button>' +
+    '<button class="lb-btn lb-close" aria-label="Close">×</button>';
+  document.body.appendChild(box);
+  const img = box.querySelector('img'), cap = box.querySelector('figcaption');
+  let at = 0;
+  const show = i => {
+    at = (i + links.length) % links.length;
+    img.src = links[at].href;
+    img.alt = links[at].querySelector('img')?.alt || '';
+    cap.textContent = links[at].dataset.caption || '';
+  };
+  links.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); show(i); box.showModal(); }));
+  box.querySelector('.lb-prev').addEventListener('click', () => show(at - 1));
+  box.querySelector('.lb-next').addEventListener('click', () => show(at + 1));
+  box.querySelector('.lb-close').addEventListener('click', () => box.close());
+  box.addEventListener('click', e => { if (e.target === box) box.close(); });
+  box.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') show(at - 1);
+    if (e.key === 'ArrowRight') show(at + 1);
+  });
+})();

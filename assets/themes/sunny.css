@@ -135,3 +135,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;bac
 .footer-bottom{border-top-color:var(--line)}
 .look-switch{background:var(--ink);color:var(--bg)}
 .look-switch a[aria-current]{background:#F5C343;color:var(--ink)}
+
+/* gallery: photos mounted on paper with a soft shadow, captions like pencil notes */
+.gallery-item a{background:#fff;padding:10px;box-shadow:0 1px 0 var(--line),0 14px 30px -20px rgba(60,50,30,.4)}
+.gallery-item figcaption{color:var(--muted)}
