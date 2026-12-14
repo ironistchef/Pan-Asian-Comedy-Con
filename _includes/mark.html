@@ -1,0 +1,17 @@
+{%- comment -%} The logo mark: a laughing face that is also a candle; the three flames are the three regions.
+  Drawn as SVG so it takes the theme color. Upload the official file in Site settings › Logo to replace it.
+  Params: class, title (accessible name; omit for decorative). {%- endcomment -%}
+{%- if site.data.settings.logo and site.data.settings.logo != "" and include.allow_image -%}
+<img class="{{ include.class }}" src="{% include img-src.html src=site.data.settings.logo %}" alt="{{ include.title | default: '' }}">
+{%- else -%}
+<svg class="{{ include.class }}" viewBox="0 0 370 520" {% if include.title %}role="img" aria-label="{{ include.title }}"{% else %}aria-hidden="true" focusable="false"{% endif %}>
+  <g class="flames">
+    <path class="flame flame-l" d="M40 158 L170 372 L156 381 L14 272 Z"/>
+    <path class="flame flame-c" d="M86 6 C166 108 204 238 199 372 L182 380 C132 268 74 160 86 6 Z"/>
+    <path class="flame flame-r" d="M268 186 L304 196 L229 368 L217 361 Z"/>
+  </g>
+  <path class="bowl" d="M62 442 C150 410 262 386 352 380 C338 462 262 518 176 515 C120 512 78 482 62 442 Z"/>
+  <path class="teeth" d="M104 449 C172 428 232 420 262 419 L152 462 C126 464 110 459 104 449 Z"/>
+  <path class="curl" d="M292 368 C318 361 344 361 362 366 L356 376 C338 371 316 371 296 377 Z"/>
+</svg>
+{%- endif -%}

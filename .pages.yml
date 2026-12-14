@@ -82,6 +82,23 @@ content:
       - name: button_link
         label: Button link
         type: string
+      - name: panel_text
+        label: Small text in the color panel (big hero only)
+        type: string
+      - name: facts
+        label: Info bar under the big hero
+        type: object
+        list: true
+        fields:
+        - name: label
+          label: Small label (e.g. Where)
+          type: string
+        - name: value
+          label: Text (e.g. New York City)
+          type: string
+        - name: link
+          label: Link (optional)
+          type: string
       - name: anchor
         label: Link name
         type: string
@@ -653,8 +670,32 @@ content:
   - name: site_name
     label: Site name / logo text
     type: string
-  - name: brand_mark
-    label: Logo character
+  - name: accent_color
+    label: Theme color
+    type: string
+    description: 'The one accent color used across the site, as a hex code like #D7263D. Change it to re-theme everything.'
+    pattern:
+      regex: ^#[0-9A-Fa-f]{6}$
+      message: 'Use a hex code like #D7263D'
+  - name: accent_text_color
+    label: Text color on top of the theme color
+    type: string
+    description: 'Usually #FFFFFF. Use #000000 if the theme color is light (yellow, pastel).'
+  - name: logo
+    label: Logo file (optional)
+    type: image
+    description: Upload the official logo mark (SVG or transparent PNG). Leave empty to use the built-in drawing, which follows the theme color.
+    options:
+      media: uploads
+  - name: ticker
+    label: Scrolling line at the very top
+    type: string
+    list: true
+  - name: nav_button_text
+    label: Menu button text (e.g. Get passes)
+    type: string
+  - name: nav_button_link
+    label: Menu button link
     type: string
   - name: description
     label: Default search engine description

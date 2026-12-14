@@ -1,5 +1,4 @@
 site_name: Pan Asian Comedy Con
-brand_mark: 羊
 description: Improv, workshops, and shows. NYC. 2027 — Year of the Fire Goat.
 nav:
   - label: Workshops
@@ -30,3 +29,14 @@ days:
   - date: 2027-05-30
     label: Sunday, May 30
     color: "#FFAE00"
+accent_color: "#D7263D"
+accent_text_color: "#FFFFFF"
+logo: ""
+nav_button_text: Get passes
+nav_button_link: /#passes
+ticker:
+  - Pan Asian Comedy Con
+  - New York City
+  - Improv · Stand-up · Workshops
+  - Passes on sale now
+  - 2027 season
