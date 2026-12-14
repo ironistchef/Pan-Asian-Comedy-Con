@@ -140,3 +140,6 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .hero-lockup{width:clamp(200px,22vw,300px)}
 .hero-main .lede{font-size:var(--fs-h4);line-height:1.3;color:var(--ink)}
 .hero-copy{max-width:24em}
+/* no logo in the home header either: just the light and the words */
+.hero-lockup{display:none}
+.hero-main{justify-content:center}
