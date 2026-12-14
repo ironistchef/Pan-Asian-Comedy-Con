@@ -32,3 +32,20 @@ document.querySelectorAll('.carousel-wrap').forEach(wrap => {
     btn.setAttribute('aria-expanded', 'false');
   }));
 })();
+
+/* ---- design direction preview: keep ?look=... on internal links ---- */
+(() => {
+  const look = document.documentElement.dataset.look;
+  const q = new URLSearchParams(location.search).get('look');
+  document.querySelectorAll('[data-look-link]').forEach(a => {
+    if (a.dataset.lookLink === look) a.setAttribute('aria-current', 'true');
+  });
+  if (!q) return;
+  document.querySelectorAll('a[href]').forEach(a => {
+    if (a.hasAttribute('data-look-link')) return;
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || u.hash && u.pathname === location.pathname) return;
+    u.searchParams.set('look', q);
+    a.href = u.toString();
+  });
+})();

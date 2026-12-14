@@ -667,6 +667,20 @@ content:
   - name: site_name
     label: Site name / logo text
     type: string
+  - name: look
+    label: Design direction
+    type: select
+    default: punk
+    options:
+      values:
+      - value: punk
+        label: 1 · Punk paper
+      - value: sunny
+        label: 2 · Sunny deadpan
+  - name: show_look_switcher
+    label: Show the design-direction switcher in the corner (for previewing)
+    type: boolean
+    default: true
   - name: accent_color
     label: Theme color
     type: string

@@ -23,6 +23,7 @@ Every **Save** publishes. GitHub rebuilds the site and it's live in about a minu
 | Change the contact email or socials | **Pages** → Contact → *Contact details* section. |
 | Hide the sponsor row at the bottom of pages | **Site settings** → untick *Show sponsor logos at the bottom of every page* (or tick *Hide the sponsor strip* on one page). |
 | Change the menu, footer, or day colors | **Site settings**. |
+| Switch between the two designs | **Site settings → Design direction**: *1 · Punk paper* or *2 · Sunny deadpan*. To preview without switching, add `?look=punk` or `?look=sunny` to any page address, or open `/compare.html` to see both side by side. Turn off *Show the design-direction switcher* once you've picked. |
 | Re-theme the whole site | **Site settings → Theme color**: paste a hex code (like `#D7263D`). Every accent, button, tape strip and the red print offset on the logo follow it. If the new color is light, set *Text color on top of the theme color* to `#000000`. |
 | Change the paper color | **Site settings → Page background (paper) color**. `#FFFFFF` gives plain white; the grain stays. |
 | Change the scrolling tape on the home banner, or the red menu button | **Site settings → Scrolling tape** / **Menu button**. |

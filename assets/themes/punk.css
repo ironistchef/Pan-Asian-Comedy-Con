@@ -1,5 +1,5 @@
 /* =====================================================================
-   Pan Asian Comedy Con — punk paper theme
+   Direction 1 — punk paper
    Newsprint paper with grain, black ink, one accent color.
    --accent and --paper come from the CMS (Site settings) via the page head.
    ===================================================================== */
@@ -328,3 +328,9 @@ h1,h2,h3,.btn,.card-link,.nav-links a,.nav-cta,.fact-value,.tk-admit,.sched-name
   html{scroll-behavior:auto}
   .ticker-track,.riso-ink .flame,.hero-logo:hover .riso-red{animation:none}
 }
+
+/* ---------- Direction preview switcher ---------- */
+.look-switch{position:fixed;left:14px;bottom:14px;z-index:95;display:flex;gap:4px;align-items:center;padding:5px;background:var(--ink);color:var(--paper);font:700 11px/1 var(--type);text-transform:uppercase;box-shadow:4px 4px 0 var(--accent)}
+.look-switch span{padding:0 8px;opacity:.6}
+.look-switch a{color:var(--paper);text-decoration:none;padding:8px 10px}
+.look-switch a[aria-current]{background:var(--accent);color:var(--on-accent)}
