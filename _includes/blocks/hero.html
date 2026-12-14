@@ -11,6 +11,7 @@
 </header>
 {%- else -%}
 <header class="hero" id="{{ b.anchor | default: 'top' }}">
+  <span class="hero-orb" aria-hidden="true"></span>
   <div class="hero-main">
     {% if b.eyebrow %}<span class="tape">{{ b.eyebrow }}</span>{% endif %}
     <h1 class="hero-logo">
