@@ -22,8 +22,8 @@
 }
 body{font-size:18px}
 .lede,.prose{font-size:var(--fs-lg)}
-body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .8 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E")}
+/* cold-press watercolor paper: a soft embossed tooth over everything */
+body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;background:url(wc/paper.svg) 0 0/360px 360px;opacity:.32;mix-blend-mode:multiply}
 
 /* nav */
 .nav{border-bottom:1px solid var(--line)}
@@ -46,7 +46,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
    bare paper for the words and for the logo, which is painted in watercolor */
 .hero{border-bottom:0;background:url(wc/field.svg) 0 0/100% auto no-repeat}
 .hero-main{min-height:52.8vw;justify-content:center;padding-top:clamp(48px,6vw,96px);padding-bottom:clamp(48px,6vw,96px)}
-.hero-art{left:62vw;right:auto;top:17.7vw;transform:none;width:31vw;aspect-ratio:634/373;background:url(wc/logo.svg) center/contain no-repeat}
+.hero-art{left:62vw;right:auto;top:17.7vw;transform:none;width:31vw;aspect-ratio:638/432;background:url(wc/logo.svg) center/contain no-repeat}
 .hero-art-mark{display:none}
 .hero-title .hot{color:var(--muted)}
 @media (min-width:1600px){.hero-main{min-height:845px}}
