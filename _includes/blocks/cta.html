@@ -1,0 +1,13 @@
+{%- comment -%} Call to action (e.g. GoFundMe). Stays hidden until a button link is filled in. {%- endcomment -%}
+{%- assign b = include.block -%}
+{%- if b.button_link and b.button_link != "" -%}
+<section class="section cta"{% if b.anchor %} id="{{ b.anchor }}"{% endif %}>
+  <div class="cta-inner">
+    {% if b.heading %}<h2>{{ b.heading }}</h2>{% endif %}
+    {% if b.text %}<p>{{ b.text }}</p>{% endif %}
+    <a class="hero-cta" href="{% if b.button_link contains '://' %}{{ b.button_link }}{% else %}{{ b.button_link | relative_url }}{% endif %}"{% if b.button_link contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ b.button_text | default: "Learn more" }}</a>
+  </div>
+</section>
+{%- else -%}
+<!-- Call-to-action section hidden: no button link yet -->
+{%- endif -%}

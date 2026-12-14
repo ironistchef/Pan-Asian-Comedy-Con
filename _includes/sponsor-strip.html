@@ -1,0 +1,13 @@
+{%- comment -%} Small sponsor row above the footer on every page. Switch it off in Site settings, or per page with "Hide the sponsor strip". {%- endcomment -%}
+{%- assign set = site.data.settings -%}
+{%- assign list = site.sponsors | where_exp: "x", "x.published != false" | sort: "order", "last" -%}
+{%- if set.sponsor_strip != false and page.hide_sponsor_strip != true and list.size > 0 -%}
+<aside class="sponsor-strip" aria-label="Sponsors">
+  <a class="sponsor-strip-head" href="{{ set.sponsor_strip_link | default: '/sponsors.html' | relative_url }}">{{ set.sponsor_strip_title | default: "Our sponsors" }} <span class="arr">→</span></a>
+  <div class="sponsors sponsors-small">
+    {%- for spx in list %}
+    {% include sponsor-tile.html sponsor=spx show_name=true %}
+    {%- endfor %}
+  </div>
+</aside>
+{%- endif -%}

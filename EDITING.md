@@ -5,7 +5,7 @@ You edit everything in **Pages CMS**, a free editor that saves straight to this 
 ## Log in
 1. Go to **https://app.pagescms.org** and click **Sign in with GitHub**.
 2. Pick **ironistchef / Pan-Asian-Comedy-Con**, branch **main**.
-3. The left menu shows **Pages, Events, People, Passes, Sponsors, Site settings** and the media folders.
+3. The left menu shows **Pages, Events, People, Passes, Sponsors, Press, Site settings** and the media folders.
 
 Every **Save** publishes. GitHub rebuilds the site and it's live in about a minute.
 
@@ -17,8 +17,16 @@ Every **Save** publishes. GitHub rebuilds the site and it's live in about a minu
 | Add a comedian, team or organizer | **People** → Add. Pick one or more *Categories*; they show up in every section for that category. |
 | Hide something without deleting it | Untick **Show on site**. |
 | Change a pass | **Passes**. *Ticket style* picks the Silver / Gold / Fire look. |
-| Add a sponsor logo | **Sponsors** → Add, upload the logo. |
-| Change the menu, footer, logo text, or day colors | **Site settings**. |
+| Add a sponsor logo | **Sponsors** → Add, type the company name, upload the logo. Logos are toned to one color automatically, so any logo file works. |
+| Turn on the GoFundMe button | **Pages** → Sponsors → the *Call to action* section → paste the link in **Button link**. It stays hidden until there's a link. |
+| Post news or add a press mention | **Press** → Add. *News post* gets its own page (write it in *Full post*). *Press mention* links straight to the article (fill in *Publication* and *Link*). The newest 3 show on the home page. |
+| Change the contact email or socials | **Pages** → Contact → *Contact details* section. |
+| Hide the sponsor row at the bottom of pages | **Site settings** → untick *Show sponsor logos at the bottom of every page* (or tick *Hide the sponsor strip* on one page). |
+| Change the menu, footer, or day colors | **Site settings**. |
+| Re-theme the whole site | **Site settings → Theme color**: paste a hex code (like `#D7263D`). Every accent, button and the logo follow it. If the new color is light, set *Text color on top of the theme color* to `#000000`. |
+| Use the official logo file | **Site settings → Logo file**: upload an SVG or transparent PNG. Leave it empty to keep the built-in drawing that follows the theme color. |
+| Change the scrolling line at the top, or the red menu button | **Site settings → Scrolling line at the very top** / **Menu button**. |
+| Change the info bar under the home banner | **Pages → Home → Hero banner → Info bar**. |
 | Upload photos | Use the image field's picker, or the **Graphics / Headshots / Uploads** media folders. |
 
 One event entry feeds its card, the schedule and the carousel, so you only enter it once.
@@ -26,13 +34,16 @@ One event entry feeds its card, the schedule and the carousel, so you only enter
 ## Change the layout of a page
 Open **Pages** → pick a page → **Sections**. Each section is a block:
 
-- **Hero banner** – big animated (home) or short banner.
+- **Hero banner** – big (home: moving type, color panel with the logo, info bar) or short banner (inner pages).
 - **Featured carousel** – everything marked Featured.
 - **Passes / tickets**
 - **Event cards** – choose which types (Show, Workshop, Panel).
 - **Schedule** – all events grouped by day, sorted by time.
 - **People** – choose a category and Photo cards or Names list.
-- **Sponsor logos**
+- **Sponsor logos** – logos with company names.
+- **Call to action button** – a heading, a line of text and one big button (e.g. GoFundMe). Hidden until the link is filled in.
+- **Contact details** – email plus any other links (Instagram, etc.).
+- **Press and news list** – newest first; set *How many to show* for a short list.
 - **Text** – free text with links and formatting.
 
 Drag sections to reorder, use **+** to add one, the trash icon to remove one, or tick **Hide this section** to switch it off for now.
@@ -49,7 +60,7 @@ Drag sections to reorder, use **+** to add one, the trash icon to remove one, or
 
 ## Where things live (for whoever helps you)
 - `_site_pages/` – one file per page, listing its sections
-- `_events/`, `_people/`, `_passes/`, `_sponsors/` – one file per entry
+- `_events/`, `_people/`, `_passes/`, `_sponsors/`, `_press/` – one file per entry
 - `_data/settings.yml` – menu, footer, days
 - `_includes/blocks/` – the HTML template for each section type
 - `assets/` – styles, scripts, images

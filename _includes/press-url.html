@@ -1,0 +1,2 @@
+{%- comment -%} Where a press item goes: a press mention links out to the article, a news post opens its own page. {%- endcomment -%}
+{%- if include.item.kind == "mention" and include.item.link and include.item.link != "" -%}{{ include.item.link }}{%- else -%}{{ include.item.url | relative_url }}{%- endif -%}

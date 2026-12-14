@@ -1,0 +1,9 @@
+{%- comment -%} One sponsor: toned logo plus company name. Used by the Sponsor logos section and the footer strip. {%- endcomment -%}
+{%- assign sp = include.sponsor -%}
+{%- capture tile -%}
+<figure class="sponsor">
+  <div class="sponsor-logo">{% if sp.image and sp.image != "" %}<img src="{% include img-src.html src=sp.image %}" alt="{{ sp.title }} logo" loading="lazy">{% else %}<span class="sponsor-initial" aria-hidden="true">{{ sp.title | slice: 0 }}</span>{% endif %}</div>
+  {% if include.show_name %}<figcaption>{{ sp.title }}</figcaption>{% endif %}
+</figure>
+{%- endcapture -%}
+{%- if sp.link and sp.link != "" -%}<a class="sponsor-link" href="{{ sp.link }}" target="_blank" rel="noopener" title="{{ sp.title }}">{{ tile }}</a>{%- else -%}{{ tile }}{%- endif -%}

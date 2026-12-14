@@ -1,14 +1,15 @@
 {%- assign b = include.block -%}
-{%- assign list = site.sponsors | sort: "order", "last" -%}
+{%- assign list = site.sponsors | where_exp: "x", "x.published != false" | sort: "order", "last" -%}
+{%- assign show_names = true -%}{%- if b.show_names == false -%}{%- assign show_names = false -%}{%- endif -%}
 <section class="section"{% if b.anchor %} id="{{ b.anchor }}"{% endif %}>
   {% include section-head.html block=b %}
+  {% if b.intro and b.intro != "" %}<div class="prose block-intro">{{ b.intro | markdownify }}</div>{% endif %}
   {%- if list.size == 0 %}
   {% include empty.html text=b.empty_text %}
   {%- else %}
   <div class="sponsors">
-    {%- for s in list %}
-    {%- capture tile %}<div class="sponsor">{% if s.image %}<img src="{% include img-src.html src=s.image %}" alt="{{ s.title }}" loading="lazy">{% else %}<span>{{ s.title }}</span>{% endif %}</div>{% endcapture %}
-    {% if s.link and s.link != "" %}<a class="sponsor-link" href="{{ s.link }}" target="_blank" rel="noopener">{{ tile }}</a>{% else %}{{ tile }}{% endif %}
+    {%- for spx in list %}
+    {% include sponsor-tile.html sponsor=spx show_name=show_names %}
     {%- endfor %}
   </div>
   {%- endif %}

@@ -13,11 +13,6 @@ sections:
     kicker: Who's building this
     category: Organizer
     empty_text: Organizer bios coming soon.
-  - type: sponsors
-    anchor: sponsors
-    heading: Sponsors
-    kicker: Fuel for the fire
-    empty_text: Sponsors announced soon.
   - type: people
     anchor: special-thanks
     heading: Special Thanks

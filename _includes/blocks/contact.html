@@ -1,0 +1,17 @@
+{%- assign b = include.block -%}
+<section class="section"{% if b.anchor %} id="{{ b.anchor }}"{% endif %}>
+  {% include section-head.html block=b %}
+  <div class="contact">
+    {% if b.body and b.body != "" %}<div class="prose">{{ b.body | markdownify }}</div>{% endif %}
+    <dl class="contact-list">
+      {%- if b.email and b.email != "" %}
+      <div><dt>Email</dt><dd><a href="mailto:{{ b.email }}">{{ b.email }}</a></dd></div>
+      {%- endif %}
+      {%- for l in b.links %}
+      {%- if l.link and l.link != "" %}
+      <div><dt>{{ l.label }}</dt><dd><a href="{{ l.link }}"{% if l.link contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ l.text | default: l.link }}</a></dd></div>
+      {%- endif %}
+      {%- endfor %}
+    </dl>
+  </div>
+</section>

@@ -38,6 +38,10 @@ content:
   - name: description
     label: Search engine description
     type: text
+  - name: hide_sponsor_strip
+    label: Hide the sponsor strip at the bottom of this page
+    type: boolean
+    default: false
   - name: sections
     label: Sections (drag to reorder)
     type: block
@@ -64,10 +68,11 @@ content:
         label: Title
         type: string
         required: true
+        description: The big heading of the page, e.g. Sponsors
       - name: title_line_2
-        label: Title
-        highlighted part: null
+        label: Title, highlighted part (optional)
         type: string
+        description: Shown after the title in the accent style
       - name: text
         label: Paragraph
         type: text
@@ -77,6 +82,23 @@ content:
       - name: button_link
         label: Button link
         type: string
+      - name: panel_text
+        label: Small text in the color panel (big hero only)
+        type: string
+      - name: facts
+        label: Info bar under the big hero
+        type: object
+        list: true
+        fields:
+        - name: label
+          label: Small label (e.g. Where)
+          type: string
+        - name: value
+          label: Text (e.g. New York City)
+          type: string
+        - name: link
+          label: Link (optional)
+          type: string
       - name: anchor
         label: Link name
         type: string
@@ -239,6 +261,13 @@ content:
     - name: sponsors
       label: Sponsor logos
       fields:
+      - name: intro
+        label: Intro text (optional)
+        type: text
+      - name: show_names
+        label: Show company names under logos
+        type: boolean
+        default: true
       - name: heading
         label: Heading
         type: string
@@ -249,6 +278,95 @@ content:
         label: Link name (for /#name links in the menu)
         type: string
         description: Lowercase, no spaces, e.g. shows
+      - name: empty_text
+        label: Text shown when there is nothing to list
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
+    - name: cta
+      label: Call to action button (e.g. GoFundMe)
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: text
+        label: Paragraph
+        type: text
+      - name: button_text
+        label: Button text
+        type: string
+        default: Donate on GoFundMe
+      - name: button_link
+        label: Button link
+        type: string
+        description: Paste the full link, e.g. https://gofund.me/... The section stays hidden until this is filled in.
+      - name: anchor
+        label: Link name (for /#name links in the menu)
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
+    - name: contact
+      label: Contact details
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: kicker
+        label: Small text beside heading
+        type: string
+      - name: body
+        label: Intro text
+        type: rich-text
+      - name: email
+        label: Email address
+        type: string
+      - name: links
+        label: Other ways to reach us
+        type: object
+        list: true
+        fields:
+        - name: label
+          label: Label (e.g. Instagram)
+          type: string
+        - name: text
+          label: Text shown (e.g. @panasiancomedycon)
+          type: string
+        - name: link
+          label: Link
+          type: string
+      - name: anchor
+        label: Link name (for /#name links in the menu)
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
+    - name: press
+      label: Press and news list
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: kicker
+        label: Small text beside heading
+        type: string
+      - name: limit
+        label: How many to show (empty shows all)
+        type: number
+      - name: more_text
+        label: Link text at the bottom (e.g. All press)
+        type: string
+      - name: more_link
+        label: Where that link goes
+        type: string
+        default: /press.html
+      - name: anchor
+        label: Link name (for /#name links in the menu)
+        type: string
       - name: empty_text
         label: Text shown when there is nothing to list
         type: string
@@ -487,6 +605,62 @@ content:
     label: Show on site
     type: boolean
     default: true
+- name: press
+  label: Press
+  type: collection
+  path: _press
+  format: yaml-frontmatter
+  filename: '{primary}.md'
+  view:
+    fields:
+    - title
+    - kind
+    - date
+    - published
+    default:
+      sort: date
+      order: desc
+  fields:
+  - name: title
+    label: Headline
+    type: string
+    required: true
+  - name: date
+    label: Date
+    type: date
+    required: true
+  - name: kind
+    label: Type
+    type: select
+    required: true
+    default: news
+    options:
+      values:
+      - value: news
+        label: News post (our own update, gets its own page)
+      - value: mention
+        label: Press mention (links out to the article)
+  - name: outlet
+    label: Publication (for press mentions, e.g. Time Out)
+    type: string
+  - name: link
+    label: Link to the article
+    type: string
+  - name: summary
+    label: Short summary (shown in lists)
+    type: text
+  - name: image
+    label: Image
+    type: image
+    options:
+      media: uploads
+  - name: body
+    label: Full post (news posts only)
+    type: rich-text
+  - name: published
+    label: Show on site
+    type: boolean
+    default: true
 - name: settings
   label: Site settings
   type: file
@@ -496,8 +670,32 @@ content:
   - name: site_name
     label: Site name / logo text
     type: string
-  - name: brand_mark
-    label: Logo character
+  - name: accent_color
+    label: Theme color
+    type: string
+    description: 'The one accent color used across the site, as a hex code like #D7263D. Change it to re-theme everything.'
+    pattern:
+      regex: ^#[0-9A-Fa-f]{6}$
+      message: 'Use a hex code like #D7263D'
+  - name: accent_text_color
+    label: Text color on top of the theme color
+    type: string
+    description: 'Usually #FFFFFF. Use #000000 if the theme color is light (yellow, pastel).'
+  - name: logo
+    label: Logo file (optional)
+    type: image
+    description: Upload the official logo mark (SVG or transparent PNG). Leave empty to use the built-in drawing, which follows the theme color.
+    options:
+      media: uploads
+  - name: ticker
+    label: Scrolling line at the very top
+    type: string
+    list: true
+  - name: nav_button_text
+    label: Menu button text (e.g. Get passes)
+    type: string
+  - name: nav_button_link
+    label: Menu button link
     type: string
   - name: description
     label: Default search engine description
@@ -522,6 +720,13 @@ content:
   - name: schedule_button_text
     label: Schedule ticket button text
     type: string
+  - name: sponsor_strip
+    label: Show sponsor logos at the bottom of every page
+    type: boolean
+    default: true
+  - name: sponsor_strip_title
+    label: Sponsor strip heading
+    type: string
   - name: days
     label: Days
     type: object
@@ -531,8 +736,7 @@ content:
       label: Date
       type: date
     - name: label
-      label: Label (e.g. Saturday
-      May 29): null
+      label: 'Label (e.g. Saturday, May 29)'
       type: string
     - name: color
       label: Color
