@@ -216,12 +216,12 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .pp-mark .flame-l{transform-origin:100% 100%;animation-name:burst-l}
 .pp-mark .flame-c{transform-origin:70% 100%}
 .pp-mark .flame-r{transform-origin:0 100%;animation-name:burst-r}
-/* subtle TV static so the poster feels alive */
-.hero::after{content:"";position:absolute;inset:-100%;z-index:2;pointer-events:none;background-image:var(--grain);background-size:180px 180px;opacity:.2;mix-blend-mode:overlay;animation:static .6s steps(6) infinite}
-.hero::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+/* TV static grain over the whole poster: texturizes it and keeps it alive */
+.hero::after{content:"";position:absolute;inset:-240px;z-index:2;pointer-events:none;background:url("static.svg") 0 0/240px 240px;opacity:.38;animation:static .5s steps(1) infinite}
 @keyframes static{
-  0%{transform:translate(0,0)}17%{transform:translate(-8%,5%)}33%{transform:translate(6%,-9%)}
-  50%{transform:translate(-4%,11%)}67%{transform:translate(10%,3%)}83%{transform:translate(-11%,-6%)}100%{transform:translate(3%,8%)}}
+  0%{transform:translate(0,0)}20%{transform:translate(-97px,53px)}40%{transform:translate(61px,-131px)}
+  60%{transform:translate(-43px,-17px)}80%{transform:translate(113px,89px)}}
+@media (prefers-reduced-motion:reduce){.hero::after{animation:none}}
 .tape-ticker{position:relative;z-index:3;font-size:var(--fs-lg);padding:14px 0;background:var(--ink);color:var(--paper);border-top:0;border-bottom:0}
 .ticker-dot{background:var(--accent)}
 .hero-facts{position:relative;z-index:3;background-color:var(--paper);background-image:var(--fibers)}
