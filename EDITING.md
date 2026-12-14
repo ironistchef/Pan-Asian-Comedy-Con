@@ -23,9 +23,9 @@ Every **Save** publishes. GitHub rebuilds the site and it's live in about a minu
 | Change the contact email or socials | **Pages** → Contact → *Contact details* section. |
 | Hide the sponsor row at the bottom of pages | **Site settings** → untick *Show sponsor logos at the bottom of every page* (or tick *Hide the sponsor strip* on one page). |
 | Change the menu, footer, or day colors | **Site settings**. |
-| Re-theme the whole site | **Site settings → Theme color**: paste a hex code (like `#D7263D`). Every accent, button and the logo follow it. If the new color is light, set *Text color on top of the theme color* to `#000000`. |
-| Use the official logo file | **Site settings → Logo file**: upload an SVG or transparent PNG. Leave it empty to keep the built-in drawing that follows the theme color. |
-| Change the scrolling line at the top, or the red menu button | **Site settings → Scrolling line at the very top** / **Menu button**. |
+| Re-theme the whole site | **Site settings → Theme color**: paste a hex code (like `#D7263D`). Every accent, button, tape strip and the red print offset on the logo follow it. If the new color is light, set *Text color on top of the theme color* to `#000000`. |
+| Change the paper color | **Site settings → Page background (paper) color**. `#FFFFFF` gives plain white; the grain stays. |
+| Change the scrolling tape on the home banner, or the red menu button | **Site settings → Scrolling tape** / **Menu button**. |
 | Change the info bar under the home banner | **Pages → Home → Hero banner → Info bar**. |
 | Upload photos | Use the image field's picker, or the **Graphics / Headshots / Uploads** media folders. |
 
@@ -34,7 +34,7 @@ One event entry feeds its card, the schedule and the carousel, so you only enter
 ## Change the layout of a page
 Open **Pages** → pick a page → **Sections**. Each section is a block:
 
-- **Hero banner** – big (home: moving type, color panel with the logo, info bar) or short banner (inner pages).
+- **Hero banner** – big (home: the logo, a scrolling tape and an info bar) or short banner (inner pages).
 - **Featured carousel** – everything marked Featured.
 - **Passes / tickets**
 - **Event cards** – choose which types (Show, Workshop, Panel).

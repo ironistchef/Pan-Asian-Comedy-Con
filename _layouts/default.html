@@ -10,25 +10,20 @@
 <meta name="theme-color" content="{{ accent }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 {%- comment -%} Theme color comes from Site settings › Theme, so the whole site can be recolored from the CMS. {%- endcomment %}
-<style>:root{--accent:{{ accent }};{% if s.accent_text_color and s.accent_text_color != "" %}--on-accent:{{ s.accent_text_color }};{% endif %}}</style>
+<style>:root{--accent:{{ accent }};{% if s.accent_text_color and s.accent_text_color != "" %}--on-accent:{{ s.accent_text_color }};{% endif %}{% if s.paper_color and s.paper_color != "" %}--paper:{{ s.paper_color }};{% endif %}}</style>
 </head>
 <body class="{{ page.body_class }}{% if page.permalink == '/' %} is-home{% endif %}">
 
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
-  {% include ticker.html items=s.ticker class="ticker-top" %}
   <nav class="nav" aria-label="Main">
-    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ s.site_name }} home">
-      {% include mark.html class="brand-mark" allow_image=true %}
-      {% include wordmark.html class="brand-word" %}
-    </a>
+    <a class="brand" href="{{ '/' | relative_url }}">{% include lockup.html class="brand-lockup" title=s.site_name %}</a>
     <ul class="nav-links">
       {%- for item in s.nav %}
-      {%- capture href %}{% if item.link contains '://' %}{{ item.link }}{% else %}{{ item.link | relative_url }}{% endif %}{% endcapture %}
-      <li><a href="{{ href }}"{% if item.link == page.permalink %} aria-current="page"{% endif %}><span class="nav-num">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span>{{ item.label }}</a></li>
+      <li><a href="{% if item.link contains '://' %}{{ item.link }}{% else %}{{ item.link | relative_url }}{% endif %}"{% if item.link == page.permalink %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
       {%- endfor %}
     </ul>
     {% if s.nav_button_text and s.nav_button_text != "" %}<a class="nav-cta" href="{% if s.nav_button_link contains '://' %}{{ s.nav_button_link }}{% else %}{{ s.nav_button_link | default: '/#passes' | relative_url }}{% endif %}">{{ s.nav_button_text }}</a>{% endif %}
@@ -44,17 +39,16 @@
 
 <footer class="footer">
   <div class="footer-top">
-    <div class="footer-brand">
-      {% include mark.html class="footer-mark" allow_image=true %}
+    {% include lockup.html class="footer-lockup" %}
+    <div class="footer-side">
+      <ul class="footer-links">
+        {%- for item in s.nav %}
+        <li><a href="{% if item.link contains '://' %}{{ item.link }}{% else %}{{ item.link | relative_url }}{% endif %}">{{ item.label }}</a></li>
+        {%- endfor %}
+      </ul>
       <p>{{ s.description }}</p>
     </div>
-    <ul class="footer-links">
-      {%- for item in s.nav %}
-      <li><a href="{% if item.link contains '://' %}{{ item.link }}{% else %}{{ item.link | relative_url }}{% endif %}">{{ item.label }}</a></li>
-      {%- endfor %}
-    </ul>
   </div>
-  <div class="footer-word kin-row" aria-hidden="true"><div class="kin-track">{% for n in (1..6) %}{% include wordmark.html %}<span class="footer-word-mark">{% include mark.html class="ph-mark" %}</span>{% endfor %}</div></div>
   <div class="footer-bottom">
     <span>{{ s.footer_text }}</span>
     <a href="#main">Back to top ↑</a>

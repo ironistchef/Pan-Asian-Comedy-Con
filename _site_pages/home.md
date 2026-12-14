@@ -11,7 +11,6 @@ sections:
     text: Improv made by everyone, for everyone. Workshops, house teams, and shows that burn a little brighter.
     button_text: See What's On
     button_link: /#shows
-    panel_text: Laugh · Light · Three flames, one stage
     facts:
       - label: Where
         value: New York City

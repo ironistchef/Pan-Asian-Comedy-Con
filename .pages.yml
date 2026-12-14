@@ -68,7 +68,7 @@ content:
         label: Title
         type: string
         required: true
-        description: The big heading of the page, e.g. Sponsors
+        description: The big heading of the page, e.g. Sponsors. On the big home hero the logo is shown instead and this is read by search engines and screen readers.
       - name: title_line_2
         label: Title, highlighted part (optional)
         type: string
@@ -81,9 +81,6 @@ content:
         type: string
       - name: button_link
         label: Button link
-        type: string
-      - name: panel_text
-        label: Small text in the color panel (big hero only)
         type: string
       - name: facts
         label: Info bar under the big hero
@@ -681,14 +678,12 @@ content:
     label: Text color on top of the theme color
     type: string
     description: 'Usually #FFFFFF. Use #000000 if the theme color is light (yellow, pastel).'
-  - name: logo
-    label: Logo file (optional)
-    type: image
-    description: Upload the official logo mark (SVG or transparent PNG). Leave empty to use the built-in drawing, which follows the theme color.
-    options:
-      media: uploads
+  - name: paper_color
+    label: Page background (paper) color
+    type: string
+    description: 'Default #F4F1EA (newsprint). Use #FFFFFF for plain white.'
   - name: ticker
-    label: Scrolling line at the very top
+    label: Scrolling tape on the home banner
     type: string
     list: true
   - name: nav_button_text

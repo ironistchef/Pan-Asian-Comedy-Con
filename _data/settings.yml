@@ -31,7 +31,7 @@ days:
     color: "#FFAE00"
 accent_color: "#D7263D"
 accent_text_color: "#FFFFFF"
-logo: ""
+paper_color: "#F4F1EA"
 nav_button_text: Get passes
 nav_button_link: /#passes
 ticker:
