@@ -191,7 +191,7 @@ h1,h2,h3,.fact-value,.sched-name,.thanks-name,.sponsor-initial,.contact-list dd{
 .tk-flag{position:absolute;top:0;right:16px;transform:translateY(-50%);z-index:1;padding:5px 10px;background:var(--accent);color:var(--on-accent)}
 .tk-gold{background:var(--ink);color:var(--bg)}
 .tk-fire{background:var(--accent);color:var(--on-accent)}
-.tk-fire .tk-flag{background:var(--ink);color:var(--bg)}
+.tkw-fire .tk-flag{background:var(--ink);color:var(--bg)}
 
 /* ---------- Schedule ---------- */
 .sched-day{margin-bottom:56px;--day-color:var(--accent)}
@@ -305,3 +305,20 @@ h1,h2,h3,.fact-value,.sched-name,.thanks-name,.sponsor-initial,.contact-list dd{
 .lb-prev{left:16px}.lb-next{right:16px}
 .lb-close{top:20px;right:16px;transform:none}
 .lb-btn:hover{background:#fff;color:#111}
+
+/* passes: paper stock, punched notches at the tear line, price, Eventbrite mark */
+.ticket-wrap{position:relative;display:grid}
+.ticket{--tk-bw:var(--bw);--tk-line:var(--ink);--notch:13px;--stub-h:58px;--tear:calc(var(--stub-h) + var(--tk-bw));
+  -webkit-mask:radial-gradient(circle at 0 calc(100% - var(--tear)),transparent var(--notch),#000 calc(var(--notch) + .5px)) left/51% 100% no-repeat,radial-gradient(circle at 100% calc(100% - var(--tear)),transparent var(--notch),#000 calc(var(--notch) + .5px)) right/51% 100% no-repeat;
+  mask:radial-gradient(circle at 0 calc(100% - var(--tear)),transparent var(--notch),#000 calc(var(--notch) + .5px)) left/51% 100% no-repeat,radial-gradient(circle at 100% calc(100% - var(--tear)),transparent var(--notch),#000 calc(var(--notch) + .5px)) right/51% 100% no-repeat}
+.ticket.ticket{background-image:url(ticket-paper.svg);background-size:300px 300px}
+.tk-stub{position:relative;height:var(--stub-h);padding-top:0;padding-bottom:0}
+.tk-stub::before,.tk-stub::after{content:"";position:absolute;top:0;width:calc(2 * (var(--notch) + var(--tk-bw)));aspect-ratio:1;border:var(--tk-bw) solid var(--tk-line);border-radius:50%;box-sizing:border-box;transform:translate(-50%,-50%);pointer-events:none}
+.tk-stub::before{left:calc(-1 * var(--tk-bw))}
+.tk-stub::after{left:calc(100% + var(--tk-bw))}
+.tk-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0}
+.tk-amount{font-family:var(--f-display);font-size:var(--fs-h3);line-height:1}
+.tk-price-note{font-size:var(--fs-xs);opacity:.75;text-transform:uppercase;letter-spacing:.08em}
+.tk-link{align-items:center}
+.tk-soon{opacity:.8;border-bottom-style:dashed}
+.eb-logo{display:inline-block;width:.85em;height:1.03em;flex:none;background:currentColor;-webkit-mask:url(../brand/eventbrite-mark.png) center/contain no-repeat;mask:url(../brand/eventbrite-mark.png) center/contain no-repeat}

@@ -601,13 +601,26 @@ content:
   - name: description
     label: Description
     type: text
-  - name: link
-    label: Buy link
+  - name: price
+    label: Price
     type: string
+    description: As it should read, e.g. $25 or From $40. Leave empty to hide.
+  - name: price_note
+    label: Small text after the price
+    type: string
+    description: e.g. + fees, per person, early bird
+  - name: link
+    label: Buy link (Eventbrite)
+    type: string
+    description: Leave empty to show "On sale soon".
   - name: button_text
     label: Button text
     type: string
     default: Buy on Eventbrite
+  - name: eventbrite
+    label: Show the Eventbrite logo on the button
+    type: boolean
+    default: true
   - name: flag
     label: Flag on top (e.g. Best value)
     type: string
