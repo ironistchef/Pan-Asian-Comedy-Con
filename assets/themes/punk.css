@@ -170,7 +170,10 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 @media (min-width:900px){
   .grid-show{grid-template-columns:1.6fr 1fr;grid-auto-flow:dense}
   .grid-show .card:nth-child(3n+1){grid-row:span 2}
-  .grid-show .card:nth-child(3n+1) .card-img{aspect-ratio:4/3}
+  .grid-show .card:nth-child(3n+1) .card-img{flex:1 1 auto;min-height:320px}
+  .grid-show .card:nth-child(3n+1) .card-body{flex:0 0 auto}
+  .grid-show .card:nth-child(3n+1) .card-img{aspect-ratio:auto}
+  .grid-show .card:nth-child(3n+1) .card-img img{position:absolute;inset:0}
   .grid-show .card:nth-child(3n+1) h3{font-size:var(--fs-h3)}
   .grid-show .card:nth-child(3n+2) .card-img,.grid-show .card:nth-child(3n) .card-img{aspect-ratio:16/9}
 }

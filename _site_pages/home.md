@@ -44,10 +44,15 @@ sections:
   - type: events
     anchor: workshops
     heading: Workshops
-    types: [Workshop, Panel]
+    types: [Workshop]
     tint: work
     button_text: Details
     empty_text: Workshops announced soon.
+  - type: posters
+    anchor: panels
+    heading: Panels
+    types: [Panel]
+    empty_text: Panels announced soon.
   - type: press
     anchor: press
     heading: Latest press
