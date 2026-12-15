@@ -106,7 +106,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;bac
 .tk-stub{border-top:1px dashed var(--line)}
 .tk-barcode{display:none}
 .tk-flag{background:url(wc/wash-vermilion.svg) center/100% 100% no-repeat;color:#fff;padding:7px 14px}
-.tk-fire .tk-flag{background-image:url(wc/wash-indigo.svg);color:#fff}
+.tkw-fire .tk-flag{background-image:url(wc/wash-indigo.svg);color:#fff}
 .tk-link{border:0;padding:4px 0 6px;background:url(wc/wash-saffron.svg) 0 100%/100% 9px no-repeat}
 
 /* schedule */
@@ -139,3 +139,11 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;bac
 /* gallery: photos mounted on paper with a soft shadow, captions like pencil notes */
 .gallery-item a{background:#fff;padding:10px;box-shadow:0 1px 0 var(--line),0 14px 30px -20px rgba(60,50,30,.4)}
 .gallery-item figcaption{color:var(--muted)}
+.ticket{--tk-bw:1px;--tk-line:var(--line)}
+/* workshops: portrait mounted on white paper with a watercolor dab */
+.ws-teacher img{background:#fff;padding:10px;box-shadow:0 2px 10px rgba(60,40,20,.12)}
+.ws-teacher::after{content:"";position:absolute;right:-18px;top:-18px;width:70px;height:70px;background:url(wc/blot-saffron.svg) center/contain no-repeat}
+.workshop:nth-child(3n+2) .ws-teacher::after{background-image:url(wc/blot-indigo.svg)}
+.workshop:nth-child(3n) .ws-teacher::after{background-image:url(wc/blot-vermilion.svg)}
+.ws-bio{border-top:1px solid var(--line)}
+.ws-tag{border-color:var(--line)}

@@ -115,7 +115,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .tk-flag{border-radius:999px;background:var(--scarlet)}
 .tk-gold{background:var(--ink);color:var(--bg)}
 .tk-fire{background:linear-gradient(160deg,var(--sky),#E7C3B6 60%,var(--orange));color:var(--ink)}
-.tk-fire .tk-flag{background:var(--ink);color:var(--bg)}
+.tkw-fire .tk-flag{background:var(--ink);color:var(--bg)}
 
 /* schedule */
 .sched-day{--day-color:var(--scarlet)}
@@ -150,3 +150,10 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .gallery-item figcaption{font-family:var(--f-label);font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .lightbox::backdrop{background:rgba(238,237,234,.94)}
 .lightbox figcaption{color:var(--ink)}
+.ticket{--tk-bw:1px;--tk-line:var(--line)}
+/* workshops: soft portraits, quiet rules */
+.ws-teacher img{border-radius:6px;filter:grayscale(.6)}
+.ws-teacher img:hover{filter:none}
+.ws-bio{border-top:1px solid var(--line)}
+.ws-tag{border-color:var(--line);border-radius:999px}
+.ws-btn{border-radius:999px}

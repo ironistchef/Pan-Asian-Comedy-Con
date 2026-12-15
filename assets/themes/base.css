@@ -191,7 +191,7 @@ h1,h2,h3,.fact-value,.sched-name,.thanks-name,.sponsor-initial,.contact-list dd{
 .tk-flag{position:absolute;top:0;right:16px;transform:translateY(-50%);z-index:1;padding:5px 10px;background:var(--accent);color:var(--on-accent)}
 .tk-gold{background:var(--ink);color:var(--bg)}
 .tk-fire{background:var(--accent);color:var(--on-accent)}
-.tk-fire .tk-flag{background:var(--ink);color:var(--bg)}
+.tkw-fire .tk-flag{background:var(--ink);color:var(--bg)}
 
 /* ---------- Schedule ---------- */
 .sched-day{margin-bottom:56px;--day-color:var(--accent)}
@@ -305,3 +305,44 @@ h1,h2,h3,.fact-value,.sched-name,.thanks-name,.sponsor-initial,.contact-list dd{
 .lb-prev{left:16px}.lb-next{right:16px}
 .lb-close{top:20px;right:16px;transform:none}
 .lb-btn:hover{background:#fff;color:#111}
+
+/* passes: paper stock, punched notches at the tear line, price, Eventbrite mark */
+.ticket-wrap{position:relative;display:grid}
+.ticket{--tk-bw:var(--bw);--tk-line:var(--ink);--notch:13px;--stub-h:58px;--tear:calc(var(--stub-h) + var(--tk-bw));
+  -webkit-mask:radial-gradient(circle at 0 calc(100% - var(--tear)),transparent var(--notch),#000 calc(var(--notch) + .5px)) left/51% 100% no-repeat,radial-gradient(circle at 100% calc(100% - var(--tear)),transparent var(--notch),#000 calc(var(--notch) + .5px)) right/51% 100% no-repeat;
+  mask:radial-gradient(circle at 0 calc(100% - var(--tear)),transparent var(--notch),#000 calc(var(--notch) + .5px)) left/51% 100% no-repeat,radial-gradient(circle at 100% calc(100% - var(--tear)),transparent var(--notch),#000 calc(var(--notch) + .5px)) right/51% 100% no-repeat}
+.ticket.ticket{background-image:url(ticket-paper.svg);background-size:300px 300px}
+.tk-stub{position:relative;height:var(--stub-h);padding-top:0;padding-bottom:0}
+.tk-stub::before,.tk-stub::after{content:"";position:absolute;top:0;width:calc(2 * (var(--notch) + var(--tk-bw)));aspect-ratio:1;border:var(--tk-bw) solid var(--tk-line);border-radius:50%;box-sizing:border-box;transform:translate(-50%,-50%);pointer-events:none}
+.tk-stub::before{left:calc(-1 * var(--tk-bw))}
+.tk-stub::after{left:calc(100% + var(--tk-bw))}
+.tk-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0}
+.tk-amount{font-family:var(--f-display);font-size:var(--fs-h3);line-height:1}
+.tk-price-note{font-size:var(--fs-xs);opacity:.75;text-transform:uppercase;letter-spacing:.08em}
+.tk-link{align-items:center}
+.tk-soon{opacity:.8;border-bottom-style:dashed}
+.eb-logo{display:inline-block;width:.85em;height:1.03em;flex:none;background:currentColor;-webkit-mask:url(../brand/eventbrite-mark.png) center/contain no-repeat;mask:url(../brand/eventbrite-mark.png) center/contain no-repeat}
+
+/* workshops: teacher photo beside title, description, bio and buy link */
+.workshops{display:grid;gap:clamp(40px,6vw,80px)}
+.workshop{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.workshop:nth-child(even){grid-template-columns:1fr minmax(220px,360px)}
+.workshop:nth-child(even) .ws-teacher{order:2}
+.ws-teacher{margin:0;position:relative}
+.ws-teacher img,.ws-nophoto{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius)}
+.ws-nophoto{display:grid;place-items:center;background:var(--accent);color:var(--on-accent)}
+.ws-teacher figcaption{margin-top:12px;font-size:var(--fs-lg)}
+.ws-label{display:block;font-family:var(--f-label);font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.ws-body{display:flex;flex-direction:column;gap:16px}
+.ws-meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0;font-family:var(--f-label);font-size:var(--fs-xs);letter-spacing:.1em;text-transform:uppercase}
+.ws-tag{padding:3px 8px;border:1px solid currentColor;border-radius:var(--radius)}
+.ws-title{font-size:var(--fs-h2);line-height:1.02;margin:0}
+.ws-desc{font-size:var(--fs-lg)}
+.ws-teacher figcaption{font-size:var(--fs-lg)}
+.ws-bio{padding-top:16px;border-top:var(--bw) solid var(--ink)}
+.ws-bio h4{font-family:var(--f-label);font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}
+.ws-buy{display:flex;align-items:center;flex-wrap:wrap;gap:16px 24px;margin-top:8px}
+.ws-price{font-family:var(--f-display);font-size:var(--fs-h3);line-height:1}
+.ws-btn .eb-logo{margin-right:-2px}
+.ws-btn.is-soon{opacity:.75;cursor:default}
+@media (max-width:760px){.workshop,.workshop:nth-child(even){grid-template-columns:1fr}.workshop:nth-child(even) .ws-teacher{order:0}.ws-teacher{max-width:320px}}

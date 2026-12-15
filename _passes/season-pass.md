@@ -1,6 +1,8 @@
 ---
 title: Season Pass
 order: 2
+price: "$180"
+price_note: + fees (sample)
 tier: Gold
 flag: Best value
 admit: All Season
