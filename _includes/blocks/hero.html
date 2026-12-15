@@ -1,6 +1,16 @@
 {%- assign b = include.block -%}
 {%- assign set = site.data.settings -%}
-{%- if b.size == "banner" -%}
+{%- if b.size == "statement" -%}
+<header class="statement-hero"{% if b.anchor %} id="{{ b.anchor }}"{% endif %}>
+  {% include mark.html class="statement-mark" %}
+  <div class="statement-inner">
+    {% if b.eyebrow %}<span class="statement-eyebrow">{{ b.eyebrow }}</span>{% endif %}
+    <h1 class="statement-title">{{ b.title_line_1 }}{% if b.title_line_2 %} <span class="hot">{{ b.title_line_2 }}</span>{% endif %}</h1>
+    {% if b.text %}<p class="statement-lede">{{ b.text }}</p>{% endif %}
+    {% if b.button_text %}<a class="btn statement-btn" href="{% if b.button_link contains '://' %}{{ b.button_link }}{% else %}{{ b.button_link | relative_url }}{% endif %}">{{ b.button_text }} <span class="arr">→</span></a>{% endif %}
+  </div>
+</header>
+{%- elsif b.size == "banner" -%}
 <header class="page-hero"{% if b.anchor %} id="{{ b.anchor }}"{% endif %}>
   <div class="page-hero-inner">
     {% if b.eyebrow %}<span class="tape">{{ b.eyebrow }}</span>{% endif %}

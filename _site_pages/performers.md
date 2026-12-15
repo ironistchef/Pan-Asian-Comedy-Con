@@ -1,25 +1,20 @@
 ---
-title: People
-permalink: /people.html
+title: Performers
+permalink: /performers.html
+published: true
 body_class: page-people
 sections:
   - type: hero
     size: banner
-    eyebrow: The people behind the fire
-    title_line_1: People
+    eyebrow: On stage
+    title_line_1: Performers
+    text: The comics, teams and solo acts taking the stage. (Sample text — edit in the CMS.)
   - type: people
-    anchor: organizers
-    heading: Organizers
-    kicker: Who's building this
-    category: Organizer
-    empty_text: Organizer bios coming soon.
-  - type: people
-    anchor: special-thanks
-    heading: Special Thanks
-    kicker: Couldn't do it without you
-    category: Special Thanks
-    style: names
-    empty_text: Names coming soon.
+    anchor: headliners
+    heading: Headliners
+    kicker: Top of the bill
+    category: Headliner
+    empty_text: Headliners announced soon.
   - type: people
     anchor: standup
     heading: Stand-Up

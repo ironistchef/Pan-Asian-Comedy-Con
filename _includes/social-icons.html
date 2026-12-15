@@ -1,0 +1,11 @@
+{%- comment -%} Social icons for a person. Param: p (a person). Each field holds a full URL. {%- endcomment -%}
+{%- assign _p = include.p -%}
+{%- capture _out -%}
+{%- if _p.instagram and _p.instagram != "" -%}<a href="{{ _p.instagram }}" target="_blank" rel="noopener" aria-label="{{ _p.title }} on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></a>{%- endif -%}
+{%- if _p.tiktok and _p.tiktok != "" -%}<a href="{{ _p.tiktok }}" target="_blank" rel="noopener" aria-label="{{ _p.title }} on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M14 3c.4 2.8 2.2 4.6 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></a>{%- endif -%}
+{%- if _p.x and _p.x != "" -%}<a href="{{ _p.x }}" target="_blank" rel="noopener" aria-label="{{ _p.title }} on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>{%- endif -%}
+{%- if _p.youtube and _p.youtube != "" -%}<a href="{{ _p.youtube }}" target="_blank" rel="noopener" aria-label="{{ _p.title }} on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>{%- endif -%}
+{%- assign _web = _p.website | default: _p.link -%}
+{%- if _web and _web != "" -%}<a href="{{ _web }}" target="_blank" rel="noopener" aria-label="{{ _p.title }}'s website"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>{%- endif -%}
+{%- endcapture -%}
+{%- if _out != "" -%}<div class="socials">{{ _out }}</div>{%- endif -%}

@@ -19,8 +19,8 @@ sections:
         value: On sale now
         link: /#passes
       - label: Lineup
-        value: Meet the people
-        link: /people.html
+        value: Meet the performers
+        link: /performers.html
   - type: carousel
     heading: Featured
     empty_text: Featured events coming soon.

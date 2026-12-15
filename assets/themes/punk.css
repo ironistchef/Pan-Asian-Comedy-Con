@@ -265,3 +265,12 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .feature-media{border:var(--bw) solid var(--ink);box-shadow:10px 10px 0 var(--accent)}
 .feature-right .feature-media{box-shadow:-10px 10px 0 var(--ink)}
 .feature-title{text-transform:uppercase}
+/* performers: stamped photos in black frames with a red offset, round social buttons become squares */
+.performer-photo{border:var(--bw) solid var(--ink);box-shadow:6px 6px 0 var(--accent)}
+.performer:nth-child(even) .performer-photo{box-shadow:6px 6px 0 var(--ink)}
+.performer-photo img{filter:grayscale(1) contrast(1.2)}
+.performer:hover .performer-photo img{filter:none}
+.performer-name{text-transform:uppercase}
+.socials a{border:2px solid var(--ink);border-radius:0}
+/* statement hero: grain over the dark field */
+.statement-hero::after{content:"";position:absolute;inset:-240px;pointer-events:none;background:url("static.svg") 0 0/240px 240px;opacity:.14;animation:static .5s steps(1) infinite}
