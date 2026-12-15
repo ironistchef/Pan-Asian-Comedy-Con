@@ -1,0 +1,19 @@
+{%- comment -%} Feature section: image beside a title, description and links. {%- endcomment -%}
+{%- assign b = include.block -%}
+<section class="section feature feature-{{ b.image_side | default: 'left' }}"{% if b.anchor %} id="{{ b.anchor }}"{% endif %}>
+  <div class="feature-media">
+    {%- if b.image and b.image != "" %}<img src="{% include img-src.html src=b.image %}" alt="{{ b.image_alt | default: '' | escape }}" loading="lazy">{% else %}<span class="glyph">{% include glyph.html %}</span>{% endif %}
+  </div>
+  <div class="feature-body">
+    {% if b.eyebrow and b.eyebrow != "" %}<span class="kicker">{{ b.eyebrow }}</span>{% endif %}
+    {% if b.title and b.title != "" %}<h2 class="feature-title">{{ b.title }}</h2>{% endif %}
+    {% if b.description and b.description != "" %}<div class="prose">{{ b.description | markdownify }}</div>{% endif %}
+    {%- if b.links and b.links.size > 0 %}
+    <ul class="feature-links">
+      {%- for l in b.links %}{% if l.url and l.url != "" %}
+      <li><a class="{% if forloop.first %}btn{% else %}card-link{% endif %}" href="{% if l.url contains '://' or l.url contains 'mailto:' %}{{ l.url }}{% else %}{{ l.url | relative_url }}{% endif %}"{% if l.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ l.label | default: l.url }} <span class="arr">→</span></a></li>
+      {%- endif %}{% endfor %}
+    </ul>
+    {%- endif %}
+  </div>
+</section>

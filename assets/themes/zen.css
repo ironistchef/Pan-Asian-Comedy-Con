@@ -160,3 +160,4 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .poster-art{border-radius:6px}
 .poster-art img{filter:grayscale(.5)}
 a.poster-link:hover .poster-art img{filter:none}
+.feature-media{border-radius:6px}
