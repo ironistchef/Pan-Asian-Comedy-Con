@@ -43,7 +43,8 @@ a:hover .arr{transform:translateX(4px)}
 
 /* the two text voices */
 h1,h2,h3,.fact-value,.sched-name,.thanks-name,.sponsor-initial,.contact-list dd{font-family:var(--f-display);font-weight:var(--display-weight);text-transform:var(--display-case);letter-spacing:var(--display-track);line-height:var(--display-lh)}
-.tape,.kicker,.badge,.fact-label,.press-meta,.tk-tier,.tk-serial,.tk-admit,.sched-time,.pill,.carousel-counter,.slide-num,.footer-bottom,.ticker,.sponsor figcaption,.contact-list dt,.block-empty,.sponsor-strip-head,.tk-flag,.nav-links a,.nav-cta,.btn,.hero-cta,.card-link,.tk-link,.sched-btn,.footer-links a,.nav-links a,.nav-cta,.btn,.hero-cta,.card-link,.tk-link,.sched-btn,.footer-links a{font-size:var(--fs-sm)}
+.tape,.kicker,.badge,.fact-label,.press-meta,.tk-tier,.tk-serial,.tk-admit,.sched-time,.pill,.carousel-counter,.slide-num,.footer-bottom,.ticker,.sponsor figcaption,.contact-list dt,.block-empty,.sponsor-strip-head,.tk-flag,.nav-links a,.nav-cta,.btn,.hero-cta,.card-link,.tk-link,.sched-btn,.footer-links a{font-family:var(--f-label);font-weight:var(--label-weight);text-transform:var(--label-case);letter-spacing:var(--label-track);font-size:var(--fs-xs);line-height:1.3}
+.nav-links a,.nav-cta,.btn,.hero-cta,.card-link,.tk-link,.sched-btn,.footer-links a{font-size:var(--fs-sm)}
 
 /* logo */
 .mark .ink,.lockup .ink{fill:currentColor}
@@ -272,8 +273,6 @@ h1,h2,h3,.fact-value,.sched-name,.thanks-name,.sponsor-initial,.contact-list dd{
 .footer-bottom a{text-decoration:none}
 @media (max-width:760px){.footer-top{grid-template-columns:1fr}}
 
-/* ---------- Direction preview switcher ---------- */
-@media (max-width:520px){
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}

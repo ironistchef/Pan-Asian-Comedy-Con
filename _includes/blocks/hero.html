@@ -2,13 +2,14 @@
 {%- assign set = site.data.settings -%}
 {%- if b.size == "statement" -%}
 <header class="statement-hero"{% if b.anchor %} id="{{ b.anchor }}"{% endif %}>
-  {% include mark.html class="statement-mark" %}
+  <div class="statement-art" aria-hidden="true">{% include mark.html class="statement-mark statement-mark-ghost" %}{% include mark.html class="statement-mark" %}</div>
   <div class="statement-inner">
     {% if b.eyebrow %}<span class="statement-eyebrow">{{ b.eyebrow }}</span>{% endif %}
-    <h1 class="statement-title">{{ b.title_line_1 }}{% if b.title_line_2 %} <span class="hot">{{ b.title_line_2 }}</span>{% endif %}</h1>
+    <h1 class="statement-title"><span class="st-band st-band-1">{{ b.title_line_1 }}</span>{% if b.title_line_2 %} <span class="st-band st-band-2 hot">{{ b.title_line_2 }}</span>{% endif %}</h1>
     {% if b.text %}<p class="statement-lede">{{ b.text }}</p>{% endif %}
     {% if b.button_text %}<a class="btn statement-btn" href="{% if b.button_link contains '://' %}{{ b.button_link }}{% else %}{{ b.button_link | relative_url }}{% endif %}">{{ b.button_text }} <span class="arr">→</span></a>{% endif %}
   </div>
+  <span class="statement-tear-edge" aria-hidden="true"></span>
 </header>
 {%- elsif b.size == "banner" -%}
 <header class="page-hero"{% if b.anchor %} id="{{ b.anchor }}"{% endif %}>
