@@ -376,6 +376,54 @@ content:
         label: Hide this section
         type: boolean
         default: false
+    - name: feature
+      label: Feature (image, title, description, links)
+      fields:
+      - name: image
+        label: Image
+        type: image
+        options:
+          media: uploads
+      - name: image_alt
+        label: Image description (for screen readers)
+        type: string
+      - name: image_side
+        label: Image side
+        type: select
+        default: left
+        options:
+          values:
+          - value: left
+            label: Left
+          - value: right
+            label: Right
+      - name: eyebrow
+        label: Small line above title
+        type: string
+      - name: title
+        label: Title
+        type: string
+      - name: description
+        label: Description
+        type: rich-text
+      - name: links
+        label: Links (the first one is a button)
+        type: object
+        list: true
+        fields:
+        - name: label
+          label: Text
+          type: string
+        - name: url
+          label: Link (e.g. /schedule.html or https://...)
+          type: string
+      - name: anchor
+        label: Link name (for /#name links in the menu)
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
     - name: posters
       label: Poster carousel (poster, title, time)
       fields:

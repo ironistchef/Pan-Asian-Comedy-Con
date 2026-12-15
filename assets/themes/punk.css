@@ -262,3 +262,6 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .poster-carousel .carousel{padding:4px 12px 22px 4px}
 .poster-title{font-family:var(--f-display);text-transform:uppercase;font-size:var(--fs-h4);line-height:1}
 .poster-time{color:var(--accent);opacity:1;font-weight:600}
+.feature-media{border:var(--bw) solid var(--ink);box-shadow:10px 10px 0 var(--accent)}
+.feature-right .feature-media{box-shadow:-10px 10px 0 var(--ink)}
+.feature-title{text-transform:uppercase}

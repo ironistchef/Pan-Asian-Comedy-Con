@@ -17,6 +17,8 @@ nav:
     link: /press.html
   - label: Gallery
     link: /gallery.html
+  - label: About
+    link: /about.html
   - label: Contact
     link: /contact.html
 footer_text: © 2027 Pan Asian Comedy Con · New York
