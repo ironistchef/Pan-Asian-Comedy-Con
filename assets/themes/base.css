@@ -416,3 +416,4 @@ a.poster-link:hover .poster-art img{transform:scale(1.04)}
 .sched-image-text{font-size:var(--fs-lg);max-width:42ch;margin:0;opacity:.85}
 .sched-image-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
 @media (max-width:760px){.sched-image{grid-template-columns:1fr}.sched-image-art{max-width:360px}}
+.performer .socials{margin-top:auto;padding-top:10px}

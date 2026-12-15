@@ -240,10 +240,6 @@ content:
       - name: kicker
         label: Small text beside heading
         type: string
-      - name: show_bio
-        label: Show bios on the cards
-        type: boolean
-        default: false
       - name: anchor
         label: Link name (for /#name links in the menu)
         type: string
@@ -771,7 +767,7 @@ content:
     label: Website link
     type: string
   - name: description
-    label: Bio (optional, shown where a section turns on bios)
+    label: Bio blurb (a sentence or two, shown on the card)
     type: text
   - name: order
     label: Order (lower comes first)

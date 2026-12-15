@@ -7,4 +7,5 @@ instagram: https://www.instagram.com/
 x: https://x.com/
 youtube: https://www.youtube.com/
 order: 2
+description: Started doing open mics in Flushing and never stopped. (Sample bio.)
 ---
