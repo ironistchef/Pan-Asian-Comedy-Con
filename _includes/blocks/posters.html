@@ -15,7 +15,15 @@
     <div class="carousel" data-carousel>
       {%- for e in sorted_events %}
       {%- assign art = e.poster | default: e.image %}
-      {%- capture href %}{% if e.link and e.link != "" %}{{ e.link }}{% endif %}{% endcapture %}
+      {%- comment -%} Panels and workshops open their write-up on their own page; anything else uses its ticket link, then the schedule. {%- endcomment -%}
+      {%- capture href -%}
+        {%- if e.event_type == "Panel" -%}{{ '/panels.html' | relative_url }}#{{ e.slug }}
+        {%- elsif e.event_type == "Workshop" -%}{{ '/workshops.html' | relative_url }}#{{ e.slug }}
+        {%- elsif e.link and e.link != "" -%}{{ e.link }}
+        {%- else -%}{{ '/schedule.html' | relative_url }}#{{ e.slug }}
+        {%- endif -%}
+      {%- endcapture -%}
+      {%- assign href = href | strip %}
       <article class="poster-slide">
         {% if href != "" %}<a class="poster-link" href="{{ href }}"{% if href contains '://' %} target="_blank" rel="noopener"{% endif %}>{% else %}<div class="poster-link">{% endif %}
           <div class="poster-art">{% if art %}<img src="{% include img-src.html src=art %}" alt="Poster for {{ e.title | escape }}" loading="lazy">{% else %}<span class="glyph">{% include glyph.html i=forloop.index0 %}</span>{% endif %}</div>

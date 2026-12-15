@@ -409,3 +409,6 @@ a.poster-link:hover .poster-art img{transform:scale(1.04)}
 .sched-image-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
 @media (max-width:760px){.sched-image{grid-template-columns:1fr}.sched-image-art{max-width:360px}}
 .performer .socials{margin-top:auto;padding-top:10px}
+/* panels/workshops opened from a poster: clear the sticky nav and flag the one you came for */
+.workshop,.sched-row{scroll-margin-top:120px}
+.workshop:target,.sched-row:target{outline:3px solid var(--accent);outline-offset:12px}
