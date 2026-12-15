@@ -1,0 +1,70 @@
+{%- assign s = site.data.settings -%}
+{%- assign accent = s.accent_color | default: "#D7263D" -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% if page.permalink == "/" %}{{ s.site_name }}{% else %}{{ page.title }} — {{ s.site_name }}{% endif %}</title>
+<link rel="icon" href="{{ "/favicon.ico" | relative_url }}" sizes="any">
+<link rel="icon" href="{{ "/favicon.svg" | relative_url }}" type="image/svg+xml">
+<link rel="icon" href="{{ "/favicon-32.png" | relative_url }}" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="{{ "/apple-touch-icon.png" | relative_url }}">
+<meta name="theme-color" content="#D7263D">
+<meta name="description" content="{{ page.description | default: s.description }}">
+<meta name="theme-color" content="{{ accent }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+{%- comment -%} ?v= changes on every build so browsers fetch fresh styles after each publish. {%- endcomment %}
+{%- assign v = site.time | date: "%s" %}
+<link rel="stylesheet" href="{{ '/assets/themes/base.css' | relative_url }}?v={{ v }}">
+<link rel="stylesheet" href="{{ '/assets/themes/punk.css' | relative_url }}?v={{ v }}">
+{%- comment -%} Theme color comes from Site settings › Theme, so the whole site can be recolored from the CMS. {%- endcomment %}
+<style>:root{--accent:{{ accent }};{% if s.accent_text_color and s.accent_text_color != "" %}--on-accent:{{ s.accent_text_color }};{% endif %}{% if s.paper_color and s.paper_color != "" %}--paper:{{ s.paper_color }};{% endif %}}</style>
+</head>
+<body class="{{ page.body_class }}{% if page.permalink == '/' %} is-home{% endif %}">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="{{ '/' | relative_url }}">{% include lockup.html class="brand-lockup" title=s.site_name %}</a>
+    <ul class="nav-links">
+      {%- for item in s.nav %}
+      {%- capture shown %}{% include nav-shown.html link=item.link %}{% endcapture %}{% if shown != "yes" %}{% continue %}{% endif %}
+      <li><a href="{% if item.link contains '://' %}{{ item.link }}{% else %}{{ item.link | relative_url }}{% endif %}"{% if item.link == page.permalink %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+      {%- endfor %}
+    </ul>
+    {% if s.nav_button_text and s.nav_button_text != "" %}<a class="nav-cta" href="{% if s.nav_button_link contains '://' %}{{ s.nav_button_link }}{% else %}{{ s.nav_button_link | default: '/#passes' | relative_url }}{% endif %}">{{ s.nav_button_text }}</a>{% endif %}
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </nav>
+</header>
+
+<main id="main">
+{{ content }}
+</main>
+
+{% include sponsor-strip.html %}
+
+<footer class="footer">
+  <div class="footer-top">
+    {% include lockup.html class="footer-lockup" %}
+    <div class="footer-side">
+      <ul class="footer-links">
+        {%- for item in s.nav %}
+      {%- capture shown %}{% include nav-shown.html link=item.link %}{% endcapture %}{% if shown != "yes" %}{% continue %}{% endif %}
+        <li><a href="{% if item.link contains '://' %}{{ item.link }}{% else %}{{ item.link | relative_url }}{% endif %}">{{ item.label }}</a></li>
+        {%- endfor %}
+      </ul>
+      <p>{{ s.description }}</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>{{ s.footer_text }}</span>
+    <a href="#main">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="{{ '/assets/site.js' | relative_url }}?v={{ v }}"></script>
+</body>
+</html>

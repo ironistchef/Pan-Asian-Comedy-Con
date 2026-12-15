@@ -1,0 +1,6 @@
+{%- if include.block.heading or include.block.kicker -%}
+  <div class="section-head">
+    {% if include.block.heading %}<h2>{{ include.block.heading }}</h2>{% endif %}
+    {% if include.block.kicker %}<span class="kicker">{{ include.block.kicker }}</span>{% endif %}
+  </div>
+{%- endif -%}

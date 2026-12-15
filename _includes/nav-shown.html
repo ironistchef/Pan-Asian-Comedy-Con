@@ -1,0 +1,10 @@
+{%- comment -%} Prints "yes" if a menu link should show. A link to a page that is switched off in the CMS
+  ("Show this page" unticked) is left out, so turning a page off also takes it out of the menu. {%- endcomment -%}
+{%- assign _l = include.link | split: "#" | first | default: "/" -%}
+{%- if include.link contains "://" or _l == "/" or _l == "" -%}yes{%- else -%}
+{%- assign _a = site.site_pages | where: "permalink", _l | size -%}
+{%- assign _b = site.pages | where: "url", _l | size -%}
+{%- assign _c = site.press | where: "url", _l | size -%}
+{%- assign _n = _a | plus: _b | plus: _c -%}
+{%- if _n > 0 -%}yes{%- endif -%}
+{%- endif -%}

@@ -1,0 +1,28 @@
+{%- assign b = include.block -%}
+{%- if b.types and b.types.size > 0 -%}
+  {%- assign _ev = site.events | where_exp: "e", "b.types contains e.event_type" -%}
+{%- else -%}
+  {%- assign _ev = site.events -%}
+{%- endif -%}
+{%- include sort-events.html list=_ev -%}
+{%- assign tint = b.tint | default: "show" -%}
+<section class="section"{% if b.anchor %} id="{{ b.anchor }}"{% endif %}>
+  {% include section-head.html block=b %}
+  {%- if sorted_events.size == 0 %}
+  {% include empty.html text=b.empty_text %}
+  {%- else %}
+  <div class="grid grid-{{ tint }}">
+    {%- for e in sorted_events %}
+    {%- assign n = forloop.index0 | modulo: 3 | plus: 1 %}
+    <article class="card">
+      <div class="card-img t-{{ tint }}-{{ n }}">{% if e.image %}<img src="{% include img-src.html src=e.image %}" alt="" loading="lazy">{% else %}<span class="glyph">{% include glyph.html i=forloop.index0 %}</span>{% endif %}{% include event-badges.html event=e %}</div>
+      <div class="card-body">
+        <h3>{{ e.title }}</h3>
+        <p>{{ e.description }}</p>
+        {% include ticket-link.html link=e.link label=b.button_text fallback="Tickets" %}
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+</section>

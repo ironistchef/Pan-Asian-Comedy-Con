@@ -1,0 +1,311 @@
+/* =====================================================================
+   Direction 1 — punk poster
+   Street-poster propaganda energy on grainy paper: red, black and cream,
+   sunburst rays, stars, halftone, two-tone photos. Loud but friendly.
+   Fonts: Anton (titles) + Inter (everything else).
+   Layout and type sizes come from base.css.
+   ===================================================================== */
+:root{
+  --paper:#F4F1EA;
+  --bg:var(--paper);
+  --bg-2:color-mix(in srgb,var(--paper) 86%,#000);
+  --ink:#141414;
+  --ink-2:#2A2A2A;
+  --muted:#5E5A54;
+  --line:color-mix(in srgb,var(--ink) 30%,transparent);
+  --f-display:"Anton",Impact,"Arial Narrow",sans-serif;
+  --f-body:"Inter",system-ui,sans-serif;
+  --f-label:"Inter",system-ui,sans-serif;
+  --display-case:uppercase; --display-track:.01em; --display-lh:.92;
+  --label-weight:600; --label-track:.14em;
+  --bw:4px;
+  --star:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  --halftone:radial-gradient(circle,rgba(0,0,0,.35) 1.1px,transparent 1.6px) 0 0/6px 6px;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --fibers:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .05' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+body{background-image:var(--fibers)}
+body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;background-image:var(--grain);opacity:.15;mix-blend-mode:multiply}
+
+/* nav: black poster header bar */
+.masthead{background:var(--ink)}
+.nav{border-bottom:0}
+.brand{color:var(--paper);--cut:var(--ink)}
+.brand:hover .lockup-mark{color:var(--accent)}
+.nav-links a{color:var(--paper)}
+.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--paper);background:var(--accent)}
+.nav-toggle{border-color:var(--paper)}
+.nav-toggle span{background:var(--paper)}
+@media (max-width:1240px){.nav-links a{border-top-color:#333}}
+
+/* eyebrow: red block label with a star */
+.tape{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--on-accent);padding:7px 12px 6px}
+.tape::before{content:"";width:12px;height:12px;background:currentColor;clip-path:var(--star)}
+
+/* buttons: solid blocks with a hard offset */
+.btn,.hero-cta{box-shadow:6px 6px 0 var(--accent)}
+.btn:hover,.hero-cta:hover{background:var(--accent);box-shadow:6px 6px 0 var(--ink)}
+.card-link{border-bottom-width:3px;border-color:var(--accent)}
+
+/* home hero: poster sunburst */
+.hero{border-bottom:0}
+.hero-main{padding-right:calc(var(--pad) + min(42vw,560px))}
+.hero-title{font-size:var(--fs-h1)}
+.hero-title .hot{color:var(--accent)}
+.lede{color:var(--ink)}
+/* the logo laughs: the bowl drops open like a jaw and the three flames burst out */
+.hero-art{width:min(40vw,520px)}
+.hero-art-mark{width:58%;color:var(--ink);--cut:var(--paper);overflow:visible;filter:drop-shadow(12px 10px 0 var(--accent))}
+.hero-art-mark .jaw{transform-box:fill-box;transform-origin:96% 4%;animation:laugh 2.6s cubic-bezier(.3,1.6,.5,1) infinite}
+.hero-art-mark .flame{transform-box:fill-box;animation:burst-c 2.6s cubic-bezier(.2,1.8,.4,1) infinite}
+.hero-art-mark .flame-l{transform-origin:100% 100%;animation-name:burst-l}
+.hero-art-mark .flame-c{transform-origin:70% 100%}
+.hero-art-mark .flame-r{transform-origin:0 100%;animation-name:burst-r}
+@keyframes laugh{
+  0%,6%,100%{transform:rotate(0) translateY(0)}
+  12%{transform:rotate(-16deg) translateY(14%)} 20%{transform:rotate(-3deg) translateY(2%)}
+  28%{transform:rotate(-14deg) translateY(12%)} 36%{transform:rotate(-2deg)}
+  44%{transform:rotate(-10deg) translateY(8%)} 56%{transform:rotate(0)}}
+@keyframes burst-l{
+  0%,6%,100%{transform:none}
+  12%{transform:translate(-34%,-22%) rotate(-16deg) scale(1.2)} 20%{transform:translate(-6%,-4%)}
+  28%{transform:translate(-28%,-18%) rotate(-12deg) scale(1.16)} 36%{transform:none}
+  44%{transform:translate(-18%,-10%) rotate(-8deg) scale(1.1)} 56%{transform:none}}
+@keyframes burst-c{
+  0%,6%,100%{transform:none}
+  12%{transform:translate(-3%,-22%) scale(1.16)} 20%{transform:translate(0,-4%)}
+  28%{transform:translate(-3%,-18%) scale(1.12)} 36%{transform:none}
+  44%{transform:translate(-2%,-11%) scale(1.07)} 56%{transform:none}}
+@keyframes burst-r{
+  0%,6%,100%{transform:none}
+  12%{transform:translate(38%,-24%) rotate(18deg) scale(1.22)} 20%{transform:translate(6%,-4%)}
+  28%{transform:translate(30%,-18%) rotate(14deg) scale(1.16)} 36%{transform:none}
+  44%{transform:translate(18%,-11%) rotate(9deg) scale(1.1)} 56%{transform:none}}
+@media (max-width:900px){
+  .hero-main{padding-right:var(--pad)}
+  .hero-art{width:min(70vw,360px)}
+}
+.tape-ticker{background:var(--accent);color:var(--on-accent);border-top:var(--bw) solid var(--ink);border-bottom:var(--bw) solid var(--ink);font-size:var(--fs-sm)}
+.ticker-dot{width:12px;height:12px;border-radius:0;background:var(--ink);clip-path:var(--star)}
+.hero-facts{border-top:0}
+.hero-facts li{border-right:2px solid var(--ink)}
+.hero-facts li>a:hover{background:var(--ink);color:var(--paper)}
+.hero-facts li>a:hover .fact-label{color:var(--paper)}
+.fact-value{font-size:var(--fs-h4)}
+
+/* inner page hero: halftone corner + star */
+.page-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:420px;height:420px;background:var(--halftone);-webkit-mask:radial-gradient(circle at 100% 0,#000,transparent 70%);mask:radial-gradient(circle at 100% 0,#000,transparent 70%);pointer-events:none}
+.page-hero h1 .hot{color:var(--accent)}
+.page-hero-mark{position:relative;z-index:1;width:clamp(72px,8vw,120px);color:var(--accent);--cut:var(--paper)}
+
+/* sections: thick rule, kicker in a black block */
+.section-head .kicker{background:var(--ink);color:var(--paper);padding:6px 10px}
+.badge{border-width:2px;font-weight:700}
+.block-empty{border:2px dashed var(--ink)}
+
+/* photos: two-tone red and black, with halftone */
+.card-img,.slide-art,.press-img{background:var(--accent)}
+.card-img img,.slide-art img,.press-img img{filter:grayscale(1) contrast(1.5) brightness(1.05);mix-blend-mode:multiply}
+.card-img::after,.slide-art::after{content:"";position:absolute;inset:0;background:var(--halftone);opacity:.35;mix-blend-mode:multiply;pointer-events:none}
+.card:hover .card-img img{filter:grayscale(1) contrast(1.7)}
+.card-img{border:var(--bw) solid var(--ink)}
+.ph-mark{--cut:var(--accent)}
+.t-show-1,.t-work-2,.art-a{background:var(--bg-2)}
+.t-show-1 .ph-mark,.t-work-2 .ph-mark,.art-a .ph-mark{--cut:var(--bg-2)}
+.t-show-2,.t-work-3,.art-b{background:var(--accent)}
+.t-show-2 .ph-mark,.t-work-3 .ph-mark,.art-b .ph-mark{color:var(--ink)}
+.t-show-3,.t-work-1,.art-c{background:var(--ink)}
+.t-show-3 .ph-mark,.t-work-1 .ph-mark,.art-c .ph-mark{color:var(--accent);--cut:var(--ink)}
+
+/* carousel */
+.slide{border:var(--bw) solid var(--ink);box-shadow:10px 10px 0 var(--ink)}
+.slide-art{border-right:var(--bw) solid var(--ink)}
+.slide-num{background:var(--accent);color:var(--on-accent)}
+.c-btn{border-width:3px;border-radius:0}
+@media (max-width:820px){.slide-art{border-right:0;border-bottom:var(--bw) solid var(--ink)}}
+
+/* passes */
+.ticket-wrap{filter:drop-shadow(8px 8px 0 var(--ink))}
+.ticket:hover{transform:translate(-2px,-2px)}
+.tk-body h3{font-size:var(--fs-h3)}
+.tk-stub{border-top:3px dashed currentColor}
+.tkw-gold{filter:drop-shadow(8px 8px 0 var(--accent))}
+
+/* schedule: day titles as red banners */
+.sched-day-title{display:inline-block;background:var(--day-color);color:#fff;padding:8px 16px 6px;border:0;margin-bottom:6px}
+.sched-row{border-bottom:2px solid var(--ink)}
+.sched-name{font-size:var(--fs-h4)}
+.pill{border:2px solid var(--ink);font-weight:700}
+.sched-btn{box-shadow:4px 4px 0 var(--day-color)}
+
+/* people, sponsors */
+.thanks-item{border-bottom:2px solid var(--ink)}
+.sponsor-logo{border:3px solid var(--ink)}
+.sponsor-link:hover .sponsor-logo{background:var(--accent)}
+.sponsors-small .sponsor-logo{border-width:2px}
+.sponsor-strip{border-top:var(--bw) solid var(--ink)}
+
+/* call to action: red poster panel */
+.block-cta .section{max-width:none}
+.cta-inner{background:var(--accent);color:var(--on-accent);padding:clamp(36px,6vw,80px);border:var(--bw) solid var(--ink);box-shadow:12px 12px 0 var(--ink);max-width:var(--max);margin:0 auto}
+.cta-inner .hero-cta{box-shadow:6px 6px 0 var(--paper)}
+
+/* contact, press */
+.contact-list div,.press-item{border-bottom:2px solid var(--ink)}
+.contact-list dd{font-size:var(--fs-h3)}
+.press-img{border:3px solid var(--ink)}
+.press-hero-img{filter:grayscale(1) contrast(1.3)}
+
+/* footer: black with a torn top edge */
+.footer{margin-top:24px}
+.footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:22px;background:var(--paper);
+  clip-path:polygon(0 0,100% 0,100% 40%,97% 90%,94% 35%,90% 75%,86% 20%,82% 85%,78% 45%,74% 100%,70% 30%,66% 70%,62% 25%,58% 90%,54% 40%,50% 80%,46% 20%,42% 70%,38% 35%,34% 95%,30% 45%,26% 75%,22% 15%,18% 85%,14% 40%,10% 70%,6% 25%,3% 80%,0 45%)}
+.footer-lockup .lockup-mark{color:var(--accent)}
+
+/* ---------- Give each card row its own poster layout ---------- */
+/* Shows: one big lead poster, two smaller ones stacked beside it,
+   each with its own color block (paper, red, black) */
+@media (min-width:900px){
+  .grid-show{grid-template-columns:1.6fr 1fr;grid-auto-flow:dense}
+  .grid-show .card:nth-child(3n+1){grid-row:span 2}
+  .grid-show .card:nth-child(3n+1) .card-img{flex:1 1 auto;min-height:320px}
+  .grid-show .card:nth-child(3n+1) .card-body{flex:0 0 auto}
+  .grid-show .card:nth-child(3n+1) .card-img{aspect-ratio:auto}
+  .grid-show .card:nth-child(3n+1) .card-img img{position:absolute;inset:0}
+  .grid-show .card:nth-child(3n+1) h3{font-size:var(--fs-h3)}
+  .grid-show .card:nth-child(3n+2) .card-img,.grid-show .card:nth-child(3n) .card-img{aspect-ratio:16/9}
+}
+/* side shows: one solid card each, image on top and text below inside the same frame */
+.grid-show .card:nth-child(3n+2),.grid-show .card:nth-child(3n){display:flex;flex-direction:column;border:var(--bw) solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+.grid-show .card:nth-child(3n+2){background:var(--accent);color:var(--on-accent)}
+.grid-show .card:nth-child(3n){background:var(--ink);color:var(--paper);box-shadow:8px 8px 0 var(--accent)}
+.grid-show .card:nth-child(3n+2) .card-img,.grid-show .card:nth-child(3n) .card-img{margin:0;border:0;border-bottom:var(--bw) solid var(--ink);box-shadow:none}
+.grid-show .card:nth-child(3n+2) .card-body,.grid-show .card:nth-child(3n) .card-body{padding:18px 20px 22px;flex:1}
+.grid-show .card:nth-child(3n+2) .card-body p,.grid-show .card:nth-child(3n) .card-body p{color:inherit;opacity:.9}
+.grid-show .card:nth-child(3n+2) .card-link,.grid-show .card:nth-child(3n) .card-link{color:inherit;border-color:currentColor}
+
+/* Workshops: a numbered class list, like a flyer's tear-off schedule */
+.grid-work{grid-template-columns:1fr;gap:0;counter-reset:ws;margin-top:-20px}
+.grid-work .card{display:grid;grid-template-columns:96px 140px 1fr;gap:28px;align-items:center;padding:22px 0;border-bottom:2px solid var(--ink);counter-increment:ws}
+.grid-work .card::before{content:counter(ws,decimal-leading-zero);font-family:var(--f-display);font-size:var(--fs-h2);line-height:1;color:var(--accent)}
+.grid-work .card-img{margin:0;aspect-ratio:1;border-width:3px}
+.grid-work .card-img .badges{display:none}
+.grid-work .card-body{display:grid;grid-template-columns:1fr auto;gap:6px 32px;align-items:end}
+.grid-work .card-body h3{grid-column:1;font-size:var(--fs-h3)}
+.grid-work .card-body p{grid-column:1;max-width:60ch}
+.grid-work .card-body .card-link{grid-column:2;grid-row:1/span 2;align-self:center;margin:0;background:var(--ink);color:var(--paper);border:0;padding:12px 18px}
+.grid-work .card-body .card-link:hover{background:var(--accent);color:var(--on-accent)}
+.grid-work .card:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+@media (max-width:760px){
+  .grid-work .card{grid-template-columns:64px 1fr;gap:16px}
+  .grid-work .card-img{display:none}
+  .grid-work .card-body{grid-template-columns:1fr}
+  .grid-work .card-body .card-link{grid-column:1;grid-row:auto;justify-self:start}
+}
+
+/* ---------- Home header: the logo as a full-bleed poster ---------- */
+/* The written title stays in the page for screen readers and search;
+   on screen the poster is the title. */
+.hero{background:var(--accent);border-bottom:0}
+.hero-main{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);padding:0}
+.hero-art{display:none}
+.punk-poster{display:block;width:100%;height:clamp(380px,72vh,760px);position:relative;z-index:1}
+.punk-poster .pp-red{fill:var(--accent)}
+.punk-poster .pp-ink{fill:var(--ink)}
+.punk-poster .pp-white{fill:var(--paper)}
+/* logo plays once on page load: the mouth squeezes, then the flames pop one after another */
+.pp-mark .jaw{transform-box:fill-box;transform-origin:100% 0;animation:pp-squeeze .9s cubic-bezier(.3,1.5,.5,1) .15s both}
+.pp-mark .cheek{transform-box:fill-box;transform-origin:100% 100%;animation:pp-cheek .9s cubic-bezier(.3,1.25,.5,1) .15s both}
+.pp-mark .flame{transform-box:fill-box;transform-origin:50% 100%;animation:pp-pop .55s cubic-bezier(.2,1.9,.4,1) both}
+.pp-mark .flame-l{transform-origin:100% 100%;animation-delay:.55s}
+.pp-mark .flame-c{transform-origin:70% 100%;animation-delay:.72s}
+.pp-mark .flame-r{transform-origin:0 100%;animation-delay:.89s}
+@keyframes pp-squeeze{0%{transform:none}30%{transform:scale(1.12,.6)}55%{transform:scale(.94,1.12)}75%{transform:scale(1.03,.96)}100%{transform:none}}
+@keyframes pp-cheek{0%{transform:translate(4%,-5%)}30%{transform:translate(11%,-13%) scale(1.06)}55%{transform:translate(5%,-6%)}75%{transform:translate(6%,-7%)}100%{transform:translate(4%,-5%)}}
+@keyframes pp-pop{0%{transform:scale(0);opacity:0}40%{opacity:1}70%{transform:scale(1.18)}100%{transform:none;opacity:1}}
+/* first load: the bands slide in along their tilt with a little weight; on scroll they drift at different speeds */
+.pp-band{animation:pp-slide 1.25s cubic-bezier(.2,1.25,.35,1) both}
+.pp-band-black{--from:translate(-46px,12px)}
+.pp-band-white{--from:translate(58px,-16px);animation-delay:.12s}
+.pp-mark{animation:pp-rise 1.1s cubic-bezier(.2,1.2,.35,1) both}
+@keyframes pp-slide{0%{transform:var(--from);opacity:0}25%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes pp-rise{0%{translate:0 14px}100%{translate:0 0}}
+.pp-par{will-change:transform}
+@media (prefers-reduced-motion:reduce){.pp-band,.pp-mark{animation:none}}
+/* TV static grain over the whole poster: texturizes it and keeps it alive */
+.hero::after{content:"";position:absolute;inset:-240px;z-index:2;pointer-events:none;background:url("static.svg") 0 0/240px 240px;opacity:.22;animation:static .5s steps(1) infinite}
+@keyframes static{
+  0%{transform:translate(0,0)}20%{transform:translate(-97px,53px)}40%{transform:translate(61px,-131px)}
+  60%{transform:translate(-43px,-17px)}80%{transform:translate(113px,89px)}}
+@media (prefers-reduced-motion:reduce){.hero::after{animation:none}}
+.tape-ticker{position:relative;z-index:3;font-size:var(--fs-lg);padding:14px 0;background:var(--ink);color:var(--paper);border-top:0;border-bottom:0}
+.ticker-dot{background:var(--accent)}
+.hero-facts{position:relative;z-index:3;background-color:var(--paper);background-image:var(--fibers)}
+@media (max-width:700px){.punk-poster{height:auto;aspect-ratio:1590/686}}
+
+/* gallery: hard black frames, photos start two-tone and go full color on hover */
+.gallery-item a{border:var(--bw) solid var(--ink);background:var(--accent)}
+.gallery-item img{filter:grayscale(1) contrast(1.4);mix-blend-mode:multiply}
+.gallery-item a:hover img{filter:none;mix-blend-mode:normal}
+.gallery-item figcaption{font-family:var(--f-label);font-weight:600;font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase}
+.gallery-masonry .gallery-item:nth-child(4n+2) a{box-shadow:8px 8px 0 var(--ink)}
+.gallery-masonry .gallery-item:nth-child(4n) a{box-shadow:8px 8px 0 var(--accent)}
+/* workshops: photocopied teacher portraits in black frames, red offset */
+.ws-teacher img,.ws-nophoto{border:var(--bw) solid var(--ink);filter:grayscale(1) contrast(1.25) drop-shadow(10px 10px 0 var(--accent))}
+.workshop:nth-child(even) .ws-teacher img{filter:grayscale(1) contrast(1.25) drop-shadow(-10px 10px 0 var(--ink))}
+.ws-teacher figcaption{font-family:var(--f-display);text-transform:uppercase;font-size:var(--fs-lg)}
+.ws-title{text-transform:uppercase}
+.ws-tag{border-width:2px;font-weight:600}
+.ws-btn{background:var(--accent);color:var(--on-accent)}
+.ws-btn:hover{background:var(--ink);color:var(--paper)}
+/* poster carousel: posters pinned in black frames, display titles */
+.poster-art{border:var(--bw) solid var(--ink)}
+.poster-slide:nth-child(odd) .poster-art{box-shadow:8px 8px 0 var(--accent)}
+.poster-slide:nth-child(even) .poster-art{box-shadow:8px 8px 0 var(--ink)}
+.poster-carousel .carousel{padding:4px 12px 22px 4px}
+.poster-title{font-family:var(--f-display);text-transform:uppercase;font-size:var(--fs-h4);line-height:1}
+.poster-time{color:var(--accent);opacity:1;font-weight:600}
+.feature-media{border:var(--bw) solid var(--ink);box-shadow:10px 10px 0 var(--accent)}
+.feature-right .feature-media{box-shadow:-10px 10px 0 var(--ink)}
+.feature-title{text-transform:uppercase}
+/* performers: stamped photos in black frames with a red offset, round social buttons become squares */
+.performer-photo{border:var(--bw) solid var(--ink);box-shadow:6px 6px 0 var(--accent)}
+.performer:nth-child(even) .performer-photo{box-shadow:6px 6px 0 var(--ink)}
+.performer-photo img{filter:grayscale(1) contrast(1.2)}
+.performer:hover .performer-photo img{filter:none}
+.performer-name{text-transform:uppercase}
+.socials a{border:2px solid var(--ink);border-radius:0}
+/* statement hero (About): photocopied punk flyer on black.
+   Heavy TV static, scan streaks, halftone behind a misregistered mark,
+   title slapped on tilted bands, tape eyebrow, torn bottom edge. */
+.statement-hero{padding-bottom:clamp(80px,10vw,136px)}
+.statement-hero::after{content:"";position:absolute;inset:-240px;z-index:2;pointer-events:none;background:url("static.svg") 0 0/240px 240px;opacity:.3;animation:static .5s steps(1) infinite}
+.statement-hero::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(90deg,transparent 0 37px,rgba(244,241,234,.05) 37px 39px,transparent 39px 83px,rgba(0,0,0,.35) 83px 84px,transparent 84px 131px),
+  linear-gradient(180deg,rgba(244,241,234,.07),transparent 18%,transparent 82%,rgba(244,241,234,.06));
+  mix-blend-mode:screen}
+.statement-art{position:absolute;inset:0;pointer-events:none}
+.statement-art::before{content:"";position:absolute;right:0;top:0;width:60%;height:100%;
+  background:radial-gradient(circle,rgba(244,241,234,.22) 1.4px,transparent 2px) 0 0/8px 8px;
+  -webkit-mask:radial-gradient(ellipse at 85% 45%,#000 0,transparent 65%);mask:radial-gradient(ellipse at 85% 45%,#000 0,transparent 65%)}
+.statement-mark{filter:contrast(1.4)}
+.statement-mark-ghost{color:var(--paper);--cut:transparent;opacity:.16;translate:-14px 10px;mix-blend-mode:screen}
+.statement-eyebrow{background:var(--accent);color:var(--on-accent);border:0;padding:8px 14px 7px;opacity:1;transform:rotate(-2deg);box-shadow:4px 4px 0 var(--paper)}
+.statement-title{line-height:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:none}
+.st-band{display:inline-block;padding:.04em .18em .02em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.st-band-1{background:var(--paper);color:var(--ink);transform:rotate(-1.6deg);animation:st-slide 1.1s cubic-bezier(.2,1.25,.35,1) both;--from:translate(-60px,0)}
+.statement-title .st-band-2{background:var(--accent);color:var(--ink);transform:rotate(1.4deg) translateX(.6em);animation:st-slide 1.1s .12s cubic-bezier(.2,1.25,.35,1) both;--from:translate(70px,0) rotate(1.4deg)}
+.st-band-2{--to:rotate(1.4deg) translateX(.6em)}
+.st-band-1{--to:rotate(-1.6deg)}
+@keyframes st-slide{0%{transform:var(--from);opacity:0}25%{opacity:1}100%{transform:var(--to);opacity:1}}
+.statement-lede{opacity:.92}
+.statement-btn{transform:rotate(-1deg)}
+/* torn bottom edge into the paper page */
+.statement-hero{--tear:polygon(0 100%,100% 100%,100% 40%,97% 85%,94% 30%,90% 70%,86% 15%,82% 80%,78% 40%,74% 95%,70% 25%,66% 65%,62% 20%,58% 85%,54% 35%,50% 75%,46% 15%,42% 65%,38% 30%,34% 90%,30% 40%,26% 70%,22% 10%,18% 80%,14% 35%,10% 65%,6% 20%,3% 75%,0 40%)}
+.statement-tear-edge{position:absolute;left:0;right:0;bottom:-1px;height:26px;z-index:3;background:var(--paper);clip-path:var(--tear)}
+@media (max-width:760px){.statement-title .st-band-2{transform:rotate(1.4deg)}.st-band-2{--to:rotate(1.4deg)}}
+@media (prefers-reduced-motion:reduce){.st-band{animation:none}}
+.sched-image-art img{border:var(--bw) solid var(--ink);box-shadow:10px 10px 0 var(--accent)}
+/* worn screenprint: ink drops out of the type, bands and mark */
+.statement-title,.statement-mark,.statement-eyebrow,.statement-btn{-webkit-mask:url("distress.svg") 0 0/600px 600px;mask:url("distress.svg") 0 0/600px 600px}
+.statement-mark{-webkit-mask-size:900px 900px;mask-size:900px 900px}

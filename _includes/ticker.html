@@ -1,0 +1,11 @@
+{%- comment -%} Scrolling line of text. include.items = list of strings.
+  The words repeat several times per run so the line is never shorter than a wide screen. {%- endcomment -%}
+{%- if include.items and include.items.size > 0 -%}
+<div class="ticker{% if include.class %} {{ include.class }}{% endif %}" aria-hidden="true">
+  <div class="ticker-track">
+    {%- for n in (1..2) -%}
+    <span class="ticker-run">{% for r in (1..3) %}{% for t in include.items %}<span>{{ t }}</span><i class="ticker-dot"></i>{% endfor %}{% endfor %}</span>
+    {%- endfor -%}
+  </div>
+</div>
+{%- endif -%}

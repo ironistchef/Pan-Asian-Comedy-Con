@@ -1,0 +1,18 @@
+---
+layout: default
+---
+{%- comment -%}
+  Renders a page's sections, top to bottom, in the order set in the CMS.
+  Each section's "type" picks a template in _includes/blocks/.
+  A section with an unknown type is skipped (with a note in the page source) instead of breaking the build.
+{%- endcomment -%}
+{%- assign known = "hero,carousel,passes,events,schedule,people,sponsors,text,cta,contact,press,gallery,workshops,posters,feature,schedule_image" | split: "," -%}
+{%- for block in page.sections -%}
+  {%- if block.hidden -%}{%- continue -%}{%- endif -%}
+  {%- if known contains block.type -%}
+<!-- ===== {{ block.type | upcase }}{% if block.heading %}: {{ block.heading }}{% endif %} ===== -->
+<div class="block block-{{ block.type }}">{% include blocks/{{ block.type }}.html block=block %}</div>
+  {%- else -%}
+<!-- Skipped a section with unknown type "{{ block.type }}" -->
+  {%- endif -%}
+{%- endfor -%}

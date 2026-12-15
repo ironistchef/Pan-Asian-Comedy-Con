@@ -1,0 +1,16 @@
+{%- assign b = include.block -%}
+{%- assign list = site.sponsors | where_exp: "x", "x.published != false" | sort: "order", "last" -%}
+{%- assign show_names = true -%}{%- if b.show_names == false -%}{%- assign show_names = false -%}{%- endif -%}
+<section class="section"{% if b.anchor %} id="{{ b.anchor }}"{% endif %}>
+  {% include section-head.html block=b %}
+  {% if b.intro and b.intro != "" %}<div class="prose block-intro">{{ b.intro | markdownify }}</div>{% endif %}
+  {%- if list.size == 0 %}
+  {% include empty.html text=b.empty_text %}
+  {%- else %}
+  <div class="sponsors">
+    {%- for spx in list %}
+    {% include sponsor-tile.html sponsor=spx show_name=show_names %}
+    {%- endfor %}
+  </div>
+  {%- endif %}
+</section>

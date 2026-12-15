@@ -1,0 +1,1019 @@
+# Pages CMS configuration (https://pagescms.org/docs/configuration/).
+# Edit the site at https://app.pagescms.org; this file only describes the forms.
+
+media:
+- name: uploads
+  label: Uploads
+  input: assets/uploads
+  output: /assets/uploads
+- name: graphics
+  label: Graphics
+  input: assets/Graphics
+  output: /assets/Graphics
+- name: headshots
+  label: Headshots
+  input: assets/Headshots
+  output: /assets/Headshots
+content:
+- name: pages
+  label: Pages
+  type: collection
+  path: _site_pages
+  format: yaml-frontmatter
+  filename: '{primary}.md'
+  view:
+    fields:
+    - title
+    - permalink
+  fields:
+  - name: title
+    label: Page title
+    type: string
+    required: true
+  - name: permalink
+    label: Web address
+    type: string
+    required: true
+    description: Home is /. Other pages end in .html, e.g. /about.html. Add it to the menu in Settings.
+  - name: description
+    label: Search engine description
+    type: text
+  - name: published
+    label: Show this page
+    type: boolean
+    default: true
+    description: Untick to switch the page off. It disappears from the site and from the menu until you tick it again.
+  - name: hide_sponsor_strip
+    label: Hide the sponsor strip at the bottom of this page
+    type: boolean
+    default: false
+  - name: sections
+    label: Sections (drag to reorder)
+    type: block
+    list: true
+    blockKey: type
+    blocks:
+    - name: hero
+      label: Hero banner
+      fields:
+      - name: size
+        label: Size
+        type: select
+        default: banner
+        options:
+          values:
+          - value: big
+            label: Big, animated (home)
+          - value: banner
+            label: Short banner (inner pages)
+          - value: statement
+            label: Statement (dark, full height, for About)
+      - name: eyebrow
+        label: Small line above title
+        type: string
+      - name: title_line_1
+        label: Title
+        type: string
+        required: true
+        description: The big heading of the page, e.g. Sponsors. On the big home hero the logo is shown instead and this is read by search engines and screen readers.
+      - name: title_line_2
+        label: Title, highlighted part (optional)
+        type: string
+        description: Shown after the title in the accent style
+      - name: text
+        label: Paragraph
+        type: text
+      - name: button_text
+        label: Button text
+        type: string
+      - name: button_link
+        label: Button link
+        type: string
+      - name: facts
+        label: Info bar under the big hero
+        type: object
+        list: true
+        fields:
+        - name: label
+          label: Small label (e.g. Where)
+          type: string
+        - name: value
+          label: Text (e.g. New York City)
+          type: string
+        - name: link
+          label: Link (optional)
+          type: string
+      - name: anchor
+        label: Link name
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
+    - name: carousel
+      label: Featured carousel (events and passes marked Featured)
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: kicker
+        label: Small text beside heading
+        type: string
+      - name: anchor
+        label: Link name (for /#name links in the menu)
+        type: string
+        description: Lowercase, no spaces, e.g. shows
+      - name: empty_text
+        label: Text shown when there is nothing to list
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
+      - name: button_text
+        label: Button text
+        type: string
+        default: Get tickets
+    - name: passes
+      label: Passes / tickets
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: kicker
+        label: Small text beside heading
+        type: string
+      - name: links
+        label: Links under the passes (e.g. View all shows)
+        type: object
+        list: true
+        fields:
+        - name: label
+          label: Text
+          type: string
+        - name: url
+          label: Link (e.g. /workshops.html)
+          type: string
+      - name: anchor
+        label: Link name (for /#name links in the menu)
+        type: string
+        description: Lowercase, no spaces, e.g. shows
+      - name: empty_text
+        label: Text shown when there is nothing to list
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
+    - name: events
+      label: Event cards
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: kicker
+        label: Small text beside heading
+        type: string
+      - name: anchor
+        label: Link name (for /#name links in the menu)
+        type: string
+        description: Lowercase, no spaces, e.g. shows
+      - name: empty_text
+        label: Text shown when there is nothing to list
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
+      - name: types
+        label: Show these event types (leave empty for all)
+        type: select
+        options:
+          multiple: true
+          values:
+          - Show
+          - Workshop
+          - Panel
+      - name: tint
+        label: Card colors
+        type: select
+        default: show
+        options:
+          values:
+          - value: show
+            label: Shows palette
+          - value: work
+            label: Workshops palette
+      - name: button_text
+        label: Button text
+        type: string
+        default: Tickets
+    - name: schedule
+      label: Schedule (all events, by day and time)
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: kicker
+        label: Small text beside heading
+        type: string
+      - name: anchor
+        label: Link name (for /#name links in the menu)
+        type: string
+        description: Lowercase, no spaces, e.g. shows
+      - name: empty_text
+        label: Text shown when there is nothing to list
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
+      - name: button_text
+        label: Ticket button text
+        type: string
+    - name: people
+      label: People
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: kicker
+        label: Small text beside heading
+        type: string
+      - name: anchor
+        label: Link name (for /#name links in the menu)
+        type: string
+        description: Lowercase, no spaces, e.g. shows
+      - name: empty_text
+        label: Text shown when there is nothing to list
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
+      - name: category
+        label: Show people in this category
+        type: select
+        options:
+          values:
+          - Organizer
+          - Headliner
+          - Team
+          - Stand-Up
+          - Stand-Up Feature
+          - Solo
+          - Special Thanks
+      - name: style
+        label: Layout
+        type: select
+        default: cards
+        options:
+          values:
+          - value: cards
+            label: Photo cards
+          - value: names
+            label: Names list
+    - name: sponsors
+      label: Sponsor logos
+      fields:
+      - name: intro
+        label: Intro text (optional)
+        type: text
+      - name: show_names
+        label: Show company names under logos
+        type: boolean
+        default: true
+      - name: heading
+        label: Heading
+        type: string
+      - name: kicker
+        label: Small text beside heading
+        type: string
+      - name: anchor
+        label: Link name (for /#name links in the menu)
+        type: string
+        description: Lowercase, no spaces, e.g. shows
+      - name: empty_text
+        label: Text shown when there is nothing to list
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
+    - name: cta
+      label: Call to action button (e.g. GoFundMe)
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: text
+        label: Paragraph
+        type: text
+      - name: button_text
+        label: Button text
+        type: string
+        default: Donate on GoFundMe
+      - name: button_link
+        label: Button link
+        type: string
+        description: Paste the full link, e.g. https://gofund.me/... The section stays hidden until this is filled in.
+      - name: anchor
+        label: Link name (for /#name links in the menu)
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
+    - name: contact
+      label: Contact details
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: kicker
+        label: Small text beside heading
+        type: string
+      - name: body
+        label: Intro text
+        type: rich-text
+      - name: email
+        label: Email address
+        type: string
+      - name: links
+        label: Other ways to reach us
+        type: object
+        list: true
+        fields:
+        - name: label
+          label: Label (e.g. Instagram)
+          type: string
+        - name: text
+          label: Text shown (e.g. @panasiancomedycon)
+          type: string
+        - name: link
+          label: Link
+          type: string
+      - name: anchor
+        label: Link name (for /#name links in the menu)
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
+    - name: press
+      label: Press and news list
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: kicker
+        label: Small text beside heading
+        type: string
+      - name: limit
+        label: How many to show (empty shows all)
+        type: number
+      - name: more_text
+        label: Link text at the bottom (e.g. All press)
+        type: string
+      - name: more_link
+        label: Where that link goes
+        type: string
+        default: /press.html
+      - name: anchor
+        label: Link name (for /#name links in the menu)
+        type: string
+      - name: empty_text
+        label: Text shown when there is nothing to list
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
+    - name: feature
+      label: Feature (image, title, description, links)
+      fields:
+      - name: image
+        label: Image
+        type: image
+        options:
+          media: uploads
+      - name: image_alt
+        label: Image description (for screen readers)
+        type: string
+      - name: image_side
+        label: Image side
+        type: select
+        default: left
+        options:
+          values:
+          - value: left
+            label: Left
+          - value: right
+            label: Right
+      - name: eyebrow
+        label: Small line above title
+        type: string
+      - name: title
+        label: Title
+        type: string
+      - name: description
+        label: Description
+        type: rich-text
+      - name: links
+        label: Links (the first one is a button)
+        type: object
+        list: true
+        fields:
+        - name: label
+          label: Text
+          type: string
+        - name: url
+          label: Link (e.g. /schedule.html or https://...)
+          type: string
+      - name: anchor
+        label: Link name (for /#name links in the menu)
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
+    - name: schedule_image
+      label: Schedule graphic (tall image and/or PDF, hidden when empty)
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+        default: The full schedule
+      - name: text
+        label: Short text
+        type: text
+      - name: image
+        label: Schedule image (tall / vertical, JPG or PNG)
+        type: image
+        options:
+          media: uploads
+      - name: image_button
+        label: Image button text
+        type: string
+        default: Open full size
+      - name: pdf
+        label: Schedule PDF (optional)
+        type: file
+        options:
+          media: uploads
+          extensions: [pdf]
+      - name: pdf_button
+        label: PDF link text
+        type: string
+        default: Download PDF
+      - name: anchor
+        label: Link name (for /#name links in the menu)
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
+    - name: posters
+      label: Poster carousel (poster, title, time)
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: kicker
+        label: Small text beside heading
+        type: string
+      - name: types
+        label: Only show these types (leave empty for all)
+        type: select
+        options:
+          multiple: true
+          values:
+          - Show
+          - Workshop
+          - Panel
+      - name: tba_text
+        label: Text when there's no day or time yet
+        type: string
+        default: Time TBA
+      - name: anchor
+        label: Link name (for /#name links in the menu)
+        type: string
+      - name: empty_text
+        label: Text shown when there is nothing to list
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
+    - name: workshops
+      label: Workshops / Panels (photo, title, description, bio, link)
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: kicker
+        label: Small text beside heading
+        type: string
+      - name: intro
+        label: Intro text
+        type: text
+      - name: event_type
+        label: Which events to list
+        type: select
+        default: Workshop
+        options:
+          values:
+          - Workshop
+          - Panel
+      - name: person_label
+        label: Label above the person's name
+        type: string
+        default: Taught by
+        description: e.g. Taught by, Moderated by, Featuring
+      - name: button_text
+        label: Buy button text
+        type: string
+        default: Book on Eventbrite
+      - name: anchor
+        label: Link name (for /#name links in the menu)
+        type: string
+      - name: empty_text
+        label: Text shown when there is nothing to list
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
+    - name: gallery
+      label: Photo gallery
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: kicker
+        label: Small text beside heading
+        type: string
+      - name: intro
+        label: Short intro (optional)
+        type: text
+      - name: layout
+        label: Layout
+        type: select
+        default: masonry
+        options:
+          values:
+          - value: masonry
+            label: Natural shapes (photos keep their proportions)
+          - value: grid
+            label: Even squares
+      - name: images
+        label: Photos (drag to reorder)
+        type: object
+        list: true
+        fields:
+        - name: image
+          label: Photo
+          type: image
+          options:
+            media: uploads
+        - name: caption
+          label: Caption
+          type: string
+        - name: credit
+          label: Photo credit
+          type: string
+      - name: anchor
+        label: Link name (for /#name links in the menu)
+        type: string
+      - name: empty_text
+        label: Text shown when there are no photos
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
+    - name: text
+      label: Text
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: kicker
+        label: Small text beside heading
+        type: string
+      - name: anchor
+        label: Link name (for /#name links in the menu)
+        type: string
+        description: Lowercase, no spaces, e.g. shows
+      - name: empty_text
+        label: Text shown when there is nothing to list
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
+      - name: body
+        label: Text
+        type: rich-text
+- name: events
+  label: Events
+  type: collection
+  path: _events
+  format: yaml-frontmatter
+  filename: '{primary}.md'
+  view:
+    fields:
+    - title
+    - event_type
+    - date
+    - start
+    - featured
+    default:
+      sort: date
+      order: asc
+  fields:
+  - name: title
+    label: Name
+    type: string
+    required: true
+  - name: event_type
+    label: Type
+    type: select
+    required: true
+    options:
+      values:
+      - Show
+      - Workshop
+      - Panel
+  - name: date
+    label: Day
+    type: date
+    description: Add the day's label and color in Settings › Days.
+  - name: start
+    label: Start time (e.g. 7:30 PM)
+    type: string
+    pattern:
+      regex: ^(1[0-2]|[1-9]):[0-5][0-9] ?([AaPp][Mm])$
+      message: Write times like 7:30 PM
+  - name: end
+    label: End time (e.g. 9:00 PM)
+    type: string
+    pattern:
+      regex: ^(1[0-2]|[1-9]):[0-5][0-9] ?([AaPp][Mm])$
+      message: Write times like 7:30 PM
+  - name: venue
+    label: Venue
+    type: string
+  - name: description
+    label: Description
+    type: text
+  - name: image
+    label: Image
+    type: image
+    options:
+      media: graphics
+  - name: poster
+    label: Poster (tall graphic for the poster carousel)
+    type: image
+    description: Portrait, about 4 by 5. If empty, the Image is used.
+    options:
+      media: graphics
+  - name: link
+    label: Ticket link (Eventbrite etc.)
+    type: string
+  - name: price
+    label: Price (e.g. $180 or Free)
+    type: string
+  - name: teacher_name
+    label: Teacher / panelist name (workshops, panels)
+    type: string
+  - name: teacher_photo
+    label: Teacher / panelist photo
+    type: image
+    options:
+      media: headshots
+  - name: teacher_bio
+    label: Teacher / panelist bio
+    type: text
+  - name: tags
+    label: Badges (e.g. Selling fast)
+    type: string
+    list: true
+  - name: highlight_first_tag
+    label: Highlight the first badge
+    type: boolean
+    default: false
+  - name: featured
+    label: Show in Featured carousel
+    type: boolean
+    default: false
+  - name: order
+    label: Order (only used when there's no day)
+    type: number
+  - name: published
+    label: Show on site
+    type: boolean
+    default: true
+- name: people
+  label: People
+  type: collection
+  path: _people
+  format: yaml-frontmatter
+  filename: '{primary}.md'
+  view:
+    fields:
+    - title
+    - categories
+    - order
+  fields:
+  - name: title
+    label: Name
+    type: string
+    required: true
+  - name: categories
+    label: Categories (pick one or more)
+    type: select
+    options:
+      multiple: true
+      values:
+      - Organizer
+      - Headliner
+      - Team
+      - Stand-Up
+      - Stand-Up Feature
+      - Solo
+      - Special Thanks
+  - name: role
+    label: Title (e.g. Stand-up comic, Festival director)
+    type: string
+  - name: image
+    label: Photo
+    type: image
+    options:
+      media: headshots
+  - name: instagram
+    label: Instagram link
+    type: string
+  - name: tiktok
+    label: TikTok link
+    type: string
+  - name: x
+    label: X (Twitter) link
+    type: string
+  - name: youtube
+    label: YouTube link
+    type: string
+  - name: website
+    label: Website link
+    type: string
+  - name: description
+    label: Bio blurb (a sentence or two, shown on the card)
+    type: text
+  - name: order
+    label: Order (lower comes first)
+    type: number
+  - name: published
+    label: Show on site
+    type: boolean
+    default: true
+- name: passes
+  label: Passes
+  type: collection
+  path: _passes
+  format: yaml-frontmatter
+  filename: '{primary}.md'
+  view:
+    fields:
+    - title
+    - tier
+    - order
+  fields:
+  - name: title
+    label: Name
+    type: string
+    required: true
+  - name: tier
+    label: Ticket style
+    type: select
+    default: Silver
+    options:
+      values:
+      - Silver
+      - Gold
+      - Fire
+  - name: description
+    label: Description
+    type: text
+  - name: price
+    label: Price
+    type: string
+    description: As it should read, e.g. $25 or From $40. Leave empty to hide.
+  - name: price_note
+    label: Small text after the price
+    type: string
+    description: e.g. + fees, per person, early bird
+  - name: link
+    label: Buy link (Eventbrite)
+    type: string
+    description: Leave empty to show "On sale soon".
+  - name: button_text
+    label: Button text
+    type: string
+    default: Buy on Eventbrite
+  - name: eventbrite
+    label: Show the Eventbrite logo on the button
+    type: boolean
+    default: true
+  - name: flag
+    label: Flag on top (e.g. Best value)
+    type: string
+  - name: admit
+    label: Stub text (e.g. Admit One)
+    type: string
+  - name: featured
+    label: Show in Featured carousel
+    type: boolean
+    default: false
+  - name: order
+    label: Order (lower comes first)
+    type: number
+  - name: published
+    label: Show on site
+    type: boolean
+    default: true
+- name: sponsors
+  label: Sponsors
+  type: collection
+  path: _sponsors
+  format: yaml-frontmatter
+  filename: '{primary}.md'
+  view:
+    fields:
+    - title
+    - order
+  fields:
+  - name: title
+    label: Name
+    type: string
+    required: true
+  - name: image
+    label: Logo
+    type: image
+    options:
+      media: uploads
+  - name: link
+    label: Website
+    type: string
+  - name: order
+    label: Order (lower comes first)
+    type: number
+  - name: published
+    label: Show on site
+    type: boolean
+    default: true
+- name: press
+  label: Press
+  type: collection
+  path: _press
+  format: yaml-frontmatter
+  filename: '{primary}.md'
+  view:
+    fields:
+    - title
+    - kind
+    - date
+    - published
+    default:
+      sort: date
+      order: desc
+  fields:
+  - name: title
+    label: Headline
+    type: string
+    required: true
+  - name: date
+    label: Date
+    type: date
+    required: true
+  - name: kind
+    label: Type
+    type: select
+    required: true
+    default: news
+    options:
+      values:
+      - value: news
+        label: News post (our own update)
+      - value: mention
+        label: Press mention (coverage by someone else)
+  - name: open_as
+    label: When someone clicks it
+    type: select
+    default: page
+    options:
+      values:
+      - value: page
+        label: Open as an article page on our site
+      - value: link
+        label: Link straight out to the article
+    description: Article pages show the full post below. If you also add a link, the page ends with "Read the full story" pointing there.
+  - name: outlet
+    label: Publication (for press mentions, e.g. Time Out)
+    type: string
+  - name: link
+    label: Link to the article
+    type: string
+  - name: summary
+    label: Short summary (shown in lists)
+    type: text
+  - name: image
+    label: Image
+    type: image
+    options:
+      media: uploads
+  - name: body
+    label: Full article (used when it opens as a page on our site)
+    type: rich-text
+  - name: published
+    label: Show on site
+    type: boolean
+    default: true
+- name: settings
+  label: Site settings
+  type: file
+  path: _data/settings.yml
+  format: yaml
+  fields:
+  - name: site_name
+    label: Site name / logo text
+    type: string
+  - name: accent_color
+    label: Theme color
+    type: string
+    description: 'The one accent color used across the site, as a hex code like #D7263D. Change it to re-theme everything.'
+    pattern:
+      regex: ^#[0-9A-Fa-f]{6}$
+      message: 'Use a hex code like #D7263D'
+  - name: accent_text_color
+    label: Text color on top of the theme color
+    type: string
+    description: 'Usually #FFFFFF. Use #000000 if the theme color is light (yellow, pastel).'
+  - name: paper_color
+    label: Page background (paper) color
+    type: string
+    description: 'Default #F4F1EA (newsprint). Use #FFFFFF for plain white.'
+  - name: ticker
+    label: Scrolling tape on the home banner
+    type: string
+    list: true
+  - name: nav_button_text
+    label: Menu button text (e.g. Get passes)
+    type: string
+  - name: nav_button_link
+    label: Menu button link
+    type: string
+  - name: description
+    label: Default search engine description
+    type: text
+  - name: nav
+    label: Menu links
+    type: object
+    list: true
+    fields:
+    - name: label
+      label: Label
+      type: string
+    - name: link
+      label: Link (e.g. /schedule.html or /#shows)
+      type: string
+  - name: footer_text
+    label: Footer text
+    type: string
+  - name: ticket_fallback_link
+    label: Where ticket buttons go when an event has no link
+    type: string
+  - name: schedule_button_text
+    label: Schedule ticket button text
+    type: string
+  - name: sponsor_strip
+    label: Show sponsor logos at the bottom of every page
+    type: boolean
+    default: true
+  - name: sponsor_strip_title
+    label: Sponsor strip heading
+    type: string
+  - name: days
+    label: Days
+    type: object
+    list: true
+    fields:
+    - name: date
+      label: Date
+      type: date
+    - name: label
+      label: 'Label (e.g. Saturday, May 29)'
+      type: string
+    - name: color
+      label: Color
+      type: string
+      description: 'Hex color like #FF3D1C'

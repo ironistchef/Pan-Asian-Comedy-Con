@@ -1,0 +1,41 @@
+{%- assign b = include.block -%}
+{%- assign list = site.passes | sort: "order", "last" -%}
+<section class="section"{% if b.anchor %} id="{{ b.anchor }}"{% endif %}>
+  {% include section-head.html block=b %}
+  {%- if list.size == 0 %}
+  {% include empty.html text=b.empty_text %}
+  {%- else %}
+  <div class="tickets">
+    {%- for p in list %}
+    {%- assign tier = p.tier | default: "Silver" | downcase %}
+    {%- assign serial = forloop.index0 | times: 19 | plus: 8 | prepend: "000000" | slice: -6, 6 %}
+    {%- assign eb = true %}{% if p.eventbrite == false %}{% assign eb = false %}{% endif %}
+    <div class="ticket-wrap tkw-{{ tier }}">
+      {% if p.flag and p.flag != "" %}<span class="tk-flag">{{ p.flag }}</span>{% endif %}
+      <article class="ticket tk-{{ tier }}">
+        <div class="tk-body">
+          <div class="tk-top"><span class="tk-tier">{{ p.tier | default: "Silver" }}</span><span class="tk-serial">№ {{ serial }}</span></div>
+          <h3>{{ p.title }}</h3>
+          {% if p.price and p.price != "" %}<p class="tk-price"><span class="tk-amount">{{ p.price }}</span>{% if p.price_note and p.price_note != "" %} <span class="tk-price-note">{{ p.price_note }}</span>{% endif %}</p>{% endif %}
+          <p class="tk-desc">{{ p.description }}</p>
+          {%- capture eblogo %}{% if eb %}<span class="eb-logo" aria-hidden="true"></span>{% endif %}{% endcapture %}
+          {% if p.link and p.link != "" %}<a class="tk-link{% if eb %} tk-eb{% endif %}" href="{{ p.link }}"{% if p.link contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ eblogo }}{{ p.button_text | default: "Buy on Eventbrite" }} <span class="arr">→</span></a>
+          {% else %}<span class="tk-link tk-soon{% if eb %} tk-eb{% endif %}">{{ eblogo }}{% if eb %}On sale soon on Eventbrite{% else %}On sale soon{% endif %}</span>{% endif %}
+        </div>
+        <div class="tk-stub">
+          <span class="tk-admit">{{ p.admit | default: "Admit One" }}</span>
+          <div class="tk-barcode" aria-hidden="true"></div>
+        </div>
+      </article>
+    </div>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+  {%- if b.links and b.links.size > 0 %}
+  <ul class="block-links">
+    {%- for l in b.links %}{% if l.url and l.url != "" %}
+    <li><a class="card-link" href="{% if l.url contains '://' %}{{ l.url }}{% else %}{{ l.url | relative_url }}{% endif %}"{% if l.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ l.label | default: l.url }} <span class="arr">→</span></a></li>
+    {%- endif %}{% endfor %}
+  </ul>
+  {%- endif %}
+</section>

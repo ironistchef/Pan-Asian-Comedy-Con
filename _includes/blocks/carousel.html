@@ -1,0 +1,34 @@
+{%- assign b = include.block -%}
+{%- assign _ev = site.events | where: "featured", true -%}
+{%- include sort-events.html list=_ev -%}
+{%- assign _ps = site.passes | where: "featured", true | sort: "order", "last" -%}
+{%- assign slides = sorted_events | concat: _ps -%}
+{%- assign arts = "art-a,art-b,art-c" | split: "," -%}
+<section class="section"{% if b.anchor %} id="{{ b.anchor }}"{% endif %} aria-label="{{ b.heading | default: 'Featured' }}">
+  {% include section-head.html block=b %}
+  {%- if slides.size == 0 -%}
+  {% include empty.html text=b.empty_text %}
+  {%- else %}
+  <div class="carousel-wrap">
+    <div class="carousel" data-carousel>
+      {%- for e in slides %}
+      {%- assign a = forloop.index0 | modulo: 3 %}
+      <article class="slide">
+        <div class="slide-art {{ arts[a] }}">{% if e.image %}<img src="{% include img-src.html src=e.image %}" alt="" loading="lazy">{% else %}<span class="glyph">{% include glyph.html %}</span>{% endif %}<span class="slide-num">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span></div>
+        <div class="slide-body">
+          {% include event-badges.html event=e %}
+          <h3>{{ e.title }}</h3>
+          <p>{{ e.description }}</p>
+          {% include ticket-link.html link=e.link label=b.button_text fallback="Get tickets" %}
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+    <div class="carousel-controls">
+      <span class="carousel-counter" data-counter>01 / {{ slides.size | prepend: "0" | slice: -2, 2 }}</span>
+      <button class="c-btn" data-prev aria-label="Previous slide">←</button>
+      <button class="c-btn" data-next aria-label="Next slide">→</button>
+    </div>
+  </div>
+  {%- endif %}
+</section>

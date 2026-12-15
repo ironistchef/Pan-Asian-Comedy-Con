@@ -1,0 +1,2 @@
+{%- assign _d = include.date | date: "%Y-%m-%d" -%}
+{%- for day in site.data.settings.days -%}{%- assign _dd = day.date | date: "%Y-%m-%d" -%}{%- if _dd == _d and day.color -%}{{ day.color }}{%- endif -%}{%- endfor -%}

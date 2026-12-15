@@ -1,0 +1,6 @@
+{%- comment -%} Where a press item goes. Each item picks in the CMS ("Open as"):
+  page = its own article page on this site, link = straight out to the article.
+  Items saved before that option existed keep the old rule: mentions with a link go out, everything else gets a page. {%- endcomment -%}
+{%- assign _open = include.item.open_as -%}
+{%- if _open == nil or _open == "" -%}{%- if include.item.kind == "mention" -%}{%- assign _open = "link" -%}{%- else -%}{%- assign _open = "page" -%}{%- endif -%}{%- endif -%}
+{%- if _open == "link" and include.item.link and include.item.link != "" -%}{{ include.item.link }}{%- else -%}{{ include.item.url | relative_url }}{%- endif -%}

@@ -1,0 +1,33 @@
+{%- assign b = include.block -%}
+{%- if b.category and b.category != "" -%}
+  {%- assign list = site.people | where_exp: "p", "p.categories contains b.category" | sort: "order", "last" -%}
+{%- else -%}
+  {%- assign list = site.people | sort: "order", "last" -%}
+{%- endif -%}
+<section class="section"{% if b.anchor %} id="{{ b.anchor }}"{% endif %}>
+  {% include section-head.html block=b %}
+  {%- if list.size == 0 %}
+  {% include empty.html text=b.empty_text %}
+  {%- elsif b.style == "names" %}
+  <div class="thanks-list">
+    {%- for p in list %}
+    <div class="thanks-item">
+      <span class="thanks-name">{{ p.title }}</span>
+      {% if p.description and p.description != "" %}<span class="thanks-desc">{{ p.description }}</span>{% endif %}
+    </div>
+    {%- endfor %}
+  </div>
+  {%- else %}
+  <div class="people-grid">
+    {%- for p in list %}
+    <article class="performer">
+      <div class="performer-photo">{% if p.image and p.image != "" %}<img src="{% include img-src.html src=p.image %}" alt="{{ p.title | escape }}" loading="lazy">{% else %}<svg class="performer-ph" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="17"/><path d="M16 100c0-22 15-36 34-36s34 14 34 36z"/></svg>{% endif %}</div>
+      <h3 class="performer-name">{{ p.title }}</h3>
+      {% if p.role and p.role != "" %}<p class="performer-role">{{ p.role }}</p>{% endif %}
+      {% if p.description and p.description != "" %}<p class="performer-bio">{{ p.description }}</p>{% endif %}
+      {% include social-icons.html p=p %}
+    </article>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+</section>
