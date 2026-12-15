@@ -376,6 +376,38 @@ content:
         label: Hide this section
         type: boolean
         default: false
+    - name: posters
+      label: Poster carousel (poster, title, time)
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: kicker
+        label: Small text beside heading
+        type: string
+      - name: types
+        label: Only show these types (leave empty for all)
+        type: select
+        options:
+          multiple: true
+          values:
+          - Show
+          - Workshop
+          - Panel
+      - name: tba_text
+        label: Text when there's no day or time yet
+        type: string
+        default: Time TBA
+      - name: anchor
+        label: Link name (for /#name links in the menu)
+        type: string
+      - name: empty_text
+        label: Text shown when there is nothing to list
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
     - name: workshops
       label: Workshops (teacher, description, bio, buy link)
       fields:
@@ -528,6 +560,12 @@ content:
   - name: image
     label: Image
     type: image
+    options:
+      media: graphics
+  - name: poster
+    label: Poster (tall graphic for the poster carousel)
+    type: image
+    description: Portrait, about 4 by 5. If empty, the Image is used.
     options:
       media: graphics
   - name: link

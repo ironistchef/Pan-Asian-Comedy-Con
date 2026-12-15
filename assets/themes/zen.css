@@ -157,3 +157,6 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .ws-bio{border-top:1px solid var(--line)}
 .ws-tag{border-color:var(--line);border-radius:999px}
 .ws-btn{border-radius:999px}
+.poster-art{border-radius:6px}
+.poster-art img{filter:grayscale(.5)}
+a.poster-link:hover .poster-art img{filter:none}

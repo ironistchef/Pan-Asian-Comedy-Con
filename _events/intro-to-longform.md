@@ -10,4 +10,6 @@ teacher_photo: /assets/uploads/sample-teacher-1.svg
 teacher_bio: >-
   Performs with two house teams and has taught longform for ten years. Loves a slow opening and a big group game. (Sample bio — replace in the CMS.)
 price: "$240"
+poster: /assets/uploads/sample-poster-4.svg
+start: "10:00 AM"
 ---

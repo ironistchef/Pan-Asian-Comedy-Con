@@ -147,3 +147,6 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;bac
 .workshop:nth-child(3n) .ws-teacher::after{background-image:url(wc/blot-vermilion.svg)}
 .ws-bio{border-top:1px solid var(--line)}
 .ws-tag{border-color:var(--line)}
+.poster-art{background:#fff;padding:10px;box-shadow:0 2px 10px rgba(60,40,20,.12)}
+.poster-art img{position:static;height:100%}
+.poster-title{font-size:var(--fs-h4)}
