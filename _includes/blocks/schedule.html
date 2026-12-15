@@ -13,7 +13,7 @@
     <div class="sched-day"{% if color != "" %} style="--day-color:{{ color }}"{% endif %}>
       <h3 class="sched-day-title">{% if first.date %}{% include day-label.html date=first.date %}{% else %}Day TBD{% endif %}</h3>
       {%- for e in day.items %}
-      <div class="sched-row">
+      <div class="sched-row"{% if e.slug %} id="{{ e.slug }}"{% endif %}>
         <div class="sched-time">{% include time.html t=e.start %}{% if e.end and e.end != "" %}–{% include time.html t=e.end %}{% endif %}</div>
         <div class="sched-info">
           <div class="sched-name">{{ e.title }}</div>
