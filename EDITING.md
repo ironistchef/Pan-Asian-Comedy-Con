@@ -7,40 +7,54 @@ You edit everything in **Pages CMS**, a free editor that saves straight to this 
 2. Pick **ironistchef / Pan-Asian-Comedy-Con**, branch **main**.
 3. The left menu shows **Pages, Events, People, Passes, Sponsors, Press, Site settings** and the media folders.
 
+Pages on the site: Home, Workshops, Panels, Schedule, Performers, Sponsors, Press, Gallery, About, Contact.
+
 Every **Save** publishes. GitHub rebuilds the site and it's live in about a minute.
 
 ## Everyday edits
 | I want to… | Go to |
 |---|---|
-| Add or change a show, workshop or panel | **Events** → Add / pick one. Set *Type*, *Day*, *Start time* (like `7:30 PM`), venue, ticket link. |
-| Put something in the home carousel | Tick **Show in Featured carousel** on the event or pass. |
-| Add a comedian, team or organizer | **People** → Add. Pick one or more *Categories*; they show up in every section for that category. |
+| Add or change a show, workshop or panel | **Events** → Add / pick one. Set *Type* (Show, Workshop or Panel), *Day*, *Start time* (like `7:30 PM`), venue, price and the Eventbrite link. |
+| Give an event a poster | **Events** → the event → **Poster** (a tall image, about 4×5). It shows in the poster carousels. If empty, the normal *Image* is used. |
+| Add a workshop teacher or panel moderator | **Events** → the workshop/panel → *Teacher / panelist name, photo, bio*. They show on the Workshops and Panels pages. |
+| Put something in the home Featured carousel | Tick **Show in Featured carousel** on the event or pass. |
+| Add a performer or organizer | **People** → Add. Pick one or more *Categories* (Headliner, Stand-Up, Team, Solo, Stand-Up Feature, Organizer, Special Thanks). Fill in *Title*, *Photo*, a short *Bio blurb*, and any social links (Instagram, TikTok, X, YouTube, Website). Icons only show for links you fill in. |
 | Hide something without deleting it | Untick **Show on site**. |
-| Change a pass | **Passes**. *Ticket style* picks the Silver / Gold / Fire look. |
+| Change a pass | **Passes**. Set *Price*, the small text after it (e.g. `+ fees`), the Eventbrite *Buy link*, and *Ticket style* (Silver / Gold / Fire). With no link the button says "On sale soon". |
 | Add a sponsor logo | **Sponsors** → Add, type the company name, upload the logo. Logos are toned to one color automatically, so any logo file works. |
 | Turn on the GoFundMe button | **Pages** → Sponsors → the *Call to action* section → paste the link in **Button link**. It stays hidden until there's a link. |
-| Post news or add a press mention | **Press** → Add. *News post* gets its own page (write it in *Full post*). *Press mention* links straight to the article (fill in *Publication* and *Link*). The newest 3 show on the home page. |
+| Post news or add a press mention | **Press** → Add. Choose **When someone clicks it**: *Open as a page on our site* (write the article in *Full article*) or *Link out* (fill in *Publication* and *Link*). The newest 3 show on the home page. |
+| Add photos to the Gallery | **Pages** → Gallery → *Gallery* section → **Images**: add a photo, caption and credit. Choose *Masonry* or *Even grid*. |
+| Add the full-day schedule graphic or PDF | **Pages** → Schedule → *Schedule graphic* section. Upload a tall image and/or a PDF. Leave both empty and the section disappears. |
+| Turn a whole page off | **Pages** → the page → untick **Show this page**. It drops off the site and out of the menu. Tick it again to bring it back. |
+| Change a page's header | **Pages** → the page → its first section, **Hero banner** (small line, title, paragraph). About uses the *Statement* size. |
 | Change the contact email or socials | **Pages** → Contact → *Contact details* section. |
 | Hide the sponsor row at the bottom of pages | **Site settings** → untick *Show sponsor logos at the bottom of every page* (or tick *Hide the sponsor strip* on one page). |
 | Change the menu, footer, or day colors | **Site settings**. |
-| Switch between the designs | **Site settings → Design direction**: *1 · Punk poster*, *2 · Watercolor* or *3 · Zen orb*. To preview without switching, add `?look=punk`, `?look=sunny` or `?look=zen` to any page address, or open `/compare.html` to see all of them side by side. Turn off *Show the design-direction switcher* once you've picked. |
-| Re-theme the whole site | **Site settings → Theme color**: paste a hex code (like `#D7263D`). Every accent, button, tape strip and the red print offset on the logo follow it. If the new color is light, set *Text color on top of the theme color* to `#000000`. |
+| Re-theme the whole site | **Site settings → Theme color**: paste a hex code (like `#D7263D`). Every accent, button and the red offsets follow it. If the new color is light, set *Text color on top of the theme color* to `#000000`. |
 | Change the paper color | **Site settings → Page background (paper) color**. `#FFFFFF` gives plain white; the grain stays. |
 | Change the scrolling tape on the home banner, or the red menu button | **Site settings → Scrolling tape** / **Menu button**. |
 | Change the info bar under the home banner | **Pages → Home → Hero banner → Info bar**. |
 | Upload photos | Use the image field's picker, or the **Graphics / Headshots / Uploads** media folders. |
 
-One event entry feeds its card, the schedule and the carousel, so you only enter it once.
+One event entry feeds its card, the schedule, the poster carousels and (for workshops/panels) their pages, so you only enter it once.
+
+Anything marked **(sample)** or using a "SAMPLE" picture is placeholder content: edit or delete it.
 
 ## Change the layout of a page
 Open **Pages** → pick a page → **Sections**. Each section is a block:
 
-- **Hero banner** – big (home: the logo, a scrolling tape and an info bar) or short banner (inner pages).
+- **Hero banner** – *Big* (home: the logo poster, scrolling tape and info bar), *Short banner* (inner pages) or *Statement* (tall and dark, used on About).
 - **Featured carousel** – everything marked Featured.
-- **Passes / tickets**
+- **Passes / tickets** – plus optional links underneath (e.g. View all shows).
 - **Event cards** – choose which types (Show, Workshop, Panel).
+- **Poster carousel** – posters with title and time; choose which types.
+- **Workshops / Panels** – photo, title, description, bio, price and buy link for each workshop or panel.
 - **Schedule** – all events grouped by day, sorted by time.
+- **Schedule graphic** – a tall schedule image and/or PDF to open or download.
 - **People** – choose a category and Photo cards or Names list.
+- **Feature** – an image beside a title, description and links (used on About).
+- **Gallery** – photos that open full size.
 - **Sponsor logos** – logos with company names.
 - **Call to action button** – a heading, a line of text and one big button (e.g. GoFundMe). Hidden until the link is filled in.
 - **Contact details** – email plus any other links (Instagram, etc.).
@@ -51,7 +65,7 @@ Drag sections to reorder, use **+** to add one, the trash icon to remove one, or
 *Link name* lets the menu jump to a section: a section with link name `shows` is reached by `/#shows`.
 
 ## Add a new page
-**Pages** → Add. Give it a title and a web address ending in `.html` (e.g. `/about.html`), add sections, save. Then add it to the menu in **Site settings → Menu links**.
+**Pages** → Add. Give it a title and a web address ending in `.html` (e.g. `/faq.html`), add sections, save. Then add it to the menu in **Site settings → Menu links**.
 
 ## When something looks wrong
 1. **Undo it.** On GitHub open the repo → **Commits**. Each save is one line. Open the bad one and click **Revert** (or re-edit the entry in Pages CMS).

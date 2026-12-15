@@ -1,7 +1,7 @@
 {%- assign s = site.data.settings -%}
 {%- assign accent = s.accent_color | default: "#D7263D" -%}
 <!DOCTYPE html>
-<html lang="en" data-look="{{ s.look | default: 'punk' }}">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,17 +15,11 @@
 <meta name="theme-color" content="{{ accent }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=EB+Garamond:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-{%- assign look = s.look | default: "punk" %}
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 {%- comment -%} ?v= changes on every build so browsers fetch fresh styles after each publish. {%- endcomment %}
 {%- assign v = site.time | date: "%s" %}
 <link rel="stylesheet" href="{{ '/assets/themes/base.css' | relative_url }}?v={{ v }}">
-<link rel="stylesheet" id="look-css" href="{{ '/assets/themes/' | append: look | append: '.css' | relative_url }}?v={{ v }}" data-v="{{ v }}" data-base="{{ '/assets/themes/' | relative_url }}">
-<script>
-/* Design direction preview: add ?look=punk, ?look=sunny or ?look=zen to any page to try a direction without changing the site. */
-(function(){var q=new URLSearchParams(location.search).get('look');if(!/^(punk|sunny|zen)$/.test(q||''))return;
-var l=document.getElementById('look-css');l.href=l.dataset.base+q+'.css?v='+l.dataset.v;document.documentElement.dataset.look=q;})();
-</script>
+<link rel="stylesheet" href="{{ '/assets/themes/punk.css' | relative_url }}?v={{ v }}">
 {%- comment -%} Theme color comes from Site settings › Theme, so the whole site can be recolored from the CMS. {%- endcomment %}
 <style>:root{--accent:{{ accent }};{% if s.accent_text_color and s.accent_text_color != "" %}--on-accent:{{ s.accent_text_color }};{% endif %}{% if s.paper_color and s.paper_color != "" %}--paper:{{ s.paper_color }};{% endif %}}</style>
 </head>
@@ -71,15 +65,6 @@ var l=document.getElementById('look-css');l.href=l.dataset.base+q+'.css?v='+l.da
   </div>
 </footer>
 
-{%- if s.show_look_switcher %}
-<nav class="look-switch" aria-label="Design direction preview">
-  <span>Look</span>
-  <a href="?look=punk" data-look-link="punk">1 · Punk poster</a>
-  <a href="?look=sunny" data-look-link="sunny">2 · Watercolor</a>
-  <a href="?look=zen" data-look-link="zen">3 · Zen orb</a>
-  <a href="{{ '/compare.html' | relative_url }}">Side by side</a>
-</nav>
-{%- endif %}
 <script src="{{ '/assets/site.js' | relative_url }}?v={{ v }}"></script>
 </body>
 </html>
