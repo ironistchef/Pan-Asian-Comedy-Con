@@ -17,7 +17,6 @@
     <h1>{{ b.title_line_1 }}{% if b.title_line_2 %} <span class="hot">{{ b.title_line_2 }}</span>{% endif %}</h1>
     {% if b.text %}<p class="lede">{{ b.text }}</p>{% endif %}
   </div>
-  {% include mark.html class="page-hero-mark" %}
 </header>
 {%- else -%}
 <header class="hero" id="{{ b.anchor | default: 'top' }}">
