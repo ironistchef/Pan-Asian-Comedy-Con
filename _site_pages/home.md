@@ -33,6 +33,8 @@ sections:
         url: /#shows
       - label: View all workshops
         url: /workshops.html
+      - label: View all panels
+        url: /panels.html
   - type: events
     anchor: shows
     heading: Shows
