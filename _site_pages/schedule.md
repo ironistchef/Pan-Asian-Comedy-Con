@@ -6,6 +6,10 @@ sections:
     size: banner
     eyebrow: May 29 – 30 · 2027
     title_line_1: Schedule
+  - type: schedule_image
+    heading: The full schedule
+    text: Every show, workshop and panel on one page. Save it to your phone or print it out. (Sample graphic.)
+    image: /assets/uploads/sample-day-schedule.svg
   - type: posters
     heading: On the bill
     kicker: Swipe the posters

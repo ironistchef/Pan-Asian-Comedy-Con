@@ -441,6 +441,42 @@ content:
         label: Hide this section
         type: boolean
         default: false
+    - name: schedule_image
+      label: Schedule graphic (tall image and/or PDF, hidden when empty)
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+        default: The full schedule
+      - name: text
+        label: Short text
+        type: text
+      - name: image
+        label: Schedule image (tall / vertical, JPG or PNG)
+        type: image
+        options:
+          media: uploads
+      - name: image_button
+        label: Image button text
+        type: string
+        default: Open full size
+      - name: pdf
+        label: Schedule PDF (optional)
+        type: file
+        options:
+          media: uploads
+          extensions: [pdf]
+      - name: pdf_button
+        label: PDF link text
+        type: string
+        default: Download PDF
+      - name: anchor
+        label: Link name (for /#name links in the menu)
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
     - name: posters
       label: Poster carousel (poster, title, time)
       fields:

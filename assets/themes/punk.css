@@ -276,3 +276,4 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .socials a{border:2px solid var(--ink);border-radius:0}
 /* statement hero: grain over the dark field */
 .statement-hero::after{content:"";position:absolute;inset:-240px;pointer-events:none;background:url("static.svg") 0 0/240px 240px;opacity:.14;animation:static .5s steps(1) infinite}
+.sched-image-art img{border:var(--bw) solid var(--ink);box-shadow:10px 10px 0 var(--accent)}

@@ -1,0 +1,23 @@
+{%- comment -%} Optional full-day schedule graphic (tall image) with open / download links. Hidden when no image or PDF is set. {%- endcomment -%}
+{%- assign b = include.block -%}
+{%- assign has_img = false -%}{%- if b.image and b.image != "" -%}{%- assign has_img = true -%}{%- endif -%}
+{%- assign has_pdf = false -%}{%- if b.pdf and b.pdf != "" -%}{%- assign has_pdf = true -%}{%- endif -%}
+{%- if has_img or has_pdf -%}
+{%- if has_img %}{% capture src %}{% include img-src.html src=b.image %}{% endcapture %}{% endif -%}
+{%- if has_pdf %}{% capture pdf %}{% include img-src.html src=b.pdf %}{% endcapture %}{% endif -%}
+<section class="section sched-image"{% if b.anchor %} id="{{ b.anchor }}"{% endif %}>
+  {%- if has_img %}
+  <figure class="sched-image-art">
+    <a href="{{ src }}" data-lightbox data-caption="{{ b.heading | default: 'Full schedule' | escape }}"><img src="{{ src }}" alt="{{ b.heading | default: 'Full schedule' | escape }}" loading="lazy"></a>
+  </figure>
+  {%- endif %}
+  <div class="sched-image-body">
+    <h2 class="sched-image-title">{{ b.heading | default: "The full schedule" }}</h2>
+    {% if b.text and b.text != "" %}<p class="sched-image-text">{{ b.text }}</p>{% endif %}
+    <div class="sched-image-actions">
+      {% if has_img %}<a class="btn" href="{{ src }}" target="_blank" rel="noopener">{{ b.image_button | default: "Open full size" }} <span class="arr">↗</span></a>{% endif %}
+      {% if has_pdf %}<a class="card-link" href="{{ pdf }}" download>{{ b.pdf_button | default: "Download PDF" }} <span class="arr">↓</span></a>{% endif %}
+    </div>
+  </div>
+</section>
+{%- endif -%}

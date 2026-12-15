@@ -405,3 +405,14 @@ a.poster-link:hover .poster-art img{transform:scale(1.04)}
 .statement-btn:hover{background:var(--accent);color:var(--on-accent)}
 @media (max-width:760px){.statement-mark{opacity:.35;right:-30vw}}
 @media (prefers-reduced-motion:reduce){.statement-mark{animation:none}}
+
+/* schedule graphic: tall image beside a heading and open / download links */
+.sched-image{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.sched-image-art{margin:0}
+.sched-image-art img{width:100%;aspect-ratio:2/3;object-fit:cover;object-position:top;border-radius:var(--radius);box-shadow:0 2px 12px rgba(0,0,0,.12);transition:transform .3s}
+.sched-image-art a:hover img{transform:translateY(-4px)}
+.sched-image-body{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.sched-image-title{font-size:var(--fs-h2);line-height:1.02;margin:0}
+.sched-image-text{font-size:var(--fs-lg);max-width:42ch;margin:0;opacity:.85}
+.sched-image-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+@media (max-width:760px){.sched-image{grid-template-columns:1fr}.sched-image-art{max-width:360px}}
