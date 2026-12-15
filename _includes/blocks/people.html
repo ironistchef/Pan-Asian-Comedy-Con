@@ -18,15 +18,14 @@
     {%- endfor %}
   </div>
   {%- else %}
-  <div class="grid">
+  <div class="people-grid">
     {%- for p in list %}
-    {%- assign n = forloop.index0 | modulo: 3 | plus: 1 %}
-    <article class="card person">
-      <div class="card-img t-work-{{ n }}{% if p.image %} has-photo{% endif %}">{% if p.image %}<img src="{% include img-src.html src=p.image %}" alt="{{ p.title }}" loading="lazy">{% else %}<span class="glyph">{% include glyph.html i=forloop.index0 %}</span>{% endif %}</div>
-      <div class="card-body">
-        <h3>{% if p.link and p.link != "" %}<a href="{{ p.link }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3>
-        <p>{{ p.description }}</p>
-      </div>
+    <article class="performer">
+      <div class="performer-photo">{% if p.image and p.image != "" %}<img src="{% include img-src.html src=p.image %}" alt="{{ p.title | escape }}" loading="lazy">{% else %}<svg class="performer-ph" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="17"/><path d="M16 100c0-22 15-36 34-36s34 14 34 36z"/></svg>{% endif %}</div>
+      <h3 class="performer-name">{{ p.title }}</h3>
+      {% if p.role and p.role != "" %}<p class="performer-role">{{ p.role }}</p>{% endif %}
+      {% if b.show_bio and p.description and p.description != "" %}<p class="performer-bio">{{ p.description }}</p>{% endif %}
+      {% include social-icons.html p=p %}
     </article>
     {%- endfor %}
   </div>

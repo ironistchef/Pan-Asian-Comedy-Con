@@ -151,3 +151,9 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;bac
 .poster-art img{position:static;height:100%}
 .poster-title{font-size:var(--fs-h4)}
 .feature-media{background:#fff;border:10px solid #fff;box-shadow:0 2px 10px rgba(60,40,20,.12)}
+.performer-photo{background:#fff;border:8px solid #fff;box-shadow:0 2px 10px rgba(60,40,20,.12);border-radius:50%}
+.performer{align-items:center;text-align:center}
+.socials a{border-color:var(--line)}
+.statement-hero{background:var(--bg-2);color:var(--ink)}
+.statement-mark{color:var(--accent);opacity:.25}
+.statement-btn{background:var(--ink);color:var(--bg)}

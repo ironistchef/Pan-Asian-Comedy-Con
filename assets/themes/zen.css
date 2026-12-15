@@ -161,3 +161,8 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .poster-art img{filter:grayscale(.5)}
 a.poster-link:hover .poster-art img{filter:none}
 .feature-media{border-radius:6px}
+.performer-photo{border-radius:6px}
+.performer-photo img{filter:grayscale(.6)}
+.performer:hover .performer-photo img{filter:none}
+.socials a{border-color:var(--line)}
+.statement-mark{color:var(--bg);opacity:.08}

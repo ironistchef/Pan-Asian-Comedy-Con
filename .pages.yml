@@ -66,6 +66,8 @@ content:
             label: Big, animated (home)
           - value: banner
             label: Short banner (inner pages)
+          - value: statement
+            label: Statement (dark, full height, for About)
       - name: eyebrow
         label: Small line above title
         type: string
@@ -238,6 +240,10 @@ content:
       - name: kicker
         label: Small text beside heading
         type: string
+      - name: show_bio
+        label: Show bios on the cards
+        type: boolean
+        default: false
       - name: anchor
         label: Link name (for /#name links in the menu)
         type: string
@@ -705,17 +711,32 @@ content:
       - Stand-Up Feature
       - Solo
       - Special Thanks
-  - name: description
-    label: Bio
-    type: text
+  - name: role
+    label: Title (e.g. Stand-up comic, Festival director)
+    type: string
   - name: image
     label: Photo
     type: image
     options:
       media: headshots
-  - name: link
-    label: Website or social link
+  - name: instagram
+    label: Instagram link
     type: string
+  - name: tiktok
+    label: TikTok link
+    type: string
+  - name: x
+    label: X (Twitter) link
+    type: string
+  - name: youtube
+    label: YouTube link
+    type: string
+  - name: website
+    label: Website link
+    type: string
+  - name: description
+    label: Bio (optional, shown where a section turns on bios)
+    type: text
   - name: order
     label: Order (lower comes first)
     type: number
