@@ -24,7 +24,7 @@
       <div class="performer-photo">{% if p.image and p.image != "" %}<img src="{% include img-src.html src=p.image %}" alt="{{ p.title | escape }}" loading="lazy">{% else %}<svg class="performer-ph" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="17"/><path d="M16 100c0-22 15-36 34-36s34 14 34 36z"/></svg>{% endif %}</div>
       <h3 class="performer-name">{{ p.title }}</h3>
       {% if p.role and p.role != "" %}<p class="performer-role">{{ p.role }}</p>{% endif %}
-      {% if b.show_bio and p.description and p.description != "" %}<p class="performer-bio">{{ p.description }}</p>{% endif %}
+      {% if p.description and p.description != "" %}<p class="performer-bio">{{ p.description }}</p>{% endif %}
       {% include social-icons.html p=p %}
     </article>
     {%- endfor %}

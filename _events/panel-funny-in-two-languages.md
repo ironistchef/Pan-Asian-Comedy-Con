@@ -8,5 +8,5 @@ teacher_name: Sample Moderator One
 teacher_photo: /assets/uploads/sample-teacher-2.svg
 teacher_bio: Host of a bilingual comedy podcast and a longtime producer of mixed-language showcases. (Sample bio — replace in the CMS.)
 price: "$15"
-poster: /assets/uploads/sample-poster-4.svg
+poster: /assets/uploads/sample-poster-7.svg
 ---
