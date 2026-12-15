@@ -161,8 +161,6 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:22px;background:var(--paper);
   clip-path:polygon(0 0,100% 0,100% 40%,97% 90%,94% 35%,90% 75%,86% 20%,82% 85%,78% 45%,74% 100%,70% 30%,66% 70%,62% 25%,58% 90%,54% 40%,50% 80%,46% 20%,42% 70%,38% 35%,34% 95%,30% 45%,26% 75%,22% 15%,18% 85%,14% 40%,10% 70%,6% 25%,3% 80%,0 45%)}
 .footer-lockup .lockup-mark{color:var(--accent)}
-.look-switch{box-shadow:4px 4px 0 var(--accent)}
-.look-switch a[aria-current]{background:var(--accent)}
 
 /* ---------- Give each card row its own poster layout ---------- */
 /* Shows: one big lead poster, two smaller ones stacked beside it,

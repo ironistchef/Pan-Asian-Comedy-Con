@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" preserveAspectRatio="none"><defs><filter id="w" x="-25%" y="-25%" width="150%" height="150%">
-<feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="3" seed="69" result="t"/>
-<feDisplacementMap in="SourceGraphic" in2="t" scale="16" xChannelSelector="R" yChannelSelector="G" result="d"/>
-<feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4" result="g"/>
-<feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.45 1.1" result="ga"/>
-<feComposite in="d" in2="ga" operator="in"/>
-</filter><radialGradient id="g0" cx="45%" cy="42%" r="58%"><stop offset="0" stop-color="#EE97A8" stop-opacity=".62"/><stop offset=".72" stop-color="#EE97A8" stop-opacity=".82"/><stop offset=".93" stop-color="#b97583" stop-opacity=".95"/><stop offset="1" stop-color="#a66975" stop-opacity=".9"/></radialGradient></defs><g filter="url(#w)"><rect x="14" y="12" width="372" height="96" rx="44" fill="url(#g0)"/></g></svg>
