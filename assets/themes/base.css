@@ -322,3 +322,27 @@ h1,h2,h3,.fact-value,.sched-name,.thanks-name,.sponsor-initial,.contact-list dd{
 .tk-link{align-items:center}
 .tk-soon{opacity:.8;border-bottom-style:dashed}
 .eb-logo{display:inline-block;width:.85em;height:1.03em;flex:none;background:currentColor;-webkit-mask:url(../brand/eventbrite-mark.png) center/contain no-repeat;mask:url(../brand/eventbrite-mark.png) center/contain no-repeat}
+
+/* workshops: teacher photo beside title, description, bio and buy link */
+.workshops{display:grid;gap:clamp(40px,6vw,80px)}
+.workshop{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.workshop:nth-child(even){grid-template-columns:1fr minmax(220px,360px)}
+.workshop:nth-child(even) .ws-teacher{order:2}
+.ws-teacher{margin:0;position:relative}
+.ws-teacher img,.ws-nophoto{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius)}
+.ws-nophoto{display:grid;place-items:center;background:var(--accent);color:var(--on-accent)}
+.ws-teacher figcaption{margin-top:12px;font-size:var(--fs-lg)}
+.ws-label{display:block;font-family:var(--f-label);font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.ws-body{display:flex;flex-direction:column;gap:16px}
+.ws-meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0;font-family:var(--f-label);font-size:var(--fs-xs);letter-spacing:.1em;text-transform:uppercase}
+.ws-tag{padding:3px 8px;border:1px solid currentColor;border-radius:var(--radius)}
+.ws-title{font-size:var(--fs-h2);line-height:1.02;margin:0}
+.ws-desc{font-size:var(--fs-lg)}
+.ws-teacher figcaption{font-size:var(--fs-lg)}
+.ws-bio{padding-top:16px;border-top:var(--bw) solid var(--ink)}
+.ws-bio h4{font-family:var(--f-label);font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}
+.ws-buy{display:flex;align-items:center;flex-wrap:wrap;gap:16px 24px;margin-top:8px}
+.ws-price{font-family:var(--f-display);font-size:var(--fs-h3);line-height:1}
+.ws-btn .eb-logo{margin-right:-2px}
+.ws-btn.is-soon{opacity:.75;cursor:default}
+@media (max-width:760px){.workshop,.workshop:nth-child(even){grid-template-columns:1fr}.workshop:nth-child(even) .ws-teacher{order:0}.ws-teacher{max-width:320px}}

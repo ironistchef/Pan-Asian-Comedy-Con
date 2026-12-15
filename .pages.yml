@@ -376,6 +376,32 @@ content:
         label: Hide this section
         type: boolean
         default: false
+    - name: workshops
+      label: Workshops (teacher, description, bio, buy link)
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: kicker
+        label: Small text beside heading
+        type: string
+      - name: intro
+        label: Intro text
+        type: text
+      - name: button_text
+        label: Buy button text
+        type: string
+        default: Book on Eventbrite
+      - name: anchor
+        label: Link name (for /#name links in the menu)
+        type: string
+      - name: empty_text
+        label: Text shown when there is nothing to list
+        type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
     - name: gallery
       label: Photo gallery
       fields:
@@ -507,6 +533,20 @@ content:
   - name: link
     label: Ticket link (Eventbrite etc.)
     type: string
+  - name: price
+    label: Price (e.g. $180 or Free)
+    type: string
+  - name: teacher_name
+    label: Teacher name (workshops)
+    type: string
+  - name: teacher_photo
+    label: Teacher photo (workshops)
+    type: image
+    options:
+      media: headshots
+  - name: teacher_bio
+    label: Teacher bio (workshops)
+    type: text
   - name: tags
     label: Badges (e.g. Selling fast)
     type: string

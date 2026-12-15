@@ -2,7 +2,7 @@ site_name: Pan Asian Comedy Con
 description: Improv, workshops, and shows. NYC. 2027 — Year of the Fire Goat.
 nav:
   - label: Workshops
-    link: /#workshops
+    link: /workshops.html
   - label: Passes
     link: /#passes
   - label: Shows

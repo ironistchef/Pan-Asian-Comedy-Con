@@ -238,3 +238,11 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .gallery-item figcaption{font-family:var(--f-label);font-weight:600;font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase}
 .gallery-masonry .gallery-item:nth-child(4n+2) a{box-shadow:8px 8px 0 var(--ink)}
 .gallery-masonry .gallery-item:nth-child(4n) a{box-shadow:8px 8px 0 var(--accent)}
+/* workshops: photocopied teacher portraits in black frames, red offset */
+.ws-teacher img,.ws-nophoto{border:var(--bw) solid var(--ink);filter:grayscale(1) contrast(1.25) drop-shadow(10px 10px 0 var(--accent))}
+.workshop:nth-child(even) .ws-teacher img{filter:grayscale(1) contrast(1.25) drop-shadow(-10px 10px 0 var(--ink))}
+.ws-teacher figcaption{font-family:var(--f-display);text-transform:uppercase;font-size:var(--fs-lg)}
+.ws-title{text-transform:uppercase}
+.ws-tag{border-width:2px;font-weight:600}
+.ws-btn{background:var(--accent);color:var(--on-accent)}
+.ws-btn:hover{background:var(--ink);color:var(--paper)}
