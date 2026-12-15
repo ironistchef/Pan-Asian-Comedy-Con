@@ -157,3 +157,4 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;bac
 .statement-hero{background:var(--bg-2);color:var(--ink)}
 .statement-mark{color:var(--accent);opacity:.25}
 .statement-btn{background:var(--ink);color:var(--bg)}
+.sched-image-art img{border:10px solid #fff}
