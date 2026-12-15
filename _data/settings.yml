@@ -5,10 +5,6 @@ nav:
     link: /workshops.html
   - label: Panels
     link: /panels.html
-  - label: Passes
-    link: /#passes
-  - label: Shows
-    link: /#shows
   - label: Schedule
     link: /schedule.html
   - label: People
