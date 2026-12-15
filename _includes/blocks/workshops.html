@@ -1,7 +1,8 @@
-{%- comment -%} Workshop list: each workshop with its teacher photo, title, what it is, the teacher's bio and an Eventbrite buy link.
-  Workshops are Events with Type = Workshop. {%- endcomment -%}
+{%- comment -%} Workshop / panel list: each one with its teacher photo, title, what it is, the teacher's bio and an Eventbrite buy link.
+  Lists Events of the chosen Type (Workshop or Panel). {%- endcomment -%}
 {%- assign b = include.block -%}
-{%- assign _ev = site.events | where: "event_type", "Workshop" -%}
+{%- assign _type = b.event_type | default: "Workshop" -%}
+{%- assign _ev = site.events | where: "event_type", _type -%}
 {%- include sort-events.html list=_ev -%}
 <section class="section"{% if b.anchor %} id="{{ b.anchor }}"{% endif %}>
   {% include section-head.html block=b %}
@@ -14,7 +15,7 @@
     <article class="workshop"{% if e.slug %} id="{{ e.slug }}"{% endif %}>
       <figure class="ws-teacher">
         {%- if e.teacher_photo and e.teacher_photo != "" %}<img src="{% include img-src.html src=e.teacher_photo %}" alt="{{ e.teacher_name | escape }}" loading="lazy">{% else %}<span class="ws-nophoto glyph">{% include glyph.html i=forloop.index0 %}</span>{% endif %}
-        {% if e.teacher_name and e.teacher_name != "" %}<figcaption><span class="ws-label">Taught by</span> {{ e.teacher_name }}</figcaption>{% endif %}
+        {% if e.teacher_name and e.teacher_name != "" %}<figcaption><span class="ws-label">{{ b.person_label | default: "Taught by" }}</span> {{ e.teacher_name }}</figcaption>{% endif %}
       </figure>
       <div class="ws-body">
         <p class="ws-meta">
@@ -26,7 +27,7 @@
         <div class="ws-desc prose">{{ e.description | markdownify }}</div>
         {%- if e.teacher_bio and e.teacher_bio != "" %}
         <div class="ws-bio">
-          <h4>About {{ e.teacher_name | default: "the teacher" }}</h4>
+          <h4>About {{ e.teacher_name | default: "them" }}</h4>
           <div class="prose">{{ e.teacher_bio | markdownify }}</div>
         </div>
         {%- endif %}

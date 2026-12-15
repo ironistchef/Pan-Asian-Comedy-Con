@@ -3,10 +3,8 @@ description: Improv, workshops, and shows. NYC. 2027 — Year of the Fire Goat.
 nav:
   - label: Workshops
     link: /workshops.html
-  - label: Passes
-    link: /#passes
-  - label: Shows
-    link: /#shows
+  - label: Panels
+    link: /panels.html
   - label: Schedule
     link: /schedule.html
   - label: People

@@ -36,7 +36,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--paper);background:var(--accent)}
 .nav-toggle{border-color:var(--paper)}
 .nav-toggle span{background:var(--paper)}
-@media (max-width:1120px){.nav-links a{border-top-color:#333}}
+@media (max-width:1240px){.nav-links a{border-top-color:#333}}
 
 /* eyebrow: red block label with a star */
 .tape{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--on-accent);padding:7px 12px 6px}

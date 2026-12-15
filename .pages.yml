@@ -141,6 +141,17 @@ content:
       - name: kicker
         label: Small text beside heading
         type: string
+      - name: links
+        label: Links under the passes (e.g. View all shows)
+        type: object
+        list: true
+        fields:
+        - name: label
+          label: Text
+          type: string
+        - name: url
+          label: Link (e.g. /workshops.html)
+          type: string
       - name: anchor
         label: Link name (for /#name links in the menu)
         type: string
@@ -457,7 +468,7 @@ content:
         type: boolean
         default: false
     - name: workshops
-      label: Workshops (teacher, description, bio, buy link)
+      label: Workshops / Panels (photo, title, description, bio, link)
       fields:
       - name: heading
         label: Heading
@@ -468,6 +479,19 @@ content:
       - name: intro
         label: Intro text
         type: text
+      - name: event_type
+        label: Which events to list
+        type: select
+        default: Workshop
+        options:
+          values:
+          - Workshop
+          - Panel
+      - name: person_label
+        label: Label above the person's name
+        type: string
+        default: Taught by
+        description: e.g. Taught by, Moderated by, Featuring
       - name: button_text
         label: Buy button text
         type: string
@@ -623,15 +647,15 @@ content:
     label: Price (e.g. $180 or Free)
     type: string
   - name: teacher_name
-    label: Teacher name (workshops)
+    label: Teacher / panelist name (workshops, panels)
     type: string
   - name: teacher_photo
-    label: Teacher photo (workshops)
+    label: Teacher / panelist photo
     type: image
     options:
       media: headshots
   - name: teacher_bio
-    label: Teacher bio (workshops)
+    label: Teacher / panelist bio
     type: text
   - name: tags
     label: Badges (e.g. Selling fast)
