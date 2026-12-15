@@ -220,6 +220,15 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 @keyframes pp-squeeze{0%{transform:none}30%{transform:scale(1.12,.6)}55%{transform:scale(.94,1.12)}75%{transform:scale(1.03,.96)}100%{transform:none}}
 @keyframes pp-cheek{0%{transform:none}30%{transform:translate(-6%,-14%) rotate(-10deg) scale(1.12)}55%{transform:translate(2%,4%) rotate(3deg)}75%{transform:translate(-1%,-2%) rotate(-1deg)}100%{transform:none}}
 @keyframes pp-pop{0%{transform:scale(0);opacity:0}40%{opacity:1}70%{transform:scale(1.18)}100%{transform:none;opacity:1}}
+/* first load: the bands slide in along their tilt with a little weight; on scroll they drift at different speeds */
+.pp-band{animation:pp-slide 1.25s cubic-bezier(.2,1.25,.35,1) both}
+.pp-band-black{--from:translate(-46px,12px)}
+.pp-band-white{--from:translate(58px,-16px);animation-delay:.12s}
+.pp-mark{animation:pp-rise 1.1s cubic-bezier(.2,1.2,.35,1) both}
+@keyframes pp-slide{0%{transform:var(--from);opacity:0}25%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes pp-rise{0%{translate:0 14px}100%{translate:0 0}}
+.pp-par{will-change:transform}
+@media (prefers-reduced-motion:reduce){.pp-band,.pp-mark{animation:none}}
 /* TV static grain over the whole poster: texturizes it and keeps it alive */
 .hero::after{content:"";position:absolute;inset:-240px;z-index:2;pointer-events:none;background:url("static.svg") 0 0/240px 240px;opacity:.22;animation:static .5s steps(1) infinite}
 @keyframes static{
@@ -246,3 +255,10 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .ws-tag{border-width:2px;font-weight:600}
 .ws-btn{background:var(--accent);color:var(--on-accent)}
 .ws-btn:hover{background:var(--ink);color:var(--paper)}
+/* poster carousel: posters pinned in black frames, display titles */
+.poster-art{border:var(--bw) solid var(--ink)}
+.poster-slide:nth-child(odd) .poster-art{box-shadow:8px 8px 0 var(--accent)}
+.poster-slide:nth-child(even) .poster-art{box-shadow:8px 8px 0 var(--ink)}
+.poster-carousel .carousel{padding:4px 12px 22px 4px}
+.poster-title{font-family:var(--f-display);text-transform:uppercase;font-size:var(--fs-h4);line-height:1}
+.poster-time{color:var(--accent);opacity:1;font-weight:600}

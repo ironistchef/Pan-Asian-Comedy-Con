@@ -10,4 +10,6 @@ highlight_first_tag: false
 featured: false
 order: 2
 published: true
+poster: /assets/uploads/sample-poster-1.svg
+start: "7:30 PM"
 ---

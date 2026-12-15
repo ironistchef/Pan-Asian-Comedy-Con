@@ -1,0 +1,40 @@
+{%- comment -%} Poster carousel: each event's poster (falls back to its image), title, day and time. {%- endcomment -%}
+{%- assign b = include.block -%}
+{%- if b.types and b.types.size > 0 -%}
+  {%- assign _ev = site.events | where_exp: "e", "b.types contains e.event_type" -%}
+{%- else -%}
+  {%- assign _ev = site.events -%}
+{%- endif -%}
+{%- include sort-events.html list=_ev -%}
+<section class="section"{% if b.anchor %} id="{{ b.anchor }}"{% endif %} aria-label="{{ b.heading | default: 'Posters' }}">
+  {% include section-head.html block=b %}
+  {%- if sorted_events.size == 0 %}
+  {% include empty.html text=b.empty_text %}
+  {%- else %}
+  <div class="carousel-wrap poster-carousel">
+    <div class="carousel" data-carousel>
+      {%- for e in sorted_events %}
+      {%- assign art = e.poster | default: e.image %}
+      {%- capture href %}{% if e.link and e.link != "" %}{{ e.link }}{% endif %}{% endcapture %}
+      <article class="poster-slide">
+        {% if href != "" %}<a class="poster-link" href="{{ href }}"{% if href contains '://' %} target="_blank" rel="noopener"{% endif %}>{% else %}<div class="poster-link">{% endif %}
+          <div class="poster-art">{% if art %}<img src="{% include img-src.html src=art %}" alt="Poster for {{ e.title | escape }}" loading="lazy">{% else %}<span class="glyph">{% include glyph.html i=forloop.index0 %}</span>{% endif %}</div>
+          <h3 class="poster-title">{{ e.title }}</h3>
+          <p class="poster-time">
+            {%- if e.date %}{% include day-label.html date=e.date %}{% endif -%}
+            {%- if e.date and e.start %} · {% endif -%}
+            {%- if e.start %}{{ e.start }}{% if e.end and e.end != "" %}–{{ e.end }}{% endif %}{% endif -%}
+            {%- unless e.date or e.start %}{{ b.tba_text | default: "Time TBA" }}{% endunless -%}
+          </p>
+        {% if href != "" %}</a>{% else %}</div>{% endif %}
+      </article>
+      {%- endfor %}
+    </div>
+    <div class="carousel-controls">
+      <span class="carousel-counter" data-counter>01 / {{ sorted_events.size | prepend: "0" | slice: -2, 2 }}</span>
+      <button class="c-btn" data-prev aria-label="Previous">←</button>
+      <button class="c-btn" data-next aria-label="Next">→</button>
+    </div>
+  </div>
+  {%- endif %}
+</section>

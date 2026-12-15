@@ -78,3 +78,19 @@ document.querySelectorAll('.carousel-wrap').forEach(wrap => {
     if (e.key === 'ArrowRight') show(at + 1);
   });
 })();
+
+// Direction 1 poster: on scroll the two bands and the mark drift at different speeds (parallax).
+(() => {
+  const poster = document.querySelector('.punk-poster');
+  if (!poster || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const layers = [['.pp-par-a', -0.05], ['.pp-par-b', 0.035], ['.pp-par-m', -0.02]]
+    .map(([sel, k]) => [poster.querySelector(sel), k]).filter(([el]) => el);
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const y = Math.min(window.scrollY, poster.getBoundingClientRect().height + window.scrollY);
+    for (const [el, k] of layers) el.style.transform = `translate(${(y * k * 0.6).toFixed(1)}px, ${(y * k).toFixed(1)}px)`;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+})();

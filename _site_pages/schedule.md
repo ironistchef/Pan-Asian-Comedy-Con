@@ -6,6 +6,10 @@ sections:
     size: banner
     eyebrow: May 29 – 30 · 2027
     title_line_1: Schedule
+  - type: posters
+    heading: On the bill
+    kicker: Swipe the posters
+    empty_text: Posters coming soon.
   - type: schedule
     heading: Day by Day
     kicker: All venues
