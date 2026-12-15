@@ -211,14 +211,14 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .punk-poster .pp-ink{fill:var(--ink)}
 .punk-poster .pp-white{fill:var(--paper)}
 /* logo plays once on page load: the mouth squeezes, then the flames pop one after another */
-.pp-mark .jaw{transform-box:fill-box;transform-origin:50% 40%;animation:pp-squeeze .9s cubic-bezier(.3,1.5,.5,1) .15s both}
-.pp-mark .cheek{transform-box:fill-box;transform-origin:20% 100%;animation:pp-cheek .9s cubic-bezier(.3,1.5,.5,1) .15s both}
+.pp-mark .jaw{transform-box:fill-box;transform-origin:100% 0;animation:pp-squeeze .9s cubic-bezier(.3,1.5,.5,1) .15s both}
+.pp-mark .cheek{transform-box:fill-box;transform-origin:100% 100%;animation:pp-cheek .9s cubic-bezier(.3,1.25,.5,1) .15s both}
 .pp-mark .flame{transform-box:fill-box;transform-origin:50% 100%;animation:pp-pop .55s cubic-bezier(.2,1.9,.4,1) both}
 .pp-mark .flame-l{transform-origin:100% 100%;animation-delay:.55s}
 .pp-mark .flame-c{transform-origin:70% 100%;animation-delay:.72s}
 .pp-mark .flame-r{transform-origin:0 100%;animation-delay:.89s}
 @keyframes pp-squeeze{0%{transform:none}30%{transform:scale(1.12,.6)}55%{transform:scale(.94,1.12)}75%{transform:scale(1.03,.96)}100%{transform:none}}
-@keyframes pp-cheek{0%{transform:none}30%{transform:translate(-6%,-14%) rotate(-10deg) scale(1.12)}55%{transform:translate(2%,4%) rotate(3deg)}75%{transform:translate(-1%,-2%) rotate(-1deg)}100%{transform:none}}
+@keyframes pp-cheek{0%{transform:translate(4%,-5%)}30%{transform:translate(11%,-13%) scale(1.06)}55%{transform:translate(5%,-6%)}75%{transform:translate(6%,-7%)}100%{transform:translate(4%,-5%)}}
 @keyframes pp-pop{0%{transform:scale(0);opacity:0}40%{opacity:1}70%{transform:scale(1.18)}100%{transform:none;opacity:1}}
 /* first load: the bands slide in along their tilt with a little weight; on scroll they drift at different speeds */
 .pp-band{animation:pp-slide 1.25s cubic-bezier(.2,1.25,.35,1) both}
