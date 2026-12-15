@@ -88,7 +88,7 @@ document.querySelectorAll('.carousel-wrap').forEach(wrap => {
   let ticking = false;
   const update = () => {
     ticking = false;
-    const y = Math.min(window.scrollY, poster.getBoundingClientRect().height + window.scrollY);
+    const y = Math.min(window.scrollY, poster.getBoundingClientRect().height);
     for (const [el, k] of layers) el.style.transform = `translate(${(y * k * 0.6).toFixed(1)}px, ${(y * k).toFixed(1)}px)`;
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });

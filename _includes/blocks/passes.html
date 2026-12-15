@@ -31,4 +31,11 @@
     {%- endfor %}
   </div>
   {%- endif %}
+  {%- if b.links and b.links.size > 0 %}
+  <ul class="block-links">
+    {%- for l in b.links %}{% if l.url and l.url != "" %}
+    <li><a class="card-link" href="{% if l.url contains '://' %}{{ l.url }}{% else %}{{ l.url | relative_url }}{% endif %}"{% if l.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ l.label | default: l.url }} <span class="arr">→</span></a></li>
+    {%- endif %}{% endfor %}
+  </ul>
+  {%- endif %}
 </section>
