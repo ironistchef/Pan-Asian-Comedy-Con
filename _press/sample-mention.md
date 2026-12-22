@@ -6,5 +6,5 @@ open_as: link
 outlet: Example Magazine
 link: https://example.com/
 summary: Sample press mention. A mention links straight out to the article.
-published: true
+published: false
 ---
