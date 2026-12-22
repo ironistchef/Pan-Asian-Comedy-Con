@@ -1,12 +1,17 @@
 ---
 title: Building a Scene
 event_type: Panel
-order: 8
-start: "4:00 PM"
-description: Producers and venue owners on starting an Asian comedy night in your city, from the first booking to a sold-out room. (Sample text.)
+start: 4:00 PM
+description: >-
+  Producers and venue owners on starting an Asian comedy night in your city,
+  from the first booking to a sold-out room. (Sample text.)
+price: $15
 teacher_name: Sample Moderator Two
-teacher_photo: /assets/uploads/sample-teacher-1.svg
-teacher_bio: Runs a monthly showcase in Queens and books comedians for festivals across the country. (Sample bio — replace in the CMS.)
-price: "$15"
-poster: /assets/uploads/sample-poster-8.svg
+teacher_bio: >-
+  Runs a monthly showcase in Queens and books comedians for festivals across the
+  country. (Sample bio — replace in the CMS.)
+highlight_first_tag: false
+featured: false
+order: 8
+published: false
 ---
