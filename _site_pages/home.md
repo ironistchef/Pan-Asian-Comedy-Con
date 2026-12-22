@@ -1,14 +1,17 @@
 ---
 title: Home
 permalink: /
+published: true
+hide_sponsor_strip: false
 sections:
-  - type: hero
-    size: big
-    anchor: top
+  - size: big
     eyebrow: 2027 · New York City
     title_line_1: Pan Asian
     title_line_2: Comedy Con
-    text: Improv made by everyone, for everyone. Workshops, house teams, and shows that burn a little brighter.
+    text: >-
+      Celebrating the diverse, boundary-pushing voices of pan Asian comedians
+      from across the globe; in standup, sketch, improv, acting, writing,
+      illustration and more!
     button_text: See What's On
     button_link: /#shows
     facts:
@@ -21,13 +24,15 @@ sections:
       - label: Lineup
         value: Meet the performers
         link: /performers.html
-  - type: carousel
-    heading: Featured
+    anchor: top
+    hidden: false
+    type: hero
+  - heading: Featured
     empty_text: Featured events coming soon.
-  - type: passes
-    anchor: passes
-    heading: Passes
-    empty_text: Passes go on sale soon.
+    hidden: false
+    button_text: Get tickets
+    type: carousel
+  - heading: Passes
     links:
       - label: View all shows
         url: /#shows
@@ -35,29 +40,42 @@ sections:
         url: /workshops.html
       - label: View all panels
         url: /panels.html
-  - type: events
+    anchor: passes
+    empty_text: Passes go on sale soon.
+    hidden: false
+    type: passes
+  - heading: Shows
     anchor: shows
-    heading: Shows
-    types: [Show]
-    tint: show
     empty_text: Shows announced soon.
-  - type: events
+    hidden: false
+    types:
+      - Show
+    tint: show
+    button_text: Tickets
+    type: events
+  - heading: Workshops
     anchor: workshops
-    heading: Workshops
-    types: [Workshop]
+    empty_text: Workshops announced soon.
+    hidden: false
+    types:
+      - Workshop
     tint: work
     button_text: Details
-    empty_text: Workshops announced soon.
-  - type: posters
+    type: events
+  - heading: Panels
+    types:
+      - Panel
+    tba_text: Time TBA
     anchor: panels
-    heading: Panels
-    types: [Panel]
     empty_text: Panels announced soon.
-  - type: press
-    anchor: press
-    heading: Latest press
+    hidden: false
+    type: posters
+  - heading: Latest press
     limit: 3
     more_text: All press
     more_link: /press.html
+    anchor: press
     empty_text: Press coming soon.
+    hidden: false
+    type: press
 ---
