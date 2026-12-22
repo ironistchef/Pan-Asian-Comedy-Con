@@ -1,42 +1,55 @@
 ---
 title: Performers
 permalink: /performers.html
-published: true
-body_class: page-people
+published: false
+hide_sponsor_strip: false
 sections:
-  - type: hero
-    size: banner
+  - size: banner
     eyebrow: On stage
     title_line_1: Performers
-    text: The comics, teams and solo acts taking the stage. (Sample text — edit in the CMS.)
-  - type: people
-    anchor: headliners
-    heading: Headliners
+    text: >-
+      The comics, teams and solo acts taking the stage. (Sample text — edit in
+      the CMS.)
+    hidden: false
+    type: hero
+  - heading: Headliners
     kicker: Top of the bill
-    category: Headliner
+    anchor: headliners
     empty_text: Headliners announced soon.
-  - type: people
-    anchor: standup
-    heading: Stand-Up
+    hidden: false
+    category: Headliner
+    style: cards
+    type: people
+  - heading: Stand-Up
     kicker: At the mic
-    category: Stand-Up
+    anchor: standup
     empty_text: Lineup announcements coming soon.
-  - type: people
-    anchor: teams
-    heading: Teams
+    hidden: false
+    category: Stand-Up
+    style: cards
+    type: people
+  - heading: Teams
     kicker: On the lineup
-    category: Team
+    anchor: teams
     empty_text: Team announcements coming soon.
-  - type: people
-    anchor: solo
-    heading: Solo Act
+    hidden: false
+    category: Team
+    style: cards
+    type: people
+  - heading: Solo Act
     kicker: One voice, one spotlight
-    category: Solo
+    anchor: solo
     empty_text: Solo acts announced soon.
-  - type: people
-    anchor: standup-features
-    heading: Stand-Up Features
+    hidden: false
+    category: Solo
+    style: cards
+    type: people
+  - heading: Stand-Up Features
     kicker: Longer sets, bigger laughs
-    category: Stand-Up Feature
+    anchor: standup-features
     empty_text: Features announced soon.
+    hidden: false
+    category: Stand-Up Feature
+    style: cards
+    type: people
 ---
