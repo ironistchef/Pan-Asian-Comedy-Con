@@ -6,7 +6,10 @@ hide_sponsor_strip: false
 sections:
   - heading: Apply today!
     kicker: Test
+    anchor: Test
+    empty_text: Test
     hidden: false
+    body: Test
     type: text
   - size: big
     eyebrow: 2027 · New York City
