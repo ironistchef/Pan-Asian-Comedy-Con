@@ -4,6 +4,10 @@ permalink: /
 published: true
 hide_sponsor_strip: false
 sections:
+  - heading: Apply today!
+    kicker: Test
+    hidden: false
+    type: text
   - size: big
     eyebrow: 2027 · New York City
     title_line_1: Pan Asian
